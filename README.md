@@ -51,7 +51,6 @@ The 138.9 run, with the build from [INSTALL.md](INSTALL.md#lammps):
 ### Logs and scripts
 
 * `runs/bench/*.pbs` job scripts, `runs/bench/out.<jobid>` logs. Every repeated timing: `python tools/summarize.py runs/bench/out.*/summary.txt`
-* Job 8098658 has no GROMACS result: GROMACS refuses Nose-Hoover with GPU update. Job 8098728 is the corrected rerun, 8098803 the tuning.
 * `runs/bench/report/report.html` is the full report; rebuild it with `python runs/bench/report/build.py report.html runs/bench/out.*/summary.txt`
 * Before resubmitting `gmx.pbs` or `tune.pbs`, make the run inputs: in `runs/bench/gmx`, for d in `npt_gpu` and `npt_vr`,
   `gmx_mpi grompp -f $d.mdp -c ../../../gromacs/rhodo.gro -p ../../../gromacs/rhodo.top -o $d.tpr`
@@ -113,15 +112,12 @@ OpenMM reports half-step kinetic energy, which reads about 2% hotter for the sam
 
 `tools/convert.py` rebuilds the GROMACS and NAMD files: `python tools/convert.py lammps/data.rhodo gromacs namd`
 
-## How to run the benchmark on this cluster
+## How to run the benchmark on a HPC cluster
 
-This is the Polaris cluster. The login node does not have GPUs. The compute nodes have 4x A100 SXM GPUs and 64 vCPUs (with hyperthreading turned on), 32 MPI ranks on 32 CPU cores is often giving better performance than the full 64 cores.
+The numbers were produced on the ALCF Polaris cluster. The login node does not have GPUs. The compute nodes have 4x A100 SXM GPUs and 64 vCPUs (with hyperthreading turned on), 32 MPI ranks on 32 CPU cores is often giving better performance than the full 64 cores.
 
 - Submit jobs to the compute nodes using PBS.
-- Always ask before each job submission
-- Use the account `LASSCF_gpudev` for the jobs
 - Limit the walltime for each job within 30 minutes
 - Ensure core affinity for the GPU binding
-- Skip LAMMPS benchmark runs for now.
 
-Logs contain cluster paths, node names and a user name. `data.rhodo` and `in.rhodo` come from the LAMMPS distribution (GPL-2.0).
+Logs contain cluster paths, node names and a user name. `data.rhodo` and `in.rhodo` come from the LAMMPS distribution (GPL-2.0). The MIT license of this repo only covers my own files.
