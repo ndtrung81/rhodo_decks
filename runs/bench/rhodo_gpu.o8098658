@@ -1,0 +1,124 @@
+
+Lmod is automatically replacing "nvidia/25.9" with "gcc-native/14".
+
+
+Due to MODULEPATH changes, the following have been reloaded:
+  1) cray-libsci/26.03.0     2) cray-mpich/9.1.0
+
+Mon Dec 28 15:28:12 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 580.65.06              Driver Version: 580.65.06      CUDA Version: 13.0     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA A100-SXM4-40GB          On  |   00000000:07:00.0 Off |                    0 |
+| N/A   28C    P0             50W /  400W |       0MiB /  40960MiB |      0%      Default |
+|                                         |                        |             Disabled |
++-----------------------------------------+------------------------+----------------------+
+|   1  NVIDIA A100-SXM4-40GB          On  |   00000000:46:00.0 Off |                    0 |
+| N/A   31C    P0             52W /  400W |       0MiB /  40960MiB |      0%      Default |
+|                                         |                        |             Disabled |
++-----------------------------------------+------------------------+----------------------+
+|   2  NVIDIA A100-SXM4-40GB          On  |   00000000:85:00.0 Off |                    0 |
+| N/A   31C    P0             54W /  400W |       0MiB /  40960MiB |      0%      Default |
+|                                         |                        |             Disabled |
++-----------------------------------------+------------------------+----------------------+
+|   3  NVIDIA A100-SXM4-40GB          On  |   00000000:C7:00.0 Off |                    0 |
+| N/A   34C    P0             52W /  400W |       0MiB /  40960MiB |      0%      Default |
+|                                         |                        |             Disabled |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+	[4mGPU0	GPU1	GPU2	GPU3	CPU Affinity	NUMA Affinity	GPU NUMA ID[0m
+GPU0	 X 	NV4	NV4	NV4	24-31,56-63	3		N/A
+GPU1	NV4	 X 	NV4	NV4	16-23,48-55	2		N/A
+GPU2	NV4	NV4	 X 	NV4	8-15,40-47	1		N/A
+GPU3	NV4	NV4	NV4	 X 	0-7,32-39	0		N/A
+
+Legend:
+
+  X    = Self
+  SYS  = Connection traversing PCIe as well as the SMP interconnect between NUMA nodes (e.g., QPI/UPI)
+  NODE = Connection traversing PCIe as well as the interconnect between PCIe Host Bridges within a NUMA node
+  PHB  = Connection traversing PCIe as well as a PCIe Host Bridge (typically the CPU)
+  PXB  = Connection traversing multiple PCIe bridges (without traversing the PCIe Host Bridge)
+  PIX  = Connection traversing at most a single PCIe bridge
+  NV#  = Connection traversing a bonded set of # NVLinks
+Model name:                              AMD EPYC 7543P 32-Core Processor
+Core(s) per socket:                      32
+NUMA node(s):                            4
+NUMA node0 CPU(s):                       0-7,32-39
+NUMA node1 CPU(s):                       8-15,40-47
+NUMA node2 CPU(s):                       16-23,48-55
+NUMA node3 CPU(s):                       24-31,56-63
+### checks (one GPU each, not timed)
+GPU 0 cores 24,25,26,27,28,29,30,31
+GPU 1 cores 16,17,18,19,20,21,22,23
+GPU 2 cores 8,9,10,11,12,13,14,15
+platform CUDA
+bond                 2538.000342
+angle                8393.353903
+urey-bradley         2528.026594
+dihedral             5211.788947
+improper              213.511734
+nonbonded          -61116.795348
+LJ                  -4571.716826
+total              -46803.831341 kcal/mol
+Reference vs. CPU: 6.29215e-06
+Reference vs. CUDA: 6.74839e-06
+CPU vs. CUDA: 7.21024e-07
+Reference vs. OpenCL: 6.74321e-06
+CPU vs. OpenCL: 7.46468e-07
+CUDA vs. OpenCL: 1.83365e-07
+
+All differences are within tolerance.
+The last velocity output (seq=-2) takes 0.002 seconds, 0.000 MB of memory in use
+====================================================
+
+WallClock: 3.148805  CPUTime: 2.853821  Memory: 0.000000 MB
+[Partition 0][Node 0] End of program
+### timed runs on GPU 0, core order: 24 25 26 27 28 29 30 31 0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23
+gmx_c4_r1 MPICH ERROR [Rank 0] [job id 513c2db8-4ff8-431b-bc14-228d8064f199] [Mon Dec 28 15:28:37 2026] [x3001c0s1b0n0] - Abort(1) (rank 0 in comm 0): application called MPI_Abort(MPI_COMM_WORLD, 1) - process 0
+
+x3001c0s1b0n0.hsn.cm.polaris.alcf.anl.gov: rank 0 exited with code 1
+gmx_c8_r1 MPICH ERROR [Rank 0] [job id 81dfdf20-61ff-48d7-b075-28d6f792d003] [Mon Dec 28 15:28:37 2026] [x3001c0s1b0n0] - Abort(1) (rank 0 in comm 0): application called MPI_Abort(MPI_COMM_WORLD, 1) - process 0
+
+x3001c0s1b0n0.hsn.cm.polaris.alcf.anl.gov: rank 0 exited with code 1
+gmx_c16_r1 MPICH ERROR [Rank 0] [job id fa9323d2-2696-41b2-84d4-28d0d6dd869f] [Mon Dec 28 15:28:38 2026] [x3001c0s1b0n0] - Abort(1) (rank 0 in comm 0): application called MPI_Abort(MPI_COMM_WORLD, 1) - process 0
+
+x3001c0s1b0n0.hsn.cm.polaris.alcf.anl.gov: rank 0 exited with code 1
+gmx_c32_r1 MPICH ERROR [Rank 0] [job id f1dc8518-3e6b-42f4-b4e4-791aff1b159c] [Mon Dec 28 15:28:39 2026] [x3001c0s1b0n0] - Abort(1) (rank 0 in comm 0): application called MPI_Abort(MPI_COMM_WORLD, 1) - process 0
+
+x3001c0s1b0n0.hsn.cm.polaris.alcf.anl.gov: rank 0 exited with code 1
+omm_native_r1 100000 steps in 64.69 s = 267.1 ns/day
+omm_charmm_r1 50000 steps in 37.15 s = 232.6 ns/day
+namd_npt_gpu_c1_r1 PERFORMANCE: 100000  averaging 192.918 ns/day, 0.000895717 sec/step with standard deviation 3.51702e-06 [Partition 0][Node 0] End of program
+namd_npt_gpu_c8_r1 PERFORMANCE: 100000  averaging 193.539 ns/day, 0.000892844 sec/step with standard deviation 6.17278e-06 [Partition 0][Node 0] End of program
+namd_npt_gpu_tuned_c1_r1 PERFORMANCE: 100000  averaging 250.063 ns/day, 0.000691026 sec/step with standard deviation 2.92846e-06 [Partition 0][Node 0] End of program
+namd_npt_gpu_tuned_c8_r1 PERFORMANCE: 100000  averaging 246.804 ns/day, 0.00070015 sec/step with standard deviation 7.13278e-06 [Partition 0][Node 0] End of program
+gmx_c4_r2 MPICH ERROR [Rank 0] [job id d323075b-23c6-41ab-b227-e031760ba314] [Mon Dec 28 15:36:02 2026] [x3001c0s1b0n0] - Abort(1) (rank 0 in comm 0): application called MPI_Abort(MPI_COMM_WORLD, 1) - process 0
+
+x3001c0s1b0n0.hsn.cm.polaris.alcf.anl.gov: rank 0 exited with code 1
+gmx_c8_r2 MPICH ERROR [Rank 0] [job id af03fcb8-beb1-4e69-831e-19416a93a43a] [Mon Dec 28 15:36:03 2026] [x3001c0s1b0n0] - Abort(1) (rank 0 in comm 0): application called MPI_Abort(MPI_COMM_WORLD, 1) - process 0
+
+x3001c0s1b0n0.hsn.cm.polaris.alcf.anl.gov: rank 0 exited with code 1
+gmx_c16_r2 MPICH ERROR [Rank 0] [job id 1942d973-3ec7-4529-b3f2-156edc228365] [Mon Dec 28 15:36:04 2026] [x3001c0s1b0n0] - Abort(1) (rank 0 in comm 0): application called MPI_Abort(MPI_COMM_WORLD, 1) - process 0
+
+x3001c0s1b0n0.hsn.cm.polaris.alcf.anl.gov: rank 0 exited with code 1
+gmx_c32_r2 MPICH ERROR [Rank 0] [job id 40813b77-f4e6-4457-8c1d-9e40523cc7d0] [Mon Dec 28 15:36:05 2026] [x3001c0s1b0n0] - Abort(1) (rank 0 in comm 0): application called MPI_Abort(MPI_COMM_WORLD, 1) - process 0
+
+x3001c0s1b0n0.hsn.cm.polaris.alcf.anl.gov: rank 0 exited with code 1
+omm_native_r2 100000 steps in 64.72 s = 267.0 ns/day
+omm_charmm_r2 50000 steps in 37.23 s = 232.0 ns/day
+namd_npt_gpu_c1_r2 PERFORMANCE: 100000  averaging 194.067 ns/day, 0.000890412 sec/step with standard deviation 3.62652e-06 [Partition 0][Node 0] End of program
+namd_npt_gpu_c8_r2 PERFORMANCE: 100000  averaging 195.604 ns/day, 0.000883417 sec/step with standard deviation 2.84361e-06 [Partition 0][Node 0] End of program
+namd_npt_gpu_tuned_c1_r2 PERFORMANCE: 100000  averaging 248.459 ns/day, 0.000695486 sec/step with standard deviation 6.1932e-06 [Partition 0][Node 0] End of program
+namd_npt_gpu_tuned_c8_r2 PERFORMANCE: 100000  averaging 248.805 ns/day, 0.00069452 sec/step with standard deviation 2.86476e-06 [Partition 0][Node 0] End of program

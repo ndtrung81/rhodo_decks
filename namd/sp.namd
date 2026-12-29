@@ -1,0 +1,12 @@
+# Single-point energies and forces, no constraints (compare with lammps/in.rhodo.sp)
+source              common.namd
+outputName          sp
+temperature         0
+rigidBonds          none
+timestep            1.0
+PMETolerance        1e-8
+PMEInterpOrder      8
+PMEGridSpacing      0.5
+outputEnergies      1
+run 0
+output onlyforces   sp              ;# writes sp.force, binary, kcal/mol/A

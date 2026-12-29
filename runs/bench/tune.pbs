@@ -1,0 +1,55 @@
+#!/bin/bash -l
+#PBS -N rhodo_tune
+#PBS -A LASSCF_gpudev
+#PBS -l select=1:system=polaris
+#PBS -l walltime=0:30:00
+#PBS -q debug
+#PBS -l filesystems=home:grand
+#PBS -j oe
+# rhodo on ONE A100: tuning. Screening runs 4 setups at once, one per GPU; final timings go one at a time on GPU 0.
+cd $PBS_O_WORKDIR; W=$PWD; TOP=$W/../../..
+module swap PrgEnv-nvidia PrgEnv-gnu; module load cuda/13.0
+GMX=$TOP/gromacs/install/bin/gmx_mpi; NAMD=$TOP/namd-3.0.1/namd3; PY=$TOP/openmm-8.5/bin/python
+O=$W/out.${PBS_JOBID%%.*}; mkdir -p $O
+ulimit -c 0; export OPENMM_CPU_THREADS=4 OPENBLAS_NUM_THREADS=1 CUDA_DEVICE_ORDER=PCI_BUS_ID
+nvidia-smi; nvidia-smi topo -m; lscpu | grep -E 'Model name|Core|NUMA'
+
+# cores local to GPU $1 first (one hardware thread per core), then the other cores
+cores() { local bus loc; bus=$(nvidia-smi -i $1 --query-gpu=pci.bus_id --format=csv,noheader | tr A-Z a-z | sed 's/^0000//')
+  loc=$(cat /sys/bus/pci/devices/$bus/local_cpulist)
+  python3 - "$loc" <<'P'
+import sys
+loc=set()
+for p in sys.argv[1].split(','):
+    a,_,b=p.partition('-'); loc|=set(range(int(a),int(b or a)+1))
+n=[c for c in range(32)]
+print(*sorted(n,key=lambda c:(c not in loc,c)))
+P
+}
+first() { echo $CORES | cut -d' ' -f1-$1 | tr ' ' ,; }
+
+
+# each run: <gpu> <name> <tag>; prints "name ns/day"
+namd() { local g=$1 v=$2 t=namd_$2_$3 CORES="$(cores $1)"
+  CUDA_VISIBLE_DEVICES=$g timeout 100 $NAMD +p1 +setcpuaffinity +pemap $(first 1) +commap $(echo $CORES | cut -d' ' -f2) +devices 0 namd/tune_$v.namd > $O/$t.log 2>&1
+  echo "$t $(grep PERFORMANCE: $O/$t.log | tail -1 | sed -n 's/.*averaging \([0-9.]*\) ns.*/\1/p') T=$(grep ^ENERGY: $O/$t.log | tail -1 | awk '{print $16}')"; }
+omm() { local g=$1 v=$2 t=omm_$2_$3 CORES="$(cores $1)"
+  CUDA_VISIBLE_DEVICES=$g taskset -c $(first 4) timeout 100 $PY omm/bench2.py npt --data ../../lammps/data.rhodo --platform CUDA --report 5000 --steps 80000 ${OPT[$v]} > $O/$t.log 2>&1
+  echo "$t $(sed -n 's/.*= \([0-9.]*\) ns.day/\1/p' $O/$t.log) T=$(awk '$1>0 && NF==4{s+=$2;n++}END{if(n)print s/n}' $O/$t.log)"; }
+gmx() { local n=$1 l=$2 t=gmx_npt_vr_ugpu_c$1_l$2_$3 CORES="$(cores 0)"; mkdir -p $O/$t; ( cd $O/$t
+  CUDA_VISIBLE_DEVICES=0 OMP_NUM_THREADS=$n OMP_PLACES=cores OMP_PROC_BIND=close timeout 100 mpiexec -n 1 --ppn 1 --cpu-bind list:$(first $n) \
+   $GMX mdrun -s $W/gmx/npt_vr.tpr -ntomp $n -nstlist $l -nb gpu -pme gpu -bonded gpu -update gpu -resethway -noconfout -g md.log > run.log 2>&1 )
+  echo "$t $(awk '/^Performance:/{print $2}' $O/$t/md.log)"; }
+declare -A OPT=( [n25]="--switch native" [n100]="--switch native --baro 100" [n100np]="--switch native --baro 100 --nopmestream" [nNVT]="--switch native --baro 0"
+  [n25mix]="--switch native --precision mixed" [n100mix]="--switch native --baro 100 --precision mixed" [c100]="--switch charmm --baro 100" [c100np]="--switch charmm --baro 100 --nopmestream" )
+
+echo "### screening, 4 at a time"
+{ for set in "namd a b c d" "namd e f g h" "omm n25 n100 n100np nNVT" "omm n25mix n100mix c100 c100np"; do
+    set -- $set; k=$1; shift; g=0; for v in "$@"; do $k $g $v s & g=$((g+1)); done; wait; done; } 2>&1 | tee $O/screen.txt
+pick() { grep -E "^$1_s [0-9.]+ " $O/screen.txt | sort -k2,2nr | head -1 | sed -E 's/^[a-z]+_(.*)_s .*/\1/'; }
+N=$(pick 'namd_[a-h]'); S=$(pick 'omm_(n25|n100|n100np)'); M=$(pick 'omm_n(25|100)mix'); C=$(pick 'omm_c100(np)?')
+echo "### final timings, one at a time: NAMD $N, OpenMM $S $M $C"
+for r in r1 r2; do
+  [ -n "$N" ] && namd 0 $N $r; for v in $S $M $C; do omm 0 $v $r; done
+  gmx 16 100 $r; gmx 32 100 $r; gmx 16 200 $r; gmx 32 200 $r
+done 2>&1 | tee $O/summary.txt

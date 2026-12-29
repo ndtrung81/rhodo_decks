@@ -1,0 +1,20 @@
+#!/bin/bash -l
+#PBS -N omm_check
+#PBS -A LASSCF_gpudev
+#PBS -l select=1:system=polaris
+#PBS -l walltime=0:10:00
+#PBS -q debug
+#PBS -l filesystems=home:grand
+#PBS -j oe
+# Verifies the OpenMM 8.5 CUDA install. One independent test per GPU, run concurrently.
+cd $PBS_O_WORKDIR
+PY=${PY:-$PWD/../../../openmm-8.5/bin/python}
+R=../../openmm/rhodo_openmm.py; DATA=../../lammps/data.rhodo
+export OPENBLAS_NUM_THREADS=1 OPENMM_CPU_THREADS=8
+nvidia-smi; lscpu | grep -E 'Model name|Core|NUMA'
+CUDA_VISIBLE_DEVICES=0 timeout 240 $PY -m openmm.testInstallation > install.log 2>&1 &
+CUDA_VISIBLE_DEVICES=1 timeout 240 $PY $R sp  --data $DATA --platform CUDA --out forces_cuda.npy > sp.log 2>&1 &
+CUDA_VISIBLE_DEVICES=2 timeout 240 $PY $R npt --data $DATA --platform CUDA --steps 10000 > npt_charmm.log 2>&1 &
+CUDA_VISIBLE_DEVICES=3 timeout 240 $PY $R npt --data $DATA --platform CUDA --steps 10000 --switch native > npt_native.log 2>&1 &
+wait
+for f in install sp npt_charmm npt_native; do echo "== $f"; (head -4; echo ...; tail -8) < $f.log; done

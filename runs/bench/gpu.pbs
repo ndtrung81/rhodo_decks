@@ -1,0 +1,55 @@
+#!/bin/bash -l
+#PBS -N rhodo_gpu
+#PBS -A LASSCF_gpudev
+#PBS -l select=1:system=polaris
+#PBS -l walltime=0:30:00
+#PBS -q debug
+#PBS -l filesystems=home:grand
+#PBS -j oe
+# rhodo on ONE A100: GROMACS, NAMD, OpenMM. Timed runs go one at a time; only the checks run side by side.
+cd $PBS_O_WORKDIR; W=$PWD; TOP=$W/../../..
+module swap PrgEnv-nvidia PrgEnv-gnu; module load cuda/13.0
+GMX=$TOP/gromacs/install/bin/gmx_mpi; NAMD=$TOP/namd-3.0.1/namd3; PY=$TOP/openmm-8.5/bin/python
+O=$W/out.${PBS_JOBID%%.*}; mkdir -p $O
+ulimit -c 0; export OPENBLAS_NUM_THREADS=1 CUDA_DEVICE_ORDER=PCI_BUS_ID
+nvidia-smi; nvidia-smi topo -m; lscpu | grep -E 'Model name|Core|NUMA'
+
+# cores local to GPU $1 first (one hardware thread per core), then the other cores
+cores() { local bus loc; bus=$(nvidia-smi -i $1 --query-gpu=pci.bus_id --format=csv,noheader | tr A-Z a-z | sed 's/^0000//')
+  loc=$(cat /sys/bus/pci/devices/$bus/local_cpulist)
+  python3 - "$loc" <<'P'
+import sys
+loc=set()
+for p in sys.argv[1].split(','):
+    a,_,b=p.partition('-'); loc|=set(range(int(a),int(b or a)+1))
+n=[c for c in range(32)]
+print(*sorted(n,key=lambda c:(c not in loc,c)))
+P
+}
+first() { echo $CORES | cut -d' ' -f1-$1 | tr ' ' ,; }
+
+echo "### checks (one GPU each, not timed)"
+for g in 0 1 2; do CORES=$(cores $g); C[$g]=$(first 8); echo "GPU $g cores ${C[$g]}"; done
+CUDA_VISIBLE_DEVICES=0 taskset -c ${C[0]} timeout 150 $PY omm/bench.py sp --data ../../lammps/data.rhodo --platform CUDA --out $O/forces_cuda.npy > $O/omm_sp.log 2>&1 &
+CUDA_VISIBLE_DEVICES=1 taskset -c ${C[1]} timeout 150 $PY -m openmm.testInstallation > $O/omm_install.log 2>&1 &
+CUDA_VISIBLE_DEVICES=2 taskset -c ${C[2]} timeout 150 $NAMD +p8 namd/smoke.namd > $O/namd_smoke.log 2>&1 &
+wait; cat $O/omm_sp.log; tail -8 $O/omm_install.log; tail -5 $O/namd_smoke.log
+
+G=0; CORES=$(cores $G); export CUDA_VISIBLE_DEVICES=$G
+echo "### timed runs on GPU $G, core order: $CORES"
+gmx() { local n=$1 r=$2 t=gmx_c$1_r$2; mkdir -p $O/$t; ( cd $O/$t
+  OMP_NUM_THREADS=$n OMP_PLACES=cores OMP_PROC_BIND=close timeout 100 mpiexec -n 1 --ppn 1 --cpu-bind list:$(first $n) \
+   $GMX mdrun -s $W/gmx/npt_gpu.tpr -ntomp $n -nb gpu -pme gpu -bonded gpu -update gpu -resethway -noconfout -g md.log > run.log 2>&1 )
+  echo "$t $(grep Performance: $O/$t/md.log || tail -3 $O/$t/run.log)"; }
+namd() { local d=$1 n=$2 t=namd_$1_c$2_r$3
+  timeout 100 $NAMD +p$n +setcpuaffinity +pemap $(first $n) +commap $(echo $CORES | cut -d" " -f$((n+1))) +devices 0 namd/$d.namd > $O/$t.log 2>&1
+  grep -q "Running with GPU-resident mode" $O/$t.log || echo "WARNING $t: not GPU-resident"
+  echo "$t $(grep -E 'ns/day' $O/$t.log | tail -1 || true) $(tail -1 $O/$t.log)"; }
+omm() { local t=omm_$1_r$2
+  taskset -c $(first 8) timeout 100 $PY omm/bench.py npt --data ../../lammps/data.rhodo --platform CUDA --switch $1 --steps $3 --report 5000 > $O/$t.log 2>&1
+  echo "$t $(tail -1 $O/$t.log)"; }
+for r in 1 2; do   # interleaved, so drift hits every code alike
+  for n in 4 8 16 32; do gmx $n $r; done
+  omm native $r 100000; omm charmm $r 50000
+  namd npt_gpu 1 $r; namd npt_gpu 8 $r; namd npt_gpu_tuned 1 $r; namd npt_gpu_tuned 8 $r
+done 2>&1 | tee $O/summary.txt

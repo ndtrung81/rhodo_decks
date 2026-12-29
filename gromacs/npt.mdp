@@ -1,0 +1,39 @@
+; Equivalent of LAMMPS bench/in.rhodo: 100 steps of 2 fs, 300 K, P = 0 along z, fixed x and y
+; velocity Verlet, as LAMMPS: starts from the same t = 0 velocities and reports the same on-step T.
+; md-vv has no GPU update; for GPU production use integrator = md with Parrinello-Rahman, tau-p = 6.28
+integrator              = md-vv
+dt                      = 0.002
+nsteps                  = 100
+continuation            = no
+gen-vel                 = no
+nstenergy               = 50
+nstlog                  = 50
+nstcalcenergy           = 10
+; fix shake ... m 1.0 a 232: all X-H bonds, water rigid through SETTLE in the topology
+constraints             = h-bonds
+constraint-algorithm    = LINCS
+; pair_style lj/charmm/coul/long 8.0 10.0
+cutoff-scheme           = Verlet
+vdwtype                 = Cut-off
+vdw-modifier            = Potential-switch
+rvdw-switch             = 0.8
+rvdw                    = 1.0
+DispCorr                = no
+; kspace_style pppm 1e-4
+coulombtype             = PME
+rcoulomb                = 1.0
+pme-order               = 4
+fourierspacing          = 0.12
+; fix npt temp 300 300 100. LAMMPS Tdamp is 1/omega, GROMACS tau-t is the period: tau-t = 2 pi Tdamp
+tcoupl                  = nose-hoover
+nh-chain-length         = 1
+tc-grps                 = System
+ref-t                   = 300
+tau-t                   = 0.628
+; fix npt z 0 0 1000: zero compressibility keeps x and y fixed.
+; MTTK in GROMACS does not work with constraints, so C-rescale stands in; tau-p is a relaxation time
+pcoupl                  = C-rescale
+pcoupltype              = semiisotropic
+compressibility         = 0 4.5e-5
+ref-p                   = 0 0
+tau-p                   = 1.0

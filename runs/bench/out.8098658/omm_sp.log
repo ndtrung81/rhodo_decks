@@ -1,0 +1,9 @@
+platform CUDA
+bond                 2538.000342
+angle                8393.353903
+urey-bradley         2528.026594
+dihedral             5211.788947
+improper              213.511734
+nonbonded          -61116.795348
+LJ                  -4571.716826
+total              -46803.831341 kcal/mol

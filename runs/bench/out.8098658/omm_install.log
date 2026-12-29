@@ -1,0 +1,48 @@
+Failed to read file: /var/tmp/pbs.8098658.polaris-pbs-01.hsn.cm.polaris.alcf.anl.gov/dep-983405.d
+Failed to read file: /var/tmp/pbs.8098658.polaris-pbs-01.hsn.cm.polaris.alcf.anl.gov/dep-e968a9.d
+Failed to read file: /var/tmp/pbs.8098658.polaris-pbs-01.hsn.cm.polaris.alcf.anl.gov/dep-124566.d
+Failed to read file: /var/tmp/pbs.8098658.polaris-pbs-01.hsn.cm.polaris.alcf.anl.gov/dep-5ffa20.d
+Failed to read file: /var/tmp/pbs.8098658.polaris-pbs-01.hsn.cm.polaris.alcf.anl.gov/dep-181eca.d
+Failed to read file: /var/tmp/pbs.8098658.polaris-pbs-01.hsn.cm.polaris.alcf.anl.gov/dep-b52e92.d
+Failed to read file: /var/tmp/pbs.8098658.polaris-pbs-01.hsn.cm.polaris.alcf.anl.gov/dep-48ba05.d
+Failed to read file: /var/tmp/pbs.8098658.polaris-pbs-01.hsn.cm.polaris.alcf.anl.gov/dep-31776d.d
+Failed to read file: /var/tmp/pbs.8098658.polaris-pbs-01.hsn.cm.polaris.alcf.anl.gov/dep-dbdc5f.d
+Failed to read file: /var/tmp/pbs.8098658.polaris-pbs-01.hsn.cm.polaris.alcf.anl.gov/dep-c67e53.d
+Failed to read file: /var/tmp/pbs.8098658.polaris-pbs-01.hsn.cm.polaris.alcf.anl.gov/dep-809af2.d
+Failed to read file: /var/tmp/pbs.8098658.polaris-pbs-01.hsn.cm.polaris.alcf.anl.gov/dep-d3a8da.d
+Failed to read file: /var/tmp/pbs.8098658.polaris-pbs-01.hsn.cm.polaris.alcf.anl.gov/dep-e0b571.d
+Failed to read file: /var/tmp/pbs.8098658.polaris-pbs-01.hsn.cm.polaris.alcf.anl.gov/dep-35c011.d
+Failed to read file: /var/tmp/pbs.8098658.polaris-pbs-01.hsn.cm.polaris.alcf.anl.gov/dep-fe86cd.d
+Failed to read file: /var/tmp/pbs.8098658.polaris-pbs-01.hsn.cm.polaris.alcf.anl.gov/dep-94d2ec.d
+Failed to read file: /var/tmp/pbs.8098658.polaris-pbs-01.hsn.cm.polaris.alcf.anl.gov/dep-5bff4c.d
+Failed to read file: /var/tmp/pbs.8098658.polaris-pbs-01.hsn.cm.polaris.alcf.anl.gov/dep-a2c574.d
+Failed to read file: /var/tmp/pbs.8098658.polaris-pbs-01.hsn.cm.polaris.alcf.anl.gov/dep-7a93aa.d
+Failed to read file: /var/tmp/pbs.8098658.polaris-pbs-01.hsn.cm.polaris.alcf.anl.gov/dep-598df4.d
+Failed to read file: /var/tmp/pbs.8098658.polaris-pbs-01.hsn.cm.polaris.alcf.anl.gov/dep-a987b7.d
+Failed to read file: /var/tmp/pbs.8098658.polaris-pbs-01.hsn.cm.polaris.alcf.anl.gov/dep-402306.d
+Failed to read file: /var/tmp/pbs.8098658.polaris-pbs-01.hsn.cm.polaris.alcf.anl.gov/dep-0a8cf0.d
+1 warning generated.
+Failed to read file: /var/tmp/pbs.8098658.polaris-pbs-01.hsn.cm.polaris.alcf.anl.gov/dep-06a9a5.d
+1 warning generated.
+Failed to read file: /var/tmp/pbs.8098658.polaris-pbs-01.hsn.cm.polaris.alcf.anl.gov/dep-4fecce.d
+
+OpenMM Version: 8.5.2
+Git Revision: 36a30cbca54e727b216b606f3c011b67201eb8b4
+
+There are 4 Platforms available:
+
+1 Reference - Successfully computed forces
+2 CPU - Successfully computed forces
+3 CUDA - Successfully computed forces
+4 OpenCL - Successfully computed forces
+
+Median difference in forces between platforms:
+
+Reference vs. CPU: 6.29215e-06
+Reference vs. CUDA: 6.74839e-06
+CPU vs. CUDA: 7.21024e-07
+Reference vs. OpenCL: 6.74321e-06
+CPU vs. OpenCL: 7.46468e-07
+CUDA vs. OpenCL: 1.83365e-07
+
+All differences are within tolerance.

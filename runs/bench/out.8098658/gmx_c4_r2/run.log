@@ -1,0 +1,28 @@
+      :-) GROMACS - gmx mdrun, 2026.4-dev-20261002-6c69f720aa-unknown (-:
+
+Executable:   /lus/grand/projects/LASSCF_gpudev/ndtrung/rhodo_decks/runs/bench/../../../gromacs/install/bin/gmx_mpi
+Data prefix:  /lus/grand/projects/LASSCF_gpudev/ndtrung/rhodo_decks/runs/bench/../../../gromacs/install
+Working dir:  /lus/grand/projects/LASSCF_gpudev/ndtrung/rhodo_decks/runs/bench/out.8098658/gmx_c4_r2
+Command line:
+  gmx_mpi mdrun -s /lus/grand/projects/LASSCF_gpudev/ndtrung/rhodo_decks/runs/bench/gmx/npt_gpu.tpr -ntomp 4 -nb gpu -pme gpu -bonded gpu -update gpu -resethway -noconfout -g md.log
+
+Reading file /lus/grand/projects/LASSCF_gpudev/ndtrung/rhodo_decks/runs/bench/gmx/npt_gpu.tpr, VERSION 2026.4-dev-20261002-6c69f720aa-unknown (single precision)
+Changing nstlist from 10 to 50, rlist from 1 to 1.159
+
+
+-------------------------------------------------------
+Program:     gmx mdrun, version 2026.4-dev-20261002-6c69f720aa-unknown
+Source file: src/gromacs/taskassignment/decidegpuusage.cpp (line 872)
+Function:    bool gmx::decideWhetherToUseGpuForUpdate(bool, bool, PmeRunMode, bool, bool, TaskTarget, bool, const t_inputrec&, const gmx_mtop_t&, bool, bool, bool, bool, bool, const MDLogger&)
+
+Inconsistency in user input:
+Update task can not run on the GPU, because the following condition(s) were
+not satisfied:
+  Nose-Hoover temperature coupling is not supported.
+
+For more information and tips for troubleshooting, please check the GROMACS
+website at https://manual.gromacs.org/current/user-guide/run-time-errors.html
+-------------------------------------------------------
+MPICH ERROR [Rank 0] [job id d323075b-23c6-41ab-b227-e031760ba314] [Mon Dec 28 15:36:02 2026] [x3001c0s1b0n0] - Abort(1) (rank 0 in comm 0): application called MPI_Abort(MPI_COMM_WORLD, 1) - process 0
+
+x3001c0s1b0n0.hsn.cm.polaris.alcf.anl.gov: rank 0 exited with code 1

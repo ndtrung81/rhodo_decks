@@ -1,0 +1,16 @@
+namd_h_r1 297.227 T=299.8768
+omm_n100_r1 294.4 T=282.789
+omm_n100mix_r1 294.4 T=282.08
+omm_c100_r1 259.3 T=282.392
+gmx_npt_vr_ugpu_c16_l100_r1 633.714
+gmx_npt_vr_ugpu_c32_l100_r1 641.775
+gmx_npt_vr_ugpu_c16_l200_r1 625.321
+gmx_npt_vr_ugpu_c32_l200_r1 633.345
+namd_h_r2 298.674 T=300.2506
+omm_n100_r2 299.8 T=282.284
+omm_n100mix_r2 303.8 T=281.935
+omm_c100_r2 255.6 T=282.714
+gmx_npt_vr_ugpu_c16_l100_r2 634.947
+gmx_npt_vr_ugpu_c32_l100_r2 642.208
+gmx_npt_vr_ugpu_c16_l200_r2 630.207
+gmx_npt_vr_ugpu_c32_l200_r2 633.174

@@ -1,0 +1,64 @@
+margin 2
+GPUAtomMigration on
+twoAwayZ on
+GPUresident on
+# Equivalent of LAMMPS bench/in.rhodo: 100 steps of 2 fs, 300 K, P = 0 along z, fixed x and y
+# Settings shared by sp.namd and npt.namd
+structure           rhodo.psf
+paraTypeCharmm      on
+parameters          rhodo.prm
+coordinates         rhodo.pdb
+binCoordinates      rhodo.coor      ;# full precision, overrides the PDB
+
+cellBasisVector1    55.0  0.0  0.0
+cellBasisVector2     0.0 77.0  0.0
+cellBasisVector3     0.0  0.0 72.7261
+cellOrigin           0.0  0.0 -0.00155
+wrapAll             off
+
+# pair_style lj/charmm/coul/long 8.0 10.0; NAMD's default LJ switch is the same CHARMM function
+cutoff              10.0
+switching           on
+switchdist          8.0
+vdwForceSwitching   off
+pairlistdist        12.0
+LJcorrection        off
+# special_bonds charmm + dihedral weights: 1-4 pairs at full strength with the 1-4 LJ parameters
+exclude             scaled1-4
+1-4scaling          1.0
+PME                 yes
+nonbondedFreq       1
+fullElectFrequency  1
+
+outputName tune_g
+binVelocities rhodo.vel
+seed                12345
+
+timestep            2.0
+# fix shake ... m 1.0 a 232
+rigidBonds          all
+useSettle           on
+# kspace_style pppm 1e-4
+PMEInterpOrder      4
+PMEGridSpacing      1.0
+
+# NAMD has no deterministic Nose-Hoover chain for the particles, so Langevin is used
+langevin            on
+langevinTemp        300.0
+langevinDamping     1.0
+langevinHydrogen    off
+
+# fix npt z 0 0 1000: period = 2 pi Pdamp
+langevinPiston       on
+langevinPistonTarget 0.0
+langevinPistonPeriod 6283.0
+langevinPistonDecay  3141.0
+langevinPistonTemp   300.0
+useGroupPressure     yes
+useFlexibleCell      yes
+useConstantArea      yes
+
+outputEnergies 5000
+outputPressure 5000
+outputTiming 5000
+run 100000

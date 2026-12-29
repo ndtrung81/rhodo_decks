@@ -1,0 +1,16 @@
+gmx_npt_vr_ugpu_c8_l0_r1 Performance:      583.972        0.041        0.296          108.143 
+gmx_npt_vr_ugpu_c4_l0_r1 Performance:      532.766        0.045        0.324           98.660 
+gmx_npt_vr_ugpu_c16_l0_r1 Performance:      597.819        0.040        0.289          110.707 
+gmx_npt_vr_ugpu_c32_l0_r1 Performance:      610.824        0.039        0.283          113.116 
+gmx_npt_vr_ugpu_c8_l100_r1 Performance:      627.845        0.038        0.275          116.268 
+gmx_npt_vr_ugpu_c8_l200_r1 Performance:      625.376        0.038        0.276          115.810 
+gmx_npt_gpu_ucpu_c8_l0_r1 Performance:      423.449        0.057        0.408           78.416 
+gmx_npt_gpu_ucpu_c32_l0_r1 Performance:      405.956        0.059        0.426           75.177 
+gmx_npt_vr_ugpu_c4_l0_r2 Performance:      531.107        0.045        0.325           98.353 
+gmx_npt_vr_ugpu_c8_l0_r2 Performance:      583.478        0.041        0.296          108.051 
+gmx_npt_vr_ugpu_c16_l0_r2 Performance:      598.095        0.040        0.289          110.758 
+gmx_npt_vr_ugpu_c32_l0_r2 Performance:      610.569        0.039        0.283          113.068 
+gmx_npt_vr_ugpu_c8_l100_r2 Performance:      628.016        0.038        0.275          116.299 
+gmx_npt_vr_ugpu_c8_l200_r2 Performance:      628.149        0.038        0.275          116.324 
+gmx_npt_gpu_ucpu_c8_l0_r2 Performance:      428.033        0.056        0.404           79.265 
+gmx_npt_gpu_ucpu_c32_l0_r2 Performance:      431.014        0.056        0.401           79.817 

@@ -1,0 +1,95 @@
+
+Lmod is automatically replacing "nvidia/25.9" with "gcc-native/14".
+
+
+Due to MODULEPATH changes, the following have been reloaded:
+  1) cray-libsci/26.03.0     2) cray-mpich/9.1.0
+
+Mon Dec 28 17:18:19 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 580.65.06              Driver Version: 580.65.06      CUDA Version: 13.0     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA A100-SXM4-40GB          On  |   00000000:07:00.0 Off |                    0 |
+| N/A   43C    P0             59W /  400W |       0MiB /  40960MiB |      0%      Default |
+|                                         |                        |             Disabled |
++-----------------------------------------+------------------------+----------------------+
+|   1  NVIDIA A100-SXM4-40GB          On  |   00000000:46:00.0 Off |                    0 |
+| N/A   46C    P0             55W /  400W |       0MiB /  40960MiB |      0%      Default |
+|                                         |                        |             Disabled |
++-----------------------------------------+------------------------+----------------------+
+|   2  NVIDIA A100-SXM4-40GB          On  |   00000000:85:00.0 Off |                    0 |
+| N/A   40C    P0             57W /  400W |       0MiB /  40960MiB |      0%      Default |
+|                                         |                        |             Disabled |
++-----------------------------------------+------------------------+----------------------+
+|   3  NVIDIA A100-SXM4-40GB          On  |   00000000:C7:00.0 Off |                    0 |
+| N/A   47C    P0             55W /  400W |       0MiB /  40960MiB |      0%      Default |
+|                                         |                        |             Disabled |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+	[4mGPU0	GPU1	GPU2	GPU3	CPU Affinity	NUMA Affinity	GPU NUMA ID[0m
+GPU0	 X 	NV4	NV4	NV4	24-31,56-63	3		N/A
+GPU1	NV4	 X 	NV4	NV4	16-23,48-55	2		N/A
+GPU2	NV4	NV4	 X 	NV4	8-15,40-47	1		N/A
+GPU3	NV4	NV4	NV4	 X 	0-7,32-39	0		N/A
+
+Legend:
+
+  X    = Self
+  SYS  = Connection traversing PCIe as well as the SMP interconnect between NUMA nodes (e.g., QPI/UPI)
+  NODE = Connection traversing PCIe as well as the interconnect between PCIe Host Bridges within a NUMA node
+  PHB  = Connection traversing PCIe as well as a PCIe Host Bridge (typically the CPU)
+  PXB  = Connection traversing multiple PCIe bridges (without traversing the PCIe Host Bridge)
+  PIX  = Connection traversing at most a single PCIe bridge
+  NV#  = Connection traversing a bonded set of # NVLinks
+Model name:                              AMD EPYC 7543P 32-Core Processor
+Core(s) per socket:                      32
+NUMA node(s):                            4
+NUMA node0 CPU(s):                       0-7,32-39
+NUMA node1 CPU(s):                       8-15,40-47
+NUMA node2 CPU(s):                       16-23,48-55
+NUMA node3 CPU(s):                       24-31,56-63
+### screening, 4 at a time
+namd_c_s 287.516 T=300.5512
+namd_b_s 285.572 T=300.2653
+namd_d_s 275.88 T=299.9912
+namd_a_s 263.46 T=299.8326
+namd_h_s 296.536 T=300.0536
+namd_f_s 288.302 T=300.1998
+namd_e_s 272.238 T=299.8010
+namd_g_s 269.251 T=299.2838
+omm_nNVT_s 324.3 T=282.589
+omm_n100_s 300.5 T=282.6
+omm_n25_s 270.5 T=282.584
+omm_n100np_s 250.0 T=282.845
+omm_n100mix_s 294.8 T=283.196
+omm_c100_s 260.4 T=282.247
+omm_n25mix_s 264.5 T=282.238
+omm_c100np_s 224.5 T=282.418
+### final timings, one at a time: NAMD h, OpenMM n100 n100mix c100
+namd_h_r1 297.227 T=299.8768
+omm_n100_r1 294.4 T=282.789
+omm_n100mix_r1 294.4 T=282.08
+omm_c100_r1 259.3 T=282.392
+gmx_npt_vr_ugpu_c16_l100_r1 633.714
+gmx_npt_vr_ugpu_c32_l100_r1 641.775
+gmx_npt_vr_ugpu_c16_l200_r1 625.321
+gmx_npt_vr_ugpu_c32_l200_r1 633.345
+namd_h_r2 298.674 T=300.2506
+omm_n100_r2 299.8 T=282.284
+omm_n100mix_r2 303.8 T=281.935
+omm_c100_r2 255.6 T=282.714
+gmx_npt_vr_ugpu_c16_l100_r2 634.947
+gmx_npt_vr_ugpu_c32_l100_r2 642.208
+gmx_npt_vr_ugpu_c16_l200_r2 630.207
+gmx_npt_vr_ugpu_c32_l200_r2 633.174

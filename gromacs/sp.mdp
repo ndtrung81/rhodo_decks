@@ -1,0 +1,29 @@
+; Single-point energies and forces, no constraints (compare with lammps/in.rhodo.sp)
+define                  = -DFLEXIBLE
+integrator              = md
+nsteps                  = 0
+dt                      = 0.001
+continuation            = yes
+constraints             = none
+comm-mode               = none
+nstfout                 = 1
+nstxout                 = 1
+nstenergy               = 1
+nstcalcenergy           = 1
+nstlog                  = 1
+cutoff-scheme           = Verlet
+verlet-buffer-tolerance = -1
+rlist                   = 1.15
+; LJ switched to zero from 0.8 to 1.0 nm. GROMACS uses a quintic switch, LAMMPS the CHARMM one.
+vdwtype                 = Cut-off
+vdw-modifier            = Potential-switch
+rvdw-switch             = 0.8
+rvdw                    = 1.0
+DispCorr                = no
+coulombtype             = PME
+coulomb-modifier        = None
+rcoulomb                = 1.0
+; tight PME so that Ewald error does not hide other differences
+ewald-rtol              = 1e-8
+pme-order               = 8
+fourierspacing          = 0.05

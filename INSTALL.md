@@ -1,0 +1,55 @@
+# Getting the codes
+
+This repository ships **no binaries**. The job scripts in `runs/bench` expect the codes next to the repository:
+
+    parent/
+      rhodo_decks/            this repository
+      gromacs/install/        GROMACS, bin/gmx_mpi
+      namd-3.0.1/namd3
+      openmm-8.5/             Python virtual environment
+
+| Code | Version used here | Download | Source | Container |
+|---|---|---|---|---|
+| OpenMM | 8.5.2, CUDA 12 wheel | pip | github.com/openmm/openmm | none used; build one from pip |
+| GROMACS | 2026.4, commit `6c69f720aa` | source only | gitlab.com/gromacs/gromacs | `nvcr.io/hpc/gromacs:2023.2` |
+| NAMD | 3.0.1, Linux-x86_64-netlrts-smp-CUDA | registration | registration | `nvcr.io/hpc/namd:3.0.1` |
+| LAMMPS | KOKKOS, reported values only | source only | github.com/lammps/lammps | `nvcr.io/hpc/lammps:patch_15Jun2023` |
+
+The container tags were present on NVIDIA's registry on 29 December 2026. **None of the containers were run for these
+results**, and the GROMACS and LAMMPS ones are much older than the versions compared here, so expect other speeds.
+
+## OpenMM
+
+    python3 -m venv openmm-8.5 && openmm-8.5/bin/pip install "openmm[cuda12]==8.5.2" numpy
+    openmm-8.5/bin/python -m openmm.testInstallation          # on a GPU node
+
+## GROMACS
+
+    git clone https://github.com/gromacs/gromacs.git && cd gromacs && git checkout 6c69f720aa && mkdir build && cd build
+    module use /soft/modulefiles; module load spack-pe-base cmake          # these three lines are for Polaris
+    module swap PrgEnv-nvidia PrgEnv-gnu; module load cuda/13.0
+    GTL="-L${CRAY_MPICH_ROOTDIR}/gtl/lib -Wl,-rpath,${CRAY_MPICH_ROOTDIR}/gtl/lib -lmpi_gtl_cuda"
+    cmake .. -DCMAKE_BUILD_TYPE=Release -DCMAKE_C_COMPILER=$(which mpicc) -DCMAKE_CXX_COMPILER=$(which mpicxx) \
+      -DGMX_MPI=ON -DGMX_GPU=CUDA -DCMAKE_CUDA_ARCHITECTURES=80 -DGMX_SIMD=AVX2_256 -DGMX_BUILD_OWN_FFTW=ON \
+      -DCMAKE_EXE_LINKER_FLAGS="$GTL" -DCMAKE_SHARED_LINKER_FLAGS="$GTL" -DCMAKE_INSTALL_PREFIX=$PWD/../install
+    make -j4 install          # -j16 on a compute node; login nodes allow 8 cores and 8 GB per user
+
+The force comparison also needs a double-precision CPU build: `-DGMX_DOUBLE=ON -DGMX_GPU=OFF`.
+
+## NAMD
+
+Register and download the 3.0.1 `Linux-x86_64-netlrts-smp-CUDA` build from <https://www.ks.uiuc.edu/Research/namd/>, then unpack it as
+`namd-3.0.1`. The licence does not allow it to be redistributed here. The source is on the same page; follow its `notes.txt`.
+
+## LAMMPS
+
+    git clone https://github.com/lammps/lammps.git && cd lammps && mkdir build && cd build
+    cmake ../cmake -C ../cmake/presets/kokkos-cuda.cmake -DKokkos_ARCH_ZEN3=ON -DKokkos_ARCH_AMPERE80=ON \
+      -DPKG_KSPACE=ON -DPKG_MOLECULE=ON -DPKG_RIGID=ON && make -j16
+
+## Running containers
+
+    apptainer pull namd.sif docker://nvcr.io/hpc/namd:3.0.1
+    cd rhodo_decks/namd && apptainer run --nv ../../namd.sif namd3 +p1 +devices 0 npt.namd
+
+`--nv` passes the GPU through. With Docker use `docker run --gpus all -v $PWD:/work -w /work IMAGE ...`.

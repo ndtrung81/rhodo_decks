@@ -1,0 +1,36 @@
+gmx_c4_r1 MPICH ERROR [Rank 0] [job id 513c2db8-4ff8-431b-bc14-228d8064f199] [Mon Dec 28 15:28:37 2026] [x3001c0s1b0n0] - Abort(1) (rank 0 in comm 0): application called MPI_Abort(MPI_COMM_WORLD, 1) - process 0
+
+x3001c0s1b0n0.hsn.cm.polaris.alcf.anl.gov: rank 0 exited with code 1
+gmx_c8_r1 MPICH ERROR [Rank 0] [job id 81dfdf20-61ff-48d7-b075-28d6f792d003] [Mon Dec 28 15:28:37 2026] [x3001c0s1b0n0] - Abort(1) (rank 0 in comm 0): application called MPI_Abort(MPI_COMM_WORLD, 1) - process 0
+
+x3001c0s1b0n0.hsn.cm.polaris.alcf.anl.gov: rank 0 exited with code 1
+gmx_c16_r1 MPICH ERROR [Rank 0] [job id fa9323d2-2696-41b2-84d4-28d0d6dd869f] [Mon Dec 28 15:28:38 2026] [x3001c0s1b0n0] - Abort(1) (rank 0 in comm 0): application called MPI_Abort(MPI_COMM_WORLD, 1) - process 0
+
+x3001c0s1b0n0.hsn.cm.polaris.alcf.anl.gov: rank 0 exited with code 1
+gmx_c32_r1 MPICH ERROR [Rank 0] [job id f1dc8518-3e6b-42f4-b4e4-791aff1b159c] [Mon Dec 28 15:28:39 2026] [x3001c0s1b0n0] - Abort(1) (rank 0 in comm 0): application called MPI_Abort(MPI_COMM_WORLD, 1) - process 0
+
+x3001c0s1b0n0.hsn.cm.polaris.alcf.anl.gov: rank 0 exited with code 1
+omm_native_r1 100000 steps in 64.69 s = 267.1 ns/day
+omm_charmm_r1 50000 steps in 37.15 s = 232.6 ns/day
+namd_npt_gpu_c1_r1 PERFORMANCE: 100000  averaging 192.918 ns/day, 0.000895717 sec/step with standard deviation 3.51702e-06 [Partition 0][Node 0] End of program
+namd_npt_gpu_c8_r1 PERFORMANCE: 100000  averaging 193.539 ns/day, 0.000892844 sec/step with standard deviation 6.17278e-06 [Partition 0][Node 0] End of program
+namd_npt_gpu_tuned_c1_r1 PERFORMANCE: 100000  averaging 250.063 ns/day, 0.000691026 sec/step with standard deviation 2.92846e-06 [Partition 0][Node 0] End of program
+namd_npt_gpu_tuned_c8_r1 PERFORMANCE: 100000  averaging 246.804 ns/day, 0.00070015 sec/step with standard deviation 7.13278e-06 [Partition 0][Node 0] End of program
+gmx_c4_r2 MPICH ERROR [Rank 0] [job id d323075b-23c6-41ab-b227-e031760ba314] [Mon Dec 28 15:36:02 2026] [x3001c0s1b0n0] - Abort(1) (rank 0 in comm 0): application called MPI_Abort(MPI_COMM_WORLD, 1) - process 0
+
+x3001c0s1b0n0.hsn.cm.polaris.alcf.anl.gov: rank 0 exited with code 1
+gmx_c8_r2 MPICH ERROR [Rank 0] [job id af03fcb8-beb1-4e69-831e-19416a93a43a] [Mon Dec 28 15:36:03 2026] [x3001c0s1b0n0] - Abort(1) (rank 0 in comm 0): application called MPI_Abort(MPI_COMM_WORLD, 1) - process 0
+
+x3001c0s1b0n0.hsn.cm.polaris.alcf.anl.gov: rank 0 exited with code 1
+gmx_c16_r2 MPICH ERROR [Rank 0] [job id 1942d973-3ec7-4529-b3f2-156edc228365] [Mon Dec 28 15:36:04 2026] [x3001c0s1b0n0] - Abort(1) (rank 0 in comm 0): application called MPI_Abort(MPI_COMM_WORLD, 1) - process 0
+
+x3001c0s1b0n0.hsn.cm.polaris.alcf.anl.gov: rank 0 exited with code 1
+gmx_c32_r2 MPICH ERROR [Rank 0] [job id 40813b77-f4e6-4457-8c1d-9e40523cc7d0] [Mon Dec 28 15:36:05 2026] [x3001c0s1b0n0] - Abort(1) (rank 0 in comm 0): application called MPI_Abort(MPI_COMM_WORLD, 1) - process 0
+
+x3001c0s1b0n0.hsn.cm.polaris.alcf.anl.gov: rank 0 exited with code 1
+omm_native_r2 100000 steps in 64.72 s = 267.0 ns/day
+omm_charmm_r2 50000 steps in 37.23 s = 232.0 ns/day
+namd_npt_gpu_c1_r2 PERFORMANCE: 100000  averaging 194.067 ns/day, 0.000890412 sec/step with standard deviation 3.62652e-06 [Partition 0][Node 0] End of program
+namd_npt_gpu_c8_r2 PERFORMANCE: 100000  averaging 195.604 ns/day, 0.000883417 sec/step with standard deviation 2.84361e-06 [Partition 0][Node 0] End of program
+namd_npt_gpu_tuned_c1_r2 PERFORMANCE: 100000  averaging 248.459 ns/day, 0.000695486 sec/step with standard deviation 6.1932e-06 [Partition 0][Node 0] End of program
+namd_npt_gpu_tuned_c8_r2 PERFORMANCE: 100000  averaging 248.805 ns/day, 0.00069452 sec/step with standard deviation 2.86476e-06 [Partition 0][Node 0] End of program

@@ -1,0 +1,44 @@
+#!/bin/bash -l
+#PBS -N rhodo_gmx
+#PBS -A LASSCF_gpudev
+#PBS -l select=1:system=polaris
+#PBS -l walltime=0:30:00
+#PBS -q debug
+#PBS -l filesystems=home:grand
+#PBS -j oe
+# rhodo on ONE A100: GROMACS. Timed runs go one at a time; only the checks run side by side.
+cd $PBS_O_WORKDIR; W=$PWD; TOP=$W/../../..
+module swap PrgEnv-nvidia PrgEnv-gnu; module load cuda/13.0
+GMX=$TOP/gromacs/install/bin/gmx_mpi; NAMD=$TOP/namd-3.0.1/namd3; PY=$TOP/openmm-8.5/bin/python
+O=$W/out.${PBS_JOBID%%.*}; mkdir -p $O
+ulimit -c 0; export OPENBLAS_NUM_THREADS=1 CUDA_DEVICE_ORDER=PCI_BUS_ID
+nvidia-smi; nvidia-smi topo -m; lscpu | grep -E 'Model name|Core|NUMA'
+
+# cores local to GPU $1 first (one hardware thread per core), then the other cores
+cores() { local bus loc; bus=$(nvidia-smi -i $1 --query-gpu=pci.bus_id --format=csv,noheader | tr A-Z a-z | sed 's/^0000//')
+  loc=$(cat /sys/bus/pci/devices/$bus/local_cpulist)
+  python3 - "$loc" <<'P'
+import sys
+loc=set()
+for p in sys.argv[1].split(','):
+    a,_,b=p.partition('-'); loc|=set(range(int(a),int(b or a)+1))
+n=[c for c in range(32)]
+print(*sorted(n,key=lambda c:(c not in loc,c)))
+P
+}
+first() { echo $CORES | cut -d' ' -f1-$1 | tr ' ' ,; }
+
+G=0; CORES=$(cores $G); export CUDA_VISIBLE_DEVICES=$G
+echo "### timed runs on GPU $G, core order: $CORES"
+# gmx <tpr> <update gpu|cpu> <cores> <nstlist, 0=auto> <repeat>
+gmx() { local d=$1 u=$2 n=$3 l=$4 r=$5 t=gmx_$1_u$2_c$3_l$4_r$5; mkdir -p $O/$t; ( cd $O/$t
+  OMP_NUM_THREADS=$n OMP_PLACES=cores OMP_PROC_BIND=close timeout 100 mpiexec -n 1 --ppn 1 --cpu-bind list:$(first $n) \
+   $GMX mdrun -s $W/gmx/$d.tpr -ntomp $n -nstlist $l -nb gpu -pme gpu -bonded gpu -update $u -resethway -noconfout -g md.log > run.log 2>&1 )
+  echo "$t $(grep Performance: $O/$t/md.log || grep -A8 'Fatal\|Inconsistency' $O/$t/run.log || tail -3 $O/$t/run.log)"; }
+# stop at once if the first run fails, rather than burning the allocation
+gmx npt_vr gpu 8 0 1 | tee $O/summary.txt; grep -q Performance: $O/summary.txt || exit 1
+{ for n in 4 16 32; do gmx npt_vr gpu $n 0 1; done; for l in 100 200; do gmx npt_vr gpu 8 $l 1; done
+  for n in 8 32; do gmx npt_gpu cpu $n 0 1; done
+  for n in 4 8 16 32; do gmx npt_vr gpu $n 0 2; done; for l in 100 200; do gmx npt_vr gpu 8 $l 2; done
+  for n in 8 32; do gmx npt_gpu cpu $n 0 2; done
+} 2>&1 | tee -a $O/summary.txt
