@@ -18,9 +18,37 @@ No binaries are included. [INSTALL.md](INSTALL.md) says how to download, build o
 | GROMACS 2026.4 | GPU update, v-rescale, 32 cores, pair list every 100 steps | 642 | CPU update, Nose-Hoover | 426 |
 | OpenMM 8.5.2 | native switch, barostat every 100 steps, mixed (single: 297) | 299 | CHARMM switch, single | 257 |
 | NAMD 3.0.1 | GPU-resident, stochastic rescaling, `tune_h` | 298 | GPU-resident, Langevin, untuned | 194 |
+| LAMMPS KOKKOS, PRs 5375 + 5376 + 5377 | cluster pair list, async pair, skin 6 (from PR 5376) | 138.9 | develop, `newton on`, skin 2 (from PR 5376) | 41.9 |
 
-Means of two runs, one at a time, pinned to cores next to the GPU. PME accuracy, thermostats and barostats differ between codes.
-The LAMMPS KOKKOS numbers used in the report (138.9 and 58.6 ns/day) are quoted from lammps/lammps PR 5376, not measured here.
+GROMACS, OpenMM and NAMD: means of two runs, one at a time, pinned to cores next to the GPU. PME accuracy, thermostats and barostats differ between codes.
+The LAMMPS numbers are quoted from the pull request, not rerun for this comparison.
+
+### LAMMPS KOKKOS, 32K atoms, ns/day
+
+From [lammps/lammps PR 5376](https://github.com/lammps/lammps/pull/5376): 1 MPI rank on one A100 SXM, single precision, the physics of `in.rhodo`.
+
+| Build | Settings | skin 2 | skin 4 | skin 6 | Best vs best develop |
+|---|---|---:|---:|---:|---:|
+| develop `5328725a1a` | on | 41.9 | - | - | 0.72x |
+| develop | best tuned | 53.5 | 58.0 | **58.6** | 1.00x |
+| PR 5375 alone, neighbor list | nt | 60.9 | **63.4** | 61.5 | 1.08x |
+| PR 5377 alone, PPPM | nt | 62.1 | 68.8 | **69.6** | 1.19x |
+| PR 5376 alone, pair | cl | 74.3 | 81.7 | **84.3** | 1.44x |
+| all three | cl | 92.3 | 104.3 | **108.4** | 1.85x |
+| all three, with `69dce7ab13` | cl + `pair/async on` | - | - | **138.9** | **2.37x** |
+
+* on: `newton on neigh half neigh/transpose on`; cl: on + `pair/compact cluster`
+* nt: `newton off neigh half neigh/thread on pair/team/size 256`
+* skin 2 uses `delay 5 every 1` as in `in.rhodo`; skin 4 and 6 use `delay 0 every 1`
+
+The 138.9 run, with the build from [INSTALL.md](INSTALL.md#lammps):
+
+    cd runs/bench/lammps && mpiexec -n 1 lmp -in in.rhodo.tune -v skin 6.0 -v delay 0 -v every 1 -v t 10000 \
+      -k on g 1 -sf kk -pk kokkos newton on neigh half neigh/transpose on pair/compact cluster pair/async on
+
+`runs/bench/lammps.pbs` repeats the main rows from existing builds. It has not been run yet.
+
+### Logs and scripts
 
 * `runs/bench/*.pbs` job scripts, `runs/bench/out.<jobid>` logs. Every repeated timing: `python tools/summarize.py runs/bench/out.*/summary.txt`
 * Job 8098658 has no GROMACS result: GROMACS refuses Nose-Hoover with GPU update. Job 8098728 is the corrected rerun, 8098803 the tuning.

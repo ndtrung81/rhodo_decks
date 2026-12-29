@@ -13,7 +13,7 @@ This repository ships **no binaries**. The job scripts in `runs/bench` expect th
 | OpenMM | 8.5.2, CUDA 12 wheel | pip | github.com/openmm/openmm | none used; build one from pip |
 | GROMACS | 2026.4, commit `6c69f720aa` | source only | gitlab.com/gromacs/gromacs | `nvcr.io/hpc/gromacs:2023.2` |
 | NAMD | 3.0.1, Linux-x86_64-netlrts-smp-CUDA | registration | registration | `nvcr.io/hpc/namd:3.0.1` |
-| LAMMPS | KOKKOS, reported values only | source only | github.com/lammps/lammps | `nvcr.io/hpc/lammps:patch_15Jun2023` |
+| LAMMPS | KOKKOS, `develop` + PRs 5375, 5376, 5377 (values quoted from PR 5376) | source only | github.com/lammps/lammps, see [below](#lammps) | `nvcr.io/hpc/lammps:patch_15Jun2023` |
 
 The container tags were present on NVIDIA's registry on 29 December 2026. **None of the containers were run for these
 results**, and the GROMACS and LAMMPS ones are much older than the versions compared here, so expect other speeds.
@@ -43,9 +43,40 @@ Register and download the 3.0.1 `Linux-x86_64-netlrts-smp-CUDA` build from <http
 
 ## LAMMPS
 
-    git clone https://github.com/lammps/lammps.git && cd lammps && mkdir build && cd build
-    cmake ../cmake -C ../cmake/presets/kokkos-cuda.cmake -DKokkos_ARCH_ZEN3=ON -DKokkos_ARCH_AMPERE80=ON \
-      -DPKG_KSPACE=ON -DPKG_MOLECULE=ON -DPKG_RIGID=ON && make -j16
+The fastest LAMMPS numbers need three pull requests that are not in `develop` (all closed, to be reopened, on 29 December 2026):
+
+| PR | What it does | Head |
+|---|---|---|
+| [5375](https://github.com/lammps/lammps/pull/5375) | faster KOKKOS neighbor list builds for molecular systems | `7dcd49e816` |
+| [5376](https://github.com/lammps/lammps/pull/5376) | `pair/compact`, `pair/compact cluster` and `pair/async` for coul/long pair styles | `7a3a0eb313` |
+| [5377](https://github.com/lammps/lammps/pull/5377) | fewer fences and atomics in `pppm/kk` | `478fac0072` |
+
+Get the source and merge them. These heads merge without conflicts:
+
+    git clone https://github.com/lammps/lammps.git lammps-3prs && cd lammps-3prs
+    git fetch origin pull/5375/head:pr5375 pull/5376/head:pr5376 pull/5377/head:pr5377
+    git checkout -b rhodo-3prs 7a3a0eb313 && git merge --no-edit 7dcd49e816 && git merge --no-edit 478fac0072
+
+Build on a **compute node**. A Polaris login node allows 8 cores and 8 GB per user, too little for KOKKOS with CUDA.
+
+    qsub -I -A LASSCF_gpudev -q debug -l select=1:system=polaris -l walltime=0:30:00 -l filesystems=home:grand
+    cd /path/to/lammps-3prs
+    module use /soft/modulefiles; module load spack-pe-base cmake
+    module swap PrgEnv-nvidia PrgEnv-gnu; module load cuda/13.0
+    GTL="-L${CRAY_MPICH_ROOTDIR}/gtl/lib -Wl,-rpath,${CRAY_MPICH_ROOTDIR}/gtl/lib -lmpi_gtl_cuda"
+    cmake -S cmake -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=$(which mpicxx) \
+      -DBUILD_MPI=on -DBUILD_OMP=on -DBUILD_SHARED_LIBS=on \
+      -DPKG_KOKKOS=on -DPKG_KSPACE=on -DPKG_MOLECULE=on -DPKG_RIGID=on \
+      -DKokkos_ENABLE_CUDA=yes -DKokkos_ENABLE_OPENMP=yes -DKokkos_ARCH_AMPERE80=on \
+      -DKOKKOS_PREC=single -DFFT_SINGLE=on -DFFT_KOKKOS=CUFFT \
+      -DCMAKE_EXE_LINKER_FLAGS="$GTL" -DCMAKE_SHARED_LINKER_FLAGS="$GTL"
+    cmake --build build -j 32          # makes build/lmp and build/liblammps.so
+
+`PKG_RIGID` provides `fix shake`; `KOKKOS_PREC=single` and `FFT_KOKKOS=CUFFT` match the builds behind the published numbers.
+The merge and the `cmake` step were tested on Polaris; this exact merge has not been compiled yet. The published 138.9 ns/day came
+from an earlier merge of the same branches, without the newer `develop` changes that the head of PR 5377 brings in.
+
+For plain `develop`, skip the `fetch` and `merge` lines; the `pair/compact` and `pair/async` options are then not available.
 
 ## Running containers
 
