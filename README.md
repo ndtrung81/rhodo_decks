@@ -17,11 +17,16 @@ No binaries are included. [INSTALL.md](INSTALL.md) says how to download, build o
 |---|---|---:|---|---:|
 | GROMACS 2026.4 | GPU update, v-rescale, 32 cores, pair list every 100 steps | 642 | CPU update, Nose-Hoover | 426 |
 | OpenMM 8.5.2 | native switch, barostat every 100 steps, mixed (single: 297) | 299 | CHARMM switch, single | 257 |
-| NAMD 3.0.1 | GPU-resident, stochastic rescaling, `tune_h` | 298 | GPU-resident, Langevin, untuned | 194 |
+| NAMD 3.0.1 | GPU-resident, stochastic rescaling, `tune_h` | 298 | GPU-resident, Langevin, untuned | 195 |
 | LAMMPS KOKKOS, PRs 5375 + 5376 + 5377 | cluster pair list, async pair, skin 6 (from PR 5376) | 138.9 | develop, `newton on`, skin 2 (from PR 5376) | 41.9 |
 
 GROMACS, OpenMM and NAMD: means of two runs, one at a time, pinned to cores next to the GPU. PME accuracy, thermostats and barostats differ between codes.
 The LAMMPS numbers are quoted from the pull request, not rerun for this comparison.
+
+![Speed of the setups closest to the LAMMPS deck, ns/day on one A100: GROMACS 426, OpenMM 257, NAMD 195, LAMMPS with the three PRs 139, LAMMPS develop 42](figures/speed_closest.png)
+
+The plot shows the "Closest to the LAMMPS deck" column, plus LAMMPS with the three PRs. Redraw it (needs matplotlib) with
+`python tools/plot_speed.py figures/speed_closest.png runs/bench/out.*/summary.txt`
 
 ### LAMMPS KOKKOS, 32K atoms, ns/day
 
