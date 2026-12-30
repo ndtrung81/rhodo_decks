@@ -13,7 +13,7 @@ This repository ships **no binaries**. The job scripts in `runs/bench` expect th
 | OpenMM | 8.5.2, CUDA 12 wheel | pip | github.com/openmm/openmm | none used; build one from pip |
 | GROMACS | 2026.4, commit `6c69f720aa` | source only | gitlab.com/gromacs/gromacs | `nvcr.io/hpc/gromacs:2023.2` |
 | NAMD | 3.0.1, Linux-x86_64-netlrts-smp-CUDA | registration | registration | `nvcr.io/hpc/namd:3.0.1` |
-| LAMMPS | KOKKOS, `develop` + PRs 5375, 5376, 5377 (values quoted from PR 5376) | source only | github.com/lammps/lammps, see [below](#lammps) | `nvcr.io/hpc/lammps:patch_15Jun2023` |
+| LAMMPS | KOKKOS: `kk-integ` `aa020c5800` (175 ns/day), `develop` + PRs 5375, 5376, 5377 (138), `develop` `7e49c318cf` (58.6, best tuned) | source only | github.com/lammps/lammps, see [below](#lammps) | `nvcr.io/hpc/lammps:patch_15Jun2023` |
 
 The container tags were present on NVIDIA's registry on 29 December 2026. **None of the containers were run for these
 results**, and the GROMACS and LAMMPS ones are much older than the versions compared here, so expect other speeds.
@@ -43,7 +43,7 @@ Register and download the 3.0.1 `Linux-x86_64-netlrts-smp-CUDA` build from <http
 
 ## LAMMPS
 
-The fastest LAMMPS numbers need three pull requests that are not in `develop` (all closed, to be reopened, on 29 December 2026):
+Both fast LAMMPS builds start from three pull requests that are not in `develop` (all closed, to be reopened, on 29 December 2026):
 
 | PR | What it does | Head |
 |---|---|---|
@@ -56,6 +56,18 @@ Get the source and merge them. These heads merge without conflicts:
     git clone https://github.com/lammps/lammps.git lammps-3prs && cd lammps-3prs
     git fetch origin pull/5375/head:pr5375 pull/5376/head:pr5376 pull/5377/head:pr5377
     git checkout -b rhodo-3prs 7a3a0eb313 && git merge --no-edit 7dcd49e816 && git merge --no-edit 478fac0072
+
+This gives the 138 ns/day build. The fastest one, 175 ns/day, is the branch `kk-integ` at `aa020c5800`: the same three pull requests
+plus three commits.
+
+| Commit | What it does |
+|---|---|
+| `3d1893392d` | branch-free switching function, virial-only cluster kernel for `lj/charmm/coul/long/kk` |
+| `b860895ddb` | `pppm/kk` on one MPI rank: no grid communication, one batched FFT for the three gradients |
+| `aa020c5800` | global energies, virials and error flags collected once per step |
+
+**`kk-integ` was not public on 30 December 2026**, so the 175 ns/day build cannot be downloaded yet. With a clone that has the branch,
+`git checkout aa020c5800` replaces the `fetch`, `checkout` and `merge` lines above. The build below is the same.
 
 Build on a **compute node**. A Polaris login node allows 8 cores and 8 GB per user, too little for KOKKOS with CUDA.
 
@@ -72,9 +84,10 @@ Build on a **compute node**. A Polaris login node allows 8 cores and 8 GB per us
       -DCMAKE_EXE_LINKER_FLAGS="$GTL" -DCMAKE_SHARED_LINKER_FLAGS="$GTL"
     cmake --build build -j 32          # makes build/lmp and build/liblammps.so
 
-`PKG_RIGID` provides `fix shake`; `KOKKOS_PREC=single` and `FFT_KOKKOS=CUFFT` match the builds behind the published numbers.
-The merge and the `cmake` step were tested on Polaris; this exact merge has not been compiled yet. The published 138.9 ns/day came
-from an earlier merge of the same branches, without the newer `develop` changes that the head of PR 5377 brings in.
+`PKG_RIGID` provides `fix shake`; `KOKKOS_PREC=single` and `FFT_KOKKOS=CUFFT` match the builds behind the numbers here.
+The merge and the `cmake` step were tested on Polaris; this exact merge has not been compiled yet. The 138 ns/day measured here
+(138.9 in PR 5376) came from an earlier merge of the same branches, without the newer `develop` changes that the head of PR 5377 brings in.
+The `kk-integ` library was built just before `aa020c5800` was committed, so its logs say `gb860895ddb-modified`.
 
 For plain `develop`, skip the `fetch` and `merge` lines; the `pair/compact` and `pair/async` options are then not available.
 

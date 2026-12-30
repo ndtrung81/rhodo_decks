@@ -16,13 +16,13 @@ for f in sys.argv[2:]:
         if m and v: runs[m[1]].append(float(next(x for x in v.groups() if x)))
 mean = lambda k: sum(runs[k])/len(runs[k])
 def lmp(k, quoted): return (mean(k), 'measured') if k in runs else (quoted, 'quoted from PR 5376')
-a, asrc = lmp('lmp_32k_all_cla_s6', 138.9); d, dsrc = lmp('lmp_32k_dev_on_s2', 41.9)
+a, asrc = lmp('lmp_32k_all_cla_s6', 138.9); d, dsrc = lmp('lmp_32k_dev_nt_s6', 58.6)
 KKI = 'lmp_32k_kki_cla_s6'      # local branch kk-integ, only drawn if measured
 rows = [('GROMACS 2026.4', 'Nose-Hoover, update on the CPU', mean('gmx_npt_gpu_ucpu_c8_l0'), 0),
         ('OpenMM 8.5.2', 'CHARMM LJ switch, Langevin', mean('omm_c100'), 0),
         ('NAMD 3.0.1', 'CHARMM LJ switch, Langevin, GPU-resident', mean('namd_npt_gpu_c8'), 0),
         ('LAMMPS KOKKOS + 3 PRs', f'cluster + async pair, skin 6; {asrc}', a, 1),
-        ('LAMMPS KOKKOS develop', f'newton on, skin 2; {dsrc}', d, 1)]
+        ('LAMMPS KOKKOS develop', f'best tuned: newton off, skin 6; {dsrc}', d, 1)]
 if KKI in runs: rows.append(('LAMMPS KOKKOS kk-integ', '3 PRs + 3 later commits, same settings; measured', mean(KKI), 1))
 rows.sort(key=lambda r: -r[2])
 INK, INK2, LINE, BASE, BLUE, GRAY = '#191919', '#666666', '#e7e7e7', '#c2c2c2', '#257de0', '#a8a8a8'

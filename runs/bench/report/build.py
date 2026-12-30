@@ -5,7 +5,7 @@ from collections import defaultdict
 runs = defaultdict(list)
 for f in sys.argv[2:]:
     for l in open(f):
-        m = re.match(r'(omm_\w+?|namd_\w+?|gmx_\w+?)_r\d+ ', l)
+        m = re.match(r'(omm_\w+?|namd_\w+?|gmx_\w+?|lmp_\w+?)_r\d+ ', l)
         v = re.search(r'= ([\d.]+) ns/day|averaging ([\d.]+) ns/day|Performance:\s+([\d.]+)|^\w+_r\d+ ([\d.]+)(?: T=|$)', l)
         if m and v: runs[m[1]].append(float(next(x for x in v.groups() if x)))
 def best(prefix): return max(((sum(v)/len(v), k) for k, v in runs.items() if k.startswith(prefix)), default=None)
@@ -23,8 +23,9 @@ for p, s, n in (('namd_npt_gpu_tuned', 'GPU-resident, Langevin, first tuning', '
 for p, s in (('gmx_npt_vr', 'GPU update, v-rescale'), ('gmx_npt_gpu', 'CPU update, Nose-Hoover')):
     b = best(p)
     if b: add('GROMACS 2026.4-dev', f'{s}, {cores(b[1])} cores', b[1], ('Measured here. Best of ten setups; pair list rebuilt every 100 steps.' if 'vr' in p else 'Measured here. Keeps the thermostat type LAMMPS uses.'))
-rows += [('LAMMPS KOKKOS', 'with PRs 5375, 5376, 5377', 138.9, 'reported', 'Reported in PR 5376: cluster pair list, async pair, skin 6.'),
-         ('LAMMPS KOKKOS', 'develop, best tuned', 58.6, 'reported', 'Reported in PR 5376: unmodified develop, best settings found.')]
+add('LAMMPS KOKKOS', 'kk-integ: three PRs + 3 later commits', 'lmp_32k_kki_cla_s6', 'Measured here. Local branch kk-integ, aa020c5800: cluster pair list, async pair, skin 6.')
+add('LAMMPS KOKKOS', 'with PRs 5375, 5376, 5377', 'lmp_32k_all_cla_s6', 'Measured here. Cluster pair list, async pair, skin 6. PR 5376 reports 138.9.')
+add('LAMMPS KOKKOS', 'develop, best tuned', 'lmp_32k_dev_nt_s6', 'Measured here. Unmodified develop with the best settings found in PR 5376, skin 6. PR 5376 reports 58.6.')
 rows.sort(key=lambda r: -r[2]); top = 300 if rows[0][2] <= 300 else -(-rows[0][2]//100)*100
 e = html.escape; ma = lambda v: v*1e6/2/86400*32000/1e6
 hasg = any(k.startswith('gmx') for k in runs)
@@ -59,15 +60,15 @@ th,td{{text-align:left;padding:8px 12px 8px 0;border-bottom:1px solid var(--line
 li{{margin:6px 0}}a{{color:inherit}}@media(max-width:600px){{.row{{grid-template-columns:135px 1fr}}.tip{{left:20px}}}}
 </style></head><body><main>
 <h1>Rhodopsin on one A100: {e(b[0])} is fastest at {b[2]:.0f}&nbsp;ns/day</h1>
-<p class="sub">LAMMPS rhodopsin benchmark, 32,000 atoms, CHARMM force field, 2 fs steps, 10 &Aring; cutoff, PME or PPPM every step, constant pressure along z. 28 December 2026.</p>
-<section class="card"><h2>Speed on a single GPU</h2><p class="sub" style="margin-bottom:8px">ns/day, higher is better. LAMMPS values are reported in its pull request; the others were measured for this comparison.</p>{bars}</section>
+<p class="sub">LAMMPS rhodopsin benchmark, 32,000 atoms, CHARMM force field, 2 fs steps, 10 &Aring; cutoff, PME or PPPM every step, constant pressure along z. 28 to 30 December 2026.</p>
+<section class="card"><h2>Speed on a single GPU</h2><p class="sub" style="margin-bottom:8px">ns/day, higher is better. All values were measured for this comparison.</p>{bars}</section>
 <h2>All values</h2><div class="scroll"><table><thead><tr><th>Code</th><th>Setting</th><th class="n">ns/day</th><th class="n">M atom-steps/s</th><th class="n">Each run</th><th>Notes</th></tr></thead><tbody>{table}</tbody></table></div>
 {gm}
 <h2>How the runs were done</h2><ul>
 <li><b>Hardware:</b> Polaris compute node, one NVIDIA A100-SXM4-40GB, AMD EPYC 7543P (32 cores), driver 580.65.06.</li>
-<li><b>Timing:</b> two runs per setup, one at a time, pinned to the CPU cores nearest the GPU. NAMD ran 100,000 steps; OpenMM ran 80,000 after a 2,000-step warm-up. GROMACS ran 150,000 steps and timed the second half. Table values are means of the two runs.</li>
+<li><b>Timing:</b> two runs per setup (four for LAMMPS with the three PRs), one at a time, pinned to the CPU cores nearest the GPU. NAMD ran 100,000 steps; OpenMM ran 80,000 after a 2,000-step warm-up. GROMACS ran 150,000 steps and timed the second half. LAMMPS ran 10,000. Table values are means of the runs.</li>
 <li><b>Energy check:</b> OpenMM on CUDA gives a total potential energy of &minus;46,803.83 kcal/mol, against &minus;46,803.83 from the LAMMPS reference. NAMD starts at &minus;46,805.5 with its production PME grid.</li>
-<li><b>LAMMPS:</b> values from <a href="https://github.com/lammps/lammps/pull/5376">lammps/lammps pull request 5376</a>, one MPI rank on one A100 SXM on the same cluster. They were not rerun here.</li></ul>
+<li><b>LAMMPS:</b> one MPI rank, jobs 8114559 and 8119939. The settings come from <a href="https://github.com/lammps/lammps/pull/5376">lammps/lammps pull request 5376</a>, and the reruns agree with its values within 1%. The kk-integ branch adds three commits to the three pull requests. Its library was built just before the last one was committed, so its logs say gb860895ddb-modified.</li></ul>
 <h2>Read this before comparing</h2><ul>
 <li><b>PME accuracy is not matched.</b> Each code uses its usual grid of about 1 &Aring;, or for LAMMPS a grid chosen for 1e-4 accuracy.</li>
 <li><b>Thermostats and barostats differ:</b> Nose-Hoover in LAMMPS, Langevin in OpenMM, stochastic velocity rescaling in the fastest NAMD and GROMACS setups. GROMACS cannot update on the GPU with Nose-Hoover. Each code also uses its own barostat.</li>
@@ -77,6 +78,6 @@ li{{margin:6px 0}}a{{color:inherit}}@media(max-width:600px){{.row{{grid-template
 <tr><td>OpenMM</td><td>single (CUDA default) and mixed</td><td>Forces in single precision, summed in 64-bit fixed point. Mixed mode integrates in double precision; the two ran at the same speed within the run-to-run spread.</td></tr>
 <tr><td>NAMD</td><td>mixed (built in)</td><td>Short-range and PME forces mostly in single precision; positions, velocities and integration in double. There is no fully single-precision mode.</td></tr>
 <tr><td>GROMACS</td><td>mixed (standard build)</td><td>Mostly single precision, with double for a few sensitive sums.</td></tr>
-<tr><td>LAMMPS KOKKOS</td><td>not stated in the pull request</td><td>KOKKOS can be built in single, mixed or double precision.</td></tr></tbody></table></div>
+<tr><td>LAMMPS KOKKOS</td><td>single</td><td>Built with KOKKOS_PREC=single and single-precision FFTs. KOKKOS can also be built in mixed or double precision.</td></tr></tbody></table></div>
 {gt}<h2>NAMD CPU cores</h2>{pe}
 </main></body></html>''')

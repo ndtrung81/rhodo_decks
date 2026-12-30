@@ -18,12 +18,12 @@ No binaries are included. [INSTALL.md](INSTALL.md) says how to download, build o
 | GROMACS 2026.4 | GPU update, v-rescale, 32 cores, pair list every 100 steps | 642 | CPU update, Nose-Hoover | 426 |
 | OpenMM 8.5.2 | native switch, barostat every 100 steps, mixed (single: 297) | 299 | CHARMM switch, single | 257 |
 | NAMD 3.0.1 | GPU-resident, stochastic rescaling, `tune_h` | 298 | GPU-resident, Langevin, untuned | 195 |
-| LAMMPS KOKKOS | `kk-integ`: PRs 5375 + 5376 + 5377 + 3 later commits, cluster pair list, async pair, skin 6 (the three PRs only: 138) | 175 | develop, `newton on`, skin 2 | 42.0 |
+| LAMMPS KOKKOS | `kk-integ`: PRs 5375 + 5376 + 5377 + 3 later commits, cluster pair list, async pair, skin 6 (the three PRs only: 138) | 175 | develop, best tuned (`nt`, skin 6) | 58.6 |
 
 Means of repeated runs (two; four for LAMMPS with the three PRs only), one at a time, pinned to cores next to the GPU. PME accuracy, thermostats and barostats differ between codes.
-`kk-integ` is a local LAMMPS branch, see [below](#measured-with-lammpspbs).
+`kk-integ` is a local LAMMPS branch, and `nt` is `newton off neigh half neigh/thread on pair/team/size 256`; see [below](#measured-with-lammpspbs).
 
-![Speed of the setups closest to the LAMMPS deck, ns/day on one A100: GROMACS 426, OpenMM 257, NAMD 195, LAMMPS kk-integ 175, LAMMPS with the three PRs 138, LAMMPS develop 42](figures/speed_closest.png)
+![Speed of the setups closest to the LAMMPS deck, ns/day on one A100: GROMACS 426, OpenMM 257, NAMD 195, LAMMPS kk-integ 175, LAMMPS with the three PRs 138, LAMMPS develop, best tuned, 59](figures/speed_closest.png)
 
 The plot shows the "Closest to the LAMMPS deck" column, plus LAMMPS with the three PRs and `kk-integ`. Redraw it (needs matplotlib) with
 `python tools/plot_speed.py figures/speed_closest.png runs/bench/out.*/summary.txt`
