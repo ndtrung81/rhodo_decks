@@ -23,7 +23,7 @@ for p, s, n in (('namd_npt_gpu_tuned', 'GPU-resident, Langevin, first tuning', '
 for p, s in (('gmx_npt_vr', 'GPU update, v-rescale'), ('gmx_npt_gpu', 'CPU update, Nose-Hoover')):
     b = best(p)
     if b: add('GROMACS 2026.4-dev', f'{s}, {cores(b[1])} cores', b[1], ('Measured here. Best of ten setups; pair list rebuilt every 100 steps.' if 'vr' in p else 'Measured here. Keeps the thermostat type LAMMPS uses.'))
-add('LAMMPS KOKKOS', 'kk-integ: three PRs + 3 later commits', 'lmp_32k_kki_cla_s6', 'Measured here. Local branch kk-integ, aa020c5800: cluster pair list, async pair, skin 6.')
+add('LAMMPS KOKKOS', 'kk-integ: three PRs + 3 later commits', 'lmp_32k_kki_cla_s6', 'Measured here. Branch kk-integ of github.com/ndtrung81/lammps, aa020c5800: cluster pair list, async pair, skin 6.')
 add('LAMMPS KOKKOS', 'with PRs 5375, 5376, 5377', 'lmp_32k_all_cla_s6', 'Measured here. Cluster pair list, async pair, skin 6. PR 5376 reports 138.9.')
 add('LAMMPS KOKKOS', 'develop, best tuned', 'lmp_32k_dev_nt_s6', 'Measured here. Unmodified develop with the best settings found in PR 5376, skin 6. PR 5376 reports 58.6.')
 rows.sort(key=lambda r: -r[2]); top = 300 if rows[0][2] <= 300 else -(-rows[0][2]//100)*100
@@ -68,7 +68,7 @@ li{{margin:6px 0}}a{{color:inherit}}@media(max-width:600px){{.row{{grid-template
 <li><b>Hardware:</b> Polaris compute node, one NVIDIA A100-SXM4-40GB, AMD EPYC 7543P (32 cores), driver 580.65.06.</li>
 <li><b>Timing:</b> two runs per setup (four for LAMMPS with the three PRs), one at a time, pinned to the CPU cores nearest the GPU. NAMD ran 100,000 steps; OpenMM ran 80,000 after a 2,000-step warm-up. GROMACS ran 150,000 steps and timed the second half. LAMMPS ran 10,000. Table values are means of the runs.</li>
 <li><b>Energy check:</b> OpenMM on CUDA gives a total potential energy of &minus;46,803.83 kcal/mol, against &minus;46,803.83 from the LAMMPS reference. NAMD starts at &minus;46,805.5 with its production PME grid.</li>
-<li><b>LAMMPS:</b> one MPI rank, jobs 8114559 and 8119939. The settings come from <a href="https://github.com/lammps/lammps/pull/5376">lammps/lammps pull request 5376</a>, and the reruns agree with its values within 1%. The kk-integ branch adds three commits to the three pull requests. Its library was built just before the last one was committed, so its logs say gb860895ddb-modified.</li></ul>
+<li><b>LAMMPS:</b> one MPI rank, jobs 8114559 and 8119939. The settings come from <a href="https://github.com/lammps/lammps/pull/5376">lammps/lammps pull request 5376</a>, and the reruns agree with its values within 1%. The <a href="https://github.com/ndtrung81/lammps/tree/kk-integ">kk-integ branch</a> adds three commits to the three pull requests. Its library was built just before the last one was committed, so its logs say gb860895ddb-modified.</li></ul>
 <h2>Read this before comparing</h2><ul>
 <li><b>PME accuracy is not matched.</b> Each code uses its usual grid of about 1 &Aring;, or for LAMMPS a grid chosen for 1e-4 accuracy.</li>
 <li><b>Thermostats and barostats differ:</b> Nose-Hoover in LAMMPS, Langevin in OpenMM, stochastic velocity rescaling in the fastest NAMD and GROMACS setups. GROMACS cannot update on the GPU with Nose-Hoover. Each code also uses its own barostat.</li>

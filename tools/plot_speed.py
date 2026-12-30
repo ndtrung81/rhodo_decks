@@ -17,7 +17,7 @@ for f in sys.argv[2:]:
 mean = lambda k: sum(runs[k])/len(runs[k])
 def lmp(k, quoted): return (mean(k), 'measured') if k in runs else (quoted, 'quoted from PR 5376')
 a, asrc = lmp('lmp_32k_all_cla_s6', 138.9); d, dsrc = lmp('lmp_32k_dev_nt_s6', 58.6)
-KKI = 'lmp_32k_kki_cla_s6'      # local branch kk-integ, only drawn if measured
+KKI = 'lmp_32k_kki_cla_s6'      # branch kk-integ, only drawn if measured
 rows = [('GROMACS 2026.4', 'Nose-Hoover, update on the CPU', mean('gmx_npt_gpu_ucpu_c8_l0'), 0),
         ('OpenMM 8.5.2', 'CHARMM LJ switch, Langevin', mean('omm_c100'), 0),
         ('NAMD 3.0.1', 'CHARMM LJ switch, Langevin, GPU-resident', mean('namd_npt_gpu_c8'), 0),

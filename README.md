@@ -21,7 +21,7 @@ No binaries are included. [INSTALL.md](INSTALL.md) says how to download, build o
 | LAMMPS KOKKOS | `kk-integ`: PRs 5375 + 5376 + 5377 + 3 later commits, cluster pair list, async pair, skin 6 (the three PRs only: 138) | 175 | develop, best tuned (`nt`, skin 6) | 58.6 |
 
 Means of repeated runs (two; four for LAMMPS with the three PRs only), one at a time, pinned to cores next to the GPU. PME accuracy, thermostats and barostats differ between codes.
-`kk-integ` is a local LAMMPS branch, and `nt` is `newton off neigh half neigh/thread on pair/team/size 256`; see [below](#measured-with-lammpspbs).
+[`kk-integ`](https://github.com/ndtrung81/lammps/tree/kk-integ) is a LAMMPS branch ([how to build it](INSTALL.md#lammps)), and `nt` is `newton off neigh half neigh/thread on pair/team/size 256`; see [below](#measured-with-lammpspbs).
 
 ![Speed of the setups closest to the LAMMPS deck, ns/day on one A100: GROMACS 426, OpenMM 257, NAMD 195, LAMMPS kk-integ 175, LAMMPS with the three PRs 138, LAMMPS develop, best tuned, 59](figures/speed_closest.png)
 

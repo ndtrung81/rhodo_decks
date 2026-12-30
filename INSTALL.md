@@ -13,7 +13,7 @@ This repository ships **no binaries**. The job scripts in `runs/bench` expect th
 | OpenMM | 8.5.2, CUDA 12 wheel | pip | github.com/openmm/openmm | none used; build one from pip |
 | GROMACS | 2026.4, commit `6c69f720aa` | source only | gitlab.com/gromacs/gromacs | `nvcr.io/hpc/gromacs:2023.2` |
 | NAMD | 3.0.1, Linux-x86_64-netlrts-smp-CUDA | registration | registration | `nvcr.io/hpc/namd:3.0.1` |
-| LAMMPS | KOKKOS: `kk-integ` `aa020c5800` (175 ns/day), `develop` + PRs 5375, 5376, 5377 (138), `develop` `7e49c318cf` (58.6, best tuned) | source only | github.com/lammps/lammps, see [below](#lammps) | `nvcr.io/hpc/lammps:patch_15Jun2023` |
+| LAMMPS | KOKKOS: `kk-integ` `aa020c5800` (175 ns/day), `develop` + PRs 5375, 5376, 5377 (138), `develop` `7e49c318cf` (58.6, best tuned) | source only | github.com/lammps/lammps and github.com/ndtrung81/lammps (`kk-integ`), see [below](#lammps) | `nvcr.io/hpc/lammps:patch_15Jun2023` |
 
 The container tags were present on NVIDIA's registry on 29 December 2026. **None of the containers were run for these
 results**, and the GROMACS and LAMMPS ones are much older than the versions compared here, so expect other speeds.
@@ -57,7 +57,7 @@ Get the source and merge them. These heads merge without conflicts:
     git fetch origin pull/5375/head:pr5375 pull/5376/head:pr5376 pull/5377/head:pr5377
     git checkout -b rhodo-3prs 7a3a0eb313 && git merge --no-edit 7dcd49e816 && git merge --no-edit 478fac0072
 
-This gives the 138 ns/day build. The fastest one, 175 ns/day, is the branch `kk-integ` at `aa020c5800`: the same three pull requests
+This gives the 138 ns/day build. The fastest one, 175 ns/day, is the branch [`kk-integ`](https://github.com/ndtrung81/lammps/tree/kk-integ) at `aa020c5800`: the same three pull requests
 plus three commits.
 
 | Commit | What it does |
@@ -66,8 +66,12 @@ plus three commits.
 | `b860895ddb` | `pppm/kk` on one MPI rank: no grid communication, one batched FFT for the three gradients |
 | `aa020c5800` | global energies, virials and error flags collected once per step |
 
-**`kk-integ` was not public on 30 December 2026**, so the 175 ns/day build cannot be downloaded yet. With a clone that has the branch,
-`git checkout aa020c5800` replaces the `fetch`, `checkout` and `merge` lines above. The build below is the same.
+Get it from the fork, instead of the clone and merge above:
+
+    git clone -b kk-integ https://github.com/ndtrung81/lammps.git lammps-kkinteg && cd lammps-kkinteg
+    git checkout aa020c5800          # the commit timed here
+
+The build below is the same for both, apart from the directory name.
 
 Build on a **compute node**. A Polaris login node allows 8 cores and 8 GB per user, too little for KOKKOS with CUDA.
 
