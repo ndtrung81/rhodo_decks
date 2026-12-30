@@ -17,15 +17,17 @@ for f in sys.argv[2:]:
 mean = lambda k: sum(runs[k])/len(runs[k])
 def lmp(k, quoted): return (mean(k), 'measured') if k in runs else (quoted, 'quoted from PR 5376')
 a, asrc = lmp('lmp_32k_all_cla_s6', 138.9); d, dsrc = lmp('lmp_32k_dev_on_s2', 41.9)
+KKI = 'lmp_32k_kki_cla_s6'      # local branch kk-integ, only drawn if measured
 rows = [('GROMACS 2026.4', 'Nose-Hoover, update on the CPU', mean('gmx_npt_gpu_ucpu_c8_l0'), 0),
         ('OpenMM 8.5.2', 'CHARMM LJ switch, Langevin', mean('omm_c100'), 0),
         ('NAMD 3.0.1', 'CHARMM LJ switch, Langevin, GPU-resident', mean('namd_npt_gpu_c8'), 0),
         ('LAMMPS KOKKOS + 3 PRs', f'cluster + async pair, skin 6; {asrc}', a, 1),
         ('LAMMPS KOKKOS develop', f'newton on, skin 2; {dsrc}', d, 1)]
+if KKI in runs: rows.append(('LAMMPS KOKKOS kk-integ', '3 PRs + 3 later commits, same settings; measured', mean(KKI), 1))
 rows.sort(key=lambda r: -r[2])
 INK, INK2, LINE, BASE, BLUE, GRAY = '#191919', '#666666', '#e7e7e7', '#c2c2c2', '#257de0', '#a8a8a8'
 plt.rcParams.update({'font.family': 'sans-serif', 'font.sans-serif': ['Helvetica', 'Arial', 'DejaVu Sans'], 'font.size': 10})
-W, H = 8.6, 3.9; fig = plt.figure(figsize=(W, H), facecolor='white'); ax = fig.add_axes([0.385, 0.13, 0.575, 0.66])
+W, H = 8.6, 0.78*len(rows); fig = plt.figure(figsize=(W, H), facecolor='white'); ax = fig.add_axes([0.385, 0.13, 0.575, 0.66])
 top = max(r[2] for r in rows)*1.1; n = len(rows); ax.set_xlim(0, top); ax.set_ylim(n-0.5, -0.5)
 px = top/(W*0.575*96); py = n/(H*0.66*96); hh = 10*py; rx, ry = 4*px, 4*py      # 20 px bars with 4 px round ends
 for i, (name, sub, v, us) in enumerate(rows):

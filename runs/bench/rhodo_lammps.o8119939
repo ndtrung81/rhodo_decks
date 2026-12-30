@@ -1,0 +1,57 @@
+
+Lmod is automatically replacing "nvidia/25.9" with "gcc-native/14".
+
+
+Due to MODULEPATH changes, the following have been reloaded:
+  1) cray-libsci/26.03.0     2) cray-mpich/9.1.0
+
+Wed Dec 30 06:07:44 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 580.65.06              Driver Version: 580.65.06      CUDA Version: 13.0     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA A100-SXM4-40GB          On  |   00000000:07:00.0 Off |                    0 |
+| N/A   24C    P0             49W /  400W |       0MiB /  40960MiB |      0%      Default |
+|                                         |                        |             Disabled |
++-----------------------------------------+------------------------+----------------------+
+|   1  NVIDIA A100-SXM4-40GB          On  |   00000000:46:00.0 Off |                    0 |
+| N/A   24C    P0             51W /  400W |       0MiB /  40960MiB |      0%      Default |
+|                                         |                        |             Disabled |
++-----------------------------------------+------------------------+----------------------+
+|   2  NVIDIA A100-SXM4-40GB          On  |   00000000:85:00.0 Off |                    0 |
+| N/A   24C    P0             51W /  400W |       0MiB /  40960MiB |      0%      Default |
+|                                         |                        |             Disabled |
++-----------------------------------------+------------------------+----------------------+
+|   3  NVIDIA A100-SXM4-40GB          On  |   00000000:C7:00.0 Off |                    0 |
+| N/A   25C    P0             52W /  400W |       0MiB /  40960MiB |      0%      Default |
+|                                         |                        |             Disabled |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+Model name:                              AMD EPYC 7543P 32-Core Processor
+Core(s) per socket:                      32
+NUMA node(s):                            4
+NUMA node0 CPU(s):                       0-7,32-39
+NUMA node1 CPU(s):                       8-15,40-47
+NUMA node2 CPU(s):                       16-23,48-55
+NUMA node3 CPU(s):                       24-31,56-63
+GPU 0, core 24
+20bb1eba5d888f329083220af56890e154fbca41ec94a81c23c0988195ef440a  /lus/grand/projects/LASSCF_gpudev/ndtrung/lammps-github/bench/kokkos/rhodo/tune/coul/old/liblammps.so.0
+85bc15669b34f04e52134e58299edc80ebfcb203714293176742987c1ec2b375  /lus/grand/projects/LASSCF_gpudev/ndtrung/lammps-kkinteg/build-cuda-test/liblammps.so.0
+lmp_32k_all_cla_s6_r1 138.136 T=300.0 neigh_s=0.15116 builds=142 dangerous=0 r14624-43944-g1ee0912dec-modified
+lmp_32k_kki_cla_s6_r1 174.894 T=300.1 neigh_s=0.14774 builds=140 dangerous=0 r14624-43947-gb860895ddb-modified
+lmp_256k_all_cla_s6_r1 42.370 T=300.0 neigh_s=0.91604 builds=173 dangerous=0 r14624-43944-g1ee0912dec-modified
+lmp_256k_kki_cla_s6_r1 46.767 T=300.0 neigh_s=0.91904 builds=173 dangerous=0 r14624-43947-gb860895ddb-modified
+lmp_32k_all_cla_s6_r2 138.912 T=300.0 neigh_s=0.14845 builds=139 dangerous=0 r14624-43944-g1ee0912dec-modified
+lmp_32k_kki_cla_s6_r2 175.640 T=300.0 neigh_s=0.15192 builds=141 dangerous=0 r14624-43947-gb860895ddb-modified
+lmp_256k_all_cla_s6_r2 42.373 T=300.1 neigh_s=0.9352 builds=174 dangerous=0 r14624-43944-g1ee0912dec-modified
+lmp_256k_kki_cla_s6_r2 46.916 T=300.0 neigh_s=0.91891 builds=173 dangerous=0 r14624-43947-gb860895ddb-modified

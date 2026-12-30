@@ -1,0 +1,1336 @@
+LAMMPS (13 Nov 2026 - Development - r14624-43901-g7dcd49e816)
+KOKKOS mode with Kokkos version 5.2.1 is enabled
+  using single precision
+  using view layout = legacy
+  will use up to 1 GPU(s) per node
+WARNING: When using a single thread, the Kokkos Serial backend (i.e. Makefile.kokkos_mpi_only) gives better performance than the OpenMP backend (src/KOKKOS/kokkos.cpp:334)
+Kokkos::OpenMP::initialize WARNING: OMP_PROC_BIND environment variable not set
+  In general, for best performance with OpenMP 4.0 or better set OMP_PROC_BIND=spread and OMP_PLACES=threads
+  For best performance with OpenMP 3.1 set OMP_PROC_BIND=true
+  For unit testing set OMP_PROC_BIND=false
+
+MPI detected: For OpenMP binding to work as intended, MPI ranks must be bound to exclusive CPU sets.
+
+  using 1 OpenMP thread(s) per MPI task
+Reading data file ...
+  orthogonal box = (-27.5 -38.5 -36.3646) to (27.5 38.5 36.3615)
+  1 by 1 by 1 MPI processor grid
+  reading atoms ...
+  32000 atoms
+  reading velocities ...
+  32000 velocities
+  scanning bonds ...
+  4 = max bonds/atom
+  scanning angles ...
+  18 = max angles/atom
+  scanning dihedrals ...
+  40 = max dihedrals/atom
+  scanning impropers ...
+  4 = max impropers/atom
+  orthogonal box = (-27.5 -38.5 -36.3646) to (27.5 38.5 36.3615)
+  1 by 1 by 1 MPI processor grid
+  reading bonds ...
+  27723 bonds
+  reading angles ...
+  40467 angles
+  reading dihedrals ...
+  56829 dihedrals
+  reading impropers ...
+  1034 impropers
+Finding 1-2 1-3 1-4 neighbors ...
+  special bond factors lj:    0        0        0       
+  special bond factors coul:  0        0        0       
+     4 = max # of 1-2 neighbors
+    12 = max # of 1-3 neighbors
+    24 = max # of 1-4 neighbors
+    26 = max # of special neighbors
+  special bonds CPU = 0.071 seconds
+  read_data CPU = 0.562 seconds
+Replication is creating a 2x2x2 = 8 times larger system...
+  orthogonal box = (-27.5 -38.5 -36.3646) to (82.5 115.5 109.0876)
+  1 by 1 by 1 MPI processor grid
+  256000 atoms
+  221784 bonds
+  323736 angles
+  454632 dihedrals
+  8272 impropers
+Finding 1-2 1-3 1-4 neighbors ...
+  special bond factors lj:    0        0        0       
+  special bond factors coul:  0        0        0       
+     4 = max # of 1-2 neighbors
+    12 = max # of 1-3 neighbors
+    24 = max # of 1-4 neighbors
+    26 = max # of special neighbors
+  special bonds CPU = 0.578 seconds
+  replicate CPU = 0.740 seconds
+Finding SHAKE clusters ...
+   12936 = # of size 2 clusters
+   29064 = # of size 3 clusters
+    5976 = # of size 4 clusters
+   33864 = # of frozen angles
+  find clusters CPU = 0.157 seconds
+PPPM Kokkos initialization ...
+WARNING: System is not charge neutral, net charge = 3.5271049e-05
+For more information see https://docs.lammps.org/err0029 (src/kspace.cpp:331)
+  using 12-bit tables for long-range coulomb
+  G vector (1/distance) = 0.24587501
+  grid = 48 64 60
+  stencil order = 5
+  estimated absolute RMS force accuracy = 0.041154917
+  estimated relative force accuracy = 0.00012393681
+  using single precision cuFFT
+  3d grid and FFT values/proc = 237705 184320
+Generated 2278 of 2278 mixed pair_coeff terms from arithmetic mixing rule
+Neighbor list info ...
+  update: every = 1 steps, delay = 5 steps, check = yes
+  max neighbors/atom: 2000, page size: 100000
+  master list distance cutoff = 12
+  ghost atom cutoff = 12
+  binsize = 12, bins = 10 13 13
+  1 neighbor lists, perpetual/occasional/extra = 1 0 0
+  (1) pair lj/charmm/coul/long/kk, perpetual
+      attributes: half, newton off, kokkos_device
+      pair build: half/bin/newtoff/kk/device
+      stencil: full/bin/3d
+      bin: kk/device
+Setting up Verlet run ...
+  Unit style    : real
+  Current step  : 0
+  Time step     : 2
+Per MPI rank memory allocation (min/avg/max) = 725.5 | 725.5 | 725.5 Mbytes
+------------ Step              0 ----- CPU =            0 (sec) -------------
+TotEng   =   -202846.8176 KinEng   =    171558.6508 Temp     =       299.0288 
+PotEng   =   -374405.4684 E_bond   =     20303.9297 E_angle  =     87370.9531 
+E_dihed  =     41694.2891 E_impro  =      1708.1068 E_vdwl   =    -18462.9082 
+E_coul   =   1630560.0449 E_long   =  -2137579.8838 Press    =      -148.6898 
+Volume   =   2463960.2680
+------------ Step             50 ----- CPU =    0.4863544 (sec) -------------
+TotEng   =   -202633.5207 KinEng   =    172010.9314 Temp     =       299.8171 
+PotEng   =   -374644.4521 E_bond   =     19774.0078 E_angle  =     86693.5234 
+E_dihed  =     41917.7969 E_impro  =      1817.0465 E_vdwl   =    -15943.5332 
+E_coul   =   1628731.3164 E_long   =  -2137634.6099 Press    =       238.7738 
+Volume   =   2464254.6022
+------------ Step            100 ----- CPU =    0.9946183 (sec) -------------
+TotEng   =   -202315.5804 KinEng   =    172725.2923 Temp     =       301.0623 
+PotEng   =   -375040.8728 E_bond   =     20544.8379 E_angle  =     86257.1719 
+E_dihed  =     41587.7500 E_impro  =      1733.5382 E_vdwl   =    -15188.0547 
+E_coul   =   1627613.5957 E_long   =  -2137589.7118 Press    =        10.9205 
+Volume   =   2465078.7133
+------------ Step            150 ----- CPU =     1.503048 (sec) -------------
+TotEng   =   -202052.5151 KinEng   =    172226.5398 Temp     =       300.1929 
+PotEng   =   -374279.0549 E_bond   =     20448.8789 E_angle  =     86832.9766 
+E_dihed  =     42118.1484 E_impro  =      1625.0009 E_vdwl   =    -16578.9316 
+E_coul   =   1628810.8496 E_long   =  -2137535.9777 Press    =       243.0264 
+Volume   =   2468142.8379
+------------ Step            200 ----- CPU =     1.992073 (sec) -------------
+TotEng   =   -200654.8759 KinEng   =    172289.8269 Temp     =       300.3032 
+PotEng   =   -372944.7028 E_bond   =     19926.9805 E_angle  =     88604.6094 
+E_dihed  =     41777.8125 E_impro  =      1868.3553 E_vdwl   =    -16991.3008 
+E_coul   =   1629445.6992 E_long   =  -2137576.8589 Press    =        69.6908 
+Volume   =   2471980.7386
+------------ Step            250 ----- CPU =     2.501382 (sec) -------------
+TotEng   =   -199583.6991 KinEng   =    171871.0544 Temp     =       299.5733 
+PotEng   =   -371454.7535 E_bond   =     20374.9570 E_angle  =     88866.1875 
+E_dihed  =     41944.9922 E_impro  =      1699.2712 E_vdwl   =    -17406.0645 
+E_coul   =   1630769.4531 E_long   =  -2137703.5501 Press    =      -168.7593 
+Volume   =   2475232.7946
+------------ Step            300 ----- CPU =      2.99125 (sec) -------------
+TotEng   =   -199638.9945 KinEng   =    172358.4342 Temp     =       300.4228 
+PotEng   =   -371997.4287 E_bond   =     20522.3516 E_angle  =     87561.8438 
+E_dihed  =     41739.0117 E_impro  =      1755.9325 E_vdwl   =    -17658.7695 
+E_coul   =   1631522.2344 E_long   =  -2137440.0331 Press    =      -354.8089 
+Volume   =   2477619.8881
+------------ Step            350 ----- CPU =     3.501351 (sec) -------------
+TotEng   =   -200608.2926 KinEng   =    172364.5217 Temp     =       300.4334 
+PotEng   =   -372972.8143 E_bond   =     20739.4609 E_angle  =     87977.6875 
+E_dihed  =     41998.7695 E_impro  =      1697.4259 E_vdwl   =    -17114.2539 
+E_coul   =   1629303.6992 E_long   =  -2137575.6035 Press    =      -440.9195 
+Volume   =   2478700.4418
+------------ Step            400 ----- CPU =     4.012356 (sec) -------------
+TotEng   =   -201998.0647 KinEng   =    170980.4504 Temp     =       298.0210 
+PotEng   =   -372978.5151 E_bond   =     20248.0469 E_angle  =     88014.8281 
+E_dihed  =     41643.7188 E_impro  =      1728.8792 E_vdwl   =    -17361.1934 
+E_coul   =   1630346.2852 E_long   =  -2137599.0798 Press    =       138.7781 
+Volume   =   2478764.5822
+------------ Step            450 ----- CPU =     4.523291 (sec) -------------
+TotEng   =   -202167.1159 KinEng   =    171321.9598 Temp     =       298.6162 
+PotEng   =   -373489.0756 E_bond   =     20080.7891 E_angle  =     87469.4531 
+E_dihed  =     42166.4766 E_impro  =      1762.9502 E_vdwl   =    -18231.3008 
+E_coul   =   1630820.1641 E_long   =  -2137557.6079 Press    =       103.8057 
+Volume   =   2478203.7025
+------------ Step            500 ----- CPU =     5.035248 (sec) -------------
+TotEng   =   -200625.6260 KinEng   =    172316.2627 Temp     =       300.3493 
+PotEng   =   -372941.8888 E_bond   =     20541.9590 E_angle  =     87480.3047 
+E_dihed  =     42029.9180 E_impro  =      1741.1412 E_vdwl   =    -16926.7930 
+E_coul   =   1629711.8086 E_long   =  -2137520.2273 Press    =      -165.7376 
+Volume   =   2477115.2110
+------------ Step            550 ----- CPU =     5.567164 (sec) -------------
+TotEng   =   -199386.3924 KinEng   =    173114.6135 Temp     =       301.7409 
+PotEng   =   -372501.0058 E_bond   =     20348.0527 E_angle  =     87536.1562 
+E_dihed  =     41685.8633 E_impro  =      1862.0360 E_vdwl   =    -16179.3359 
+E_coul   =   1629840.9844 E_long   =  -2137594.7626 Press    =       389.1475 
+Volume   =   2476840.8158
+------------ Step            600 ----- CPU =     6.059929 (sec) -------------
+TotEng   =   -199464.7489 KinEng   =    173447.2023 Temp     =       302.3206 
+PotEng   =   -372911.9512 E_bond   =     20204.3633 E_angle  =     87871.3984 
+E_dihed  =     42072.0117 E_impro  =      1783.5472 E_vdwl   =    -17757.0762 
+E_coul   =   1630486.2266 E_long   =  -2137572.4222 Press    =      -213.4833 
+Volume   =   2478229.4872
+------------ Step            650 ----- CPU =     6.593689 (sec) -------------
+TotEng   =   -200594.7668 KinEng   =    171956.8849 Temp     =       299.7229 
+PotEng   =   -372551.6518 E_bond   =     20349.0488 E_angle  =     87076.1250 
+E_dihed  =     41976.5664 E_impro  =      1730.3098 E_vdwl   =    -17512.6543 
+E_coul   =   1631390.7344 E_long   =  -2137561.7819 Press    =      -209.6265 
+Volume   =   2479064.9469
+------------ Step            700 ----- CPU =     7.106221 (sec) -------------
+TotEng   =   -200954.1997 KinEng   =    172396.6769 Temp     =       300.4895 
+PotEng   =   -373350.8765 E_bond   =     20047.7910 E_angle  =     87551.3438 
+E_dihed  =     42130.3438 E_impro  =      1682.8367 E_vdwl   =    -17284.4824 
+E_coul   =   1630099.7930 E_long   =  -2137578.5023 Press    =       376.7227 
+Volume   =   2479732.9632
+------------ Step            750 ----- CPU =     7.680018 (sec) -------------
+TotEng   =   -200621.1805 KinEng   =    171575.1611 Temp     =       299.0576 
+PotEng   =   -372196.3416 E_bond   =     20456.6582 E_angle  =     88188.5703 
+E_dihed  =     42058.2891 E_impro  =      1757.3811 E_vdwl   =    -16779.7266 
+E_coul   =   1629665.1250 E_long   =  -2137542.6387 Press    =       152.0063 
+Volume   =   2480205.2403
+------------ Step            800 ----- CPU =     8.193138 (sec) -------------
+TotEng   =   -200477.4526 KinEng   =    172672.8139 Temp     =       300.9708 
+PotEng   =   -373150.2666 E_bond   =     20365.4570 E_angle  =     88150.2656 
+E_dihed  =     42032.6445 E_impro  =      1808.7528 E_vdwl   =    -17098.9258 
+E_coul   =   1629121.6211 E_long   =  -2137530.0819 Press    =      -116.7188 
+Volume   =   2480771.0438
+------------ Step            850 ----- CPU =     8.706346 (sec) -------------
+TotEng   =   -200695.1409 KinEng   =    171734.4605 Temp     =       299.3352 
+PotEng   =   -372429.6014 E_bond   =     20072.8320 E_angle  =     88485.9297 
+E_dihed  =     42092.3750 E_impro  =      1687.0487 E_vdwl   =    -16693.1523 
+E_coul   =   1629520.2266 E_long   =  -2137594.8610 Press    =       239.1828 
+Volume   =   2480516.3780
+------------ Step            900 ----- CPU =     9.220224 (sec) -------------
+TotEng   =   -200651.3954 KinEng   =    171736.0097 Temp     =       299.3379 
+PotEng   =   -372387.4052 E_bond   =     20333.9180 E_angle  =     87617.0938 
+E_dihed  =     42353.2344 E_impro  =      1775.3489 E_vdwl   =    -16561.9062 
+E_coul   =   1629611.9199 E_long   =  -2137517.0138 Press    =       363.2787 
+Volume   =   2479749.7530
+------------ Step            950 ----- CPU =     9.734478 (sec) -------------
+TotEng   =   -200111.1098 KinEng   =    171699.7071 Temp     =       299.2747 
+PotEng   =   -371810.8169 E_bond   =     20454.5840 E_angle  =     88338.0547 
+E_dihed  =     42268.5898 E_impro  =      1920.1360 E_vdwl   =    -16531.5781 
+E_coul   =   1629278.3945 E_long   =  -2137538.9978 Press    =         3.0427 
+Volume   =   2478689.2980
+------------ Step           1000 ----- CPU =      10.2488 (sec) -------------
+TotEng   =   -199697.9265 KinEng   =    172510.9782 Temp     =       300.6887 
+PotEng   =   -372208.9047 E_bond   =     20317.6602 E_angle  =     88543.6250 
+E_dihed  =     42090.6055 E_impro  =      1758.4139 E_vdwl   =    -16380.0840 
+E_coul   =   1629029.6680 E_long   =  -2137568.7932 Press    =       121.2174 
+Volume   =   2477760.8039
+------------ Step           1050 ----- CPU =     10.80527 (sec) -------------
+TotEng   =   -200170.8898 KinEng   =    172570.7952 Temp     =       300.7930 
+PotEng   =   -372741.6850 E_bond   =     20195.8320 E_angle  =     88084.5938 
+E_dihed  =     42008.5000 E_impro  =      1846.3552 E_vdwl   =    -17042.3281 
+E_coul   =   1629690.0156 E_long   =  -2137524.6535 Press    =        23.7231 
+Volume   =   2477685.8388
+------------ Step           1100 ----- CPU =     11.33372 (sec) -------------
+TotEng   =   -200883.9243 KinEng   =    171951.0566 Temp     =       299.7128 
+PotEng   =   -372834.9809 E_bond   =     20598.9316 E_angle  =     88074.2891 
+E_dihed  =     42008.1250 E_impro  =      1812.1232 E_vdwl   =    -16684.8438 
+E_coul   =   1628976.4512 E_long   =  -2137620.0572 Press    =       143.1932 
+Volume   =   2477655.1343
+------------ Step           1150 ----- CPU =     11.84444 (sec) -------------
+TotEng   =   -201483.0283 KinEng   =    171905.2029 Temp     =       299.6328 
+PotEng   =   -373388.2312 E_bond   =     20396.4180 E_angle  =     87816.7031 
+E_dihed  =     42131.3555 E_impro  =      1787.2042 E_vdwl   =    -16747.8535 
+E_coul   =   1628836.1484 E_long   =  -2137608.2069 Press    =        24.4187 
+Volume   =   2477321.1279
+------------ Step           1200 ----- CPU =     12.35624 (sec) -------------
+TotEng   =   -201601.7804 KinEng   =    171976.7287 Temp     =       299.7575 
+PotEng   =   -373578.5091 E_bond   =     20523.2891 E_angle  =     87745.4141 
+E_dihed  =     41961.2578 E_impro  =      1843.6451 E_vdwl   =    -16329.5977 
+E_coul   =   1628236.3594 E_long   =  -2137558.8769 Press    =        59.2468 
+Volume   =   2477259.1033
+------------ Step           1250 ----- CPU =     12.86867 (sec) -------------
+TotEng   =   -201116.8449 KinEng   =    172212.8409 Temp     =       300.1691 
+PotEng   =   -373329.6858 E_bond   =     20480.5879 E_angle  =     87840.8594 
+E_dihed  =     42070.0312 E_impro  =      1834.5826 E_vdwl   =    -16693.7285 
+E_coul   =   1628709.2168 E_long   =  -2137571.2352 Press    =        41.4315 
+Volume   =   2477671.5842
+------------ Step           1300 ----- CPU =     13.38299 (sec) -------------
+TotEng   =   -200312.3155 KinEng   =    172506.3885 Temp     =       300.6807 
+PotEng   =   -372818.7039 E_bond   =     20726.2363 E_angle  =     87988.2031 
+E_dihed  =     42178.8359 E_impro  =      1822.6960 E_vdwl   =    -17020.2656 
+E_coul   =   1629035.3086 E_long   =  -2137549.7183 Press    =      -193.8900 
+Volume   =   2478038.1944
+------------ Step           1350 ----- CPU =     13.89746 (sec) -------------
+TotEng   =   -199874.9266 KinEng   =    172670.5153 Temp     =       300.9668 
+PotEng   =   -372545.4419 E_bond   =     20630.1094 E_angle  =     87813.8672 
+E_dihed  =     42373.8008 E_impro  =      1831.6904 E_vdwl   =    -16281.6660 
+E_coul   =   1628641.1348 E_long   =  -2137554.3784 Press    =      -107.8343 
+Volume   =   2478295.7271
+------------ Step           1400 ----- CPU =     14.41208 (sec) -------------
+TotEng   =   -200240.3165 KinEng   =    172767.4751 Temp     =       301.1358 
+PotEng   =   -373007.7916 E_bond   =     20594.0508 E_angle  =     87682.6172 
+E_dihed  =     42214.4297 E_impro  =      1772.0374 E_vdwl   =    -16620.6836 
+E_coul   =   1628945.9180 E_long   =  -2137596.1610 Press    =       136.7512 
+Volume   =   2478478.1883
+------------ Step           1450 ----- CPU =     14.92706 (sec) -------------
+TotEng   =   -200912.5600 KinEng   =    172188.0611 Temp     =       300.1259 
+PotEng   =   -373100.6211 E_bond   =     20327.3164 E_angle  =     88091.6719 
+E_dihed  =     42182.5820 E_impro  =      1810.2688 E_vdwl   =    -17099.3438 
+E_coul   =   1629150.4551 E_long   =  -2137563.5715 Press    =        29.7032 
+Volume   =   2478781.7575
+------------ Step           1500 ----- CPU =     15.44243 (sec) -------------
+TotEng   =   -201474.8018 KinEng   =    172010.8399 Temp     =       299.8170 
+PotEng   =   -373485.6417 E_bond   =     20565.1504 E_angle  =     87718.2812 
+E_dihed  =     42003.6719 E_impro  =      1814.5231 E_vdwl   =    -16925.1504 
+E_coul   =   1628904.1816 E_long   =  -2137566.2995 Press    =      -283.2442 
+Volume   =   2478968.0630
+------------ Step           1550 ----- CPU =     15.95779 (sec) -------------
+TotEng   =   -201487.3148 KinEng   =    172341.5577 Temp     =       300.3934 
+PotEng   =   -373828.8725 E_bond   =     20468.5391 E_angle  =     87751.9531 
+E_dihed  =     41868.0391 E_impro  =      1799.1895 E_vdwl   =    -16421.6250 
+E_coul   =   1628272.1113 E_long   =  -2137567.0795 Press    =        24.6224 
+Volume   =   2479200.6519
+------------ Step           1600 ----- CPU =      16.4736 (sec) -------------
+TotEng   =   -201123.3529 KinEng   =    171806.9552 Temp     =       299.4616 
+PotEng   =   -372930.3081 E_bond   =     20444.4199 E_angle  =     87892.3281 
+E_dihed  =     42024.3672 E_impro  =      1793.5234 E_vdwl   =    -16414.7812 
+E_coul   =   1628870.4434 E_long   =  -2137540.6089 Press    =       180.8659 
+Volume   =   2479462.3349
+------------ Step           1650 ----- CPU =      16.9895 (sec) -------------
+TotEng   =   -200396.9622 KinEng   =    171772.1292 Temp     =       299.4009 
+PotEng   =   -372169.0914 E_bond   =     20775.7656 E_angle  =     88472.2031 
+E_dihed  =     42107.3594 E_impro  =      1824.2838 E_vdwl   =    -16751.3125 
+E_coul   =   1628942.7617 E_long   =  -2137540.1526 Press    =        -5.2910 
+Volume   =   2480016.6115
+------------ Step           1700 ----- CPU =     17.50612 (sec) -------------
+TotEng   =   -199921.6244 KinEng   =    172808.3100 Temp     =       301.2070 
+PotEng   =   -372729.9344 E_bond   =     20603.6230 E_angle  =     88482.5938 
+E_dihed  =     42014.8086 E_impro  =      1774.5624 E_vdwl   =    -17165.4609 
+E_coul   =   1629100.0977 E_long   =  -2137540.1588 Press    =         7.7567 
+Volume   =   2479835.7960
+------------ Step           1750 ----- CPU =     18.07684 (sec) -------------
+TotEng   =   -200271.1329 KinEng   =    172705.0480 Temp     =       301.0270 
+PotEng   =   -372976.1809 E_bond   =     20558.2812 E_angle  =     88148.7031 
+E_dihed  =     42032.1289 E_impro  =      1770.3356 E_vdwl   =    -16712.3105 
+E_coul   =   1628809.4688 E_long   =  -2137582.7880 Press    =       -21.1431 
+Volume   =   2478776.1550
+------------ Step           1800 ----- CPU =     18.59462 (sec) -------------
+TotEng   =   -200948.5698 KinEng   =    171771.0226 Temp     =       299.3990 
+PotEng   =   -372719.5923 E_bond   =     20557.0391 E_angle  =     88125.6875 
+E_dihed  =     42060.2578 E_impro  =      1796.1172 E_vdwl   =    -16472.7188 
+E_coul   =   1628785.5801 E_long   =  -2137571.5552 Press    =      -102.6527 
+Volume   =   2477476.9531
+------------ Step           1850 ----- CPU =     19.11315 (sec) -------------
+TotEng   =   -201329.9551 KinEng   =    171658.5901 Temp     =       299.2030 
+PotEng   =   -372988.5452 E_bond   =     20637.8047 E_angle  =     88069.2188 
+E_dihed  =     42195.8984 E_impro  =      1809.2158 E_vdwl   =    -16583.5000 
+E_coul   =   1628451.2266 E_long   =  -2137568.4095 Press    =       -14.9352 
+Volume   =   2476395.1511
+------------ Step           1900 ----- CPU =     19.63153 (sec) -------------
+TotEng   =   -201198.1956 KinEng   =    172100.3770 Temp     =       299.9730 
+PotEng   =   -373298.5726 E_bond   =     20593.8398 E_angle  =     88198.3281 
+E_dihed  =     42116.6328 E_impro  =      1772.2760 E_vdwl   =    -16574.5762 
+E_coul   =   1628150.6113 E_long   =  -2137555.6845 Press    =        52.9291 
+Volume   =   2475628.5871
+------------ Step           1950 ----- CPU =     20.15016 (sec) -------------
+TotEng   =   -200693.5071 KinEng   =    172321.0749 Temp     =       300.3577 
+PotEng   =   -373014.5820 E_bond   =     20572.7422 E_angle  =     88213.6797 
+E_dihed  =     42097.3984 E_impro  =      1777.0612 E_vdwl   =    -16964.3848 
+E_coul   =   1628858.2988 E_long   =  -2137569.3775 Press    =       -83.2406 
+Volume   =   2474728.7934
+------------ Step           2000 ----- CPU =     20.66905 (sec) -------------
+TotEng   =   -200192.8521 KinEng   =    172678.8698 Temp     =       300.9814 
+PotEng   =   -372871.7218 E_bond   =     20663.7246 E_angle  =     88173.8906 
+E_dihed  =     42091.8242 E_impro  =      1788.1353 E_vdwl   =    -16842.2324 
+E_coul   =   1628822.0078 E_long   =  -2137569.0719 Press    =        53.2952 
+Volume   =   2474065.9322
+------------ Step           2050 ----- CPU =     21.22747 (sec) -------------
+TotEng   =   -200355.9815 KinEng   =    172772.1521 Temp     =       301.1439 
+PotEng   =   -373128.1336 E_bond   =     20522.0000 E_angle  =     88304.5156 
+E_dihed  =     42066.8008 E_impro  =      1852.1218 E_vdwl   =    -16605.3672 
+E_coul   =   1628283.9727 E_long   =  -2137552.1773 Press    =        -0.7983 
+Volume   =   2473854.0353
+------------ Step           2100 ----- CPU =     21.73633 (sec) -------------
+TotEng   =   -201264.3481 KinEng   =    171942.0870 Temp     =       299.6971 
+PotEng   =   -373206.4351 E_bond   =     20652.2285 E_angle  =     88350.1328 
+E_dihed  =     42267.0000 E_impro  =      1754.4637 E_vdwl   =    -16789.4629 
+E_coul   =   1628139.0527 E_long   =  -2137579.8500 Press    =       -92.5726 
+Volume   =   2473960.0141
+------------ Step           2150 ----- CPU =     22.24736 (sec) -------------
+TotEng   =   -201996.8773 KinEng   =    171340.3344 Temp     =       298.6483 
+PotEng   =   -373337.2117 E_bond   =     20594.1133 E_angle  =     88309.7812 
+E_dihed  =     42136.7578 E_impro  =      1890.7201 E_vdwl   =    -16004.6250 
+E_coul   =   1627306.9980 E_long   =  -2137570.9572 Press    =       -36.2345 
+Volume   =   2474392.0414
+------------ Step           2200 ----- CPU =     22.75986 (sec) -------------
+TotEng   =   -202151.4998 KinEng   =    171605.2659 Temp     =       299.1101 
+PotEng   =   -373756.7657 E_bond   =     20598.2910 E_angle  =     88038.4609 
+E_dihed  =     42286.1797 E_impro  =      1797.5087 E_vdwl   =    -16575.4316 
+E_coul   =   1627662.0898 E_long   =  -2137563.8642 Press    =       -88.6880 
+Volume   =   2474902.1969
+------------ Step           2250 ----- CPU =      23.2931 (sec) -------------
+TotEng   =   -201657.1130 KinEng   =    172126.0349 Temp     =       300.0178 
+PotEng   =   -373783.1479 E_bond   =     20577.3066 E_angle  =     87879.3281 
+E_dihed  =     42264.2695 E_impro  =      1819.1149 E_vdwl   =    -16086.2305 
+E_coul   =   1627318.7480 E_long   =  -2137555.6846 Press    =         8.9616 
+Volume   =   2475401.3137
+------------ Step           2300 ----- CPU =     23.80766 (sec) -------------
+TotEng   =   -200769.6309 KinEng   =    172208.4929 Temp     =       300.1615 
+PotEng   =   -372978.1238 E_bond   =     20551.0996 E_angle  =     88497.7578 
+E_dihed  =     42254.4648 E_impro  =      1862.4130 E_vdwl   =    -16841.5938 
+E_coul   =   1628283.1719 E_long   =  -2137585.4372 Press    =       -46.4767 
+Volume   =   2475706.2707
+------------ Step           2350 ----- CPU =     24.32275 (sec) -------------
+TotEng   =   -200343.6818 KinEng   =    172271.8419 Temp     =       300.2719 
+PotEng   =   -372615.5237 E_bond   =     20562.8535 E_angle  =     88531.2969 
+E_dihed  =     42278.1797 E_impro  =      1847.8551 E_vdwl   =    -16627.7930 
+E_coul   =   1628384.3008 E_long   =  -2137592.2167 Press    =       -41.7095 
+Volume   =   2475708.6837
+------------ Step           2400 ----- CPU =     24.83802 (sec) -------------
+TotEng   =   -200698.0708 KinEng   =    172175.6521 Temp     =       300.1042 
+PotEng   =   -372873.7229 E_bond   =     20663.3242 E_angle  =     88450.5859 
+E_dihed  =     42207.2266 E_impro  =      1768.4990 E_vdwl   =    -16398.8809 
+E_coul   =   1628020.7188 E_long   =  -2137585.1965 Press    =       -66.0143 
+Volume   =   2475532.2871
+------------ Step           2450 ----- CPU =      25.3535 (sec) -------------
+TotEng   =   -201476.1303 KinEng   =    172047.4985 Temp     =       299.8809 
+PotEng   =   -373523.6288 E_bond   =     20528.3594 E_angle  =     88121.4375 
+E_dihed  =     42116.3203 E_impro  =      1806.2185 E_vdwl   =    -16498.9082 
+E_coul   =   1627965.8281 E_long   =  -2137562.8844 Press    =        43.4175 
+Volume   =   2474873.4602
+------------ Step           2500 ----- CPU =     25.86967 (sec) -------------
+TotEng   =   -202095.1788 KinEng   =    171434.8797 Temp     =       298.8131 
+PotEng   =   -373530.0584 E_bond   =     20628.5957 E_angle  =     88243.1094 
+E_dihed  =     42241.9336 E_impro  =      1796.8003 E_vdwl   =    -16347.6445 
+E_coul   =   1627506.8340 E_long   =  -2137599.6869 Press    =       155.0014 
+Volume   =   2473876.7639
+------------ Step           2550 ----- CPU =     26.38673 (sec) -------------
+TotEng   =   -202116.3296 KinEng   =    171937.4572 Temp     =       299.6891 
+PotEng   =   -374053.7868 E_bond   =     20588.2930 E_angle  =     87984.1250 
+E_dihed  =     42108.7578 E_impro  =      1781.1726 E_vdwl   =    -16313.7617 
+E_coul   =   1627321.6816 E_long   =  -2137524.0551 Press    =       -97.9684 
+Volume   =   2473116.7604
+------------ Step           2600 ----- CPU =      26.9043 (sec) -------------
+TotEng   =   -201833.0117 KinEng   =    172321.6605 Temp     =       300.3587 
+PotEng   =   -374154.6722 E_bond   =     20613.9395 E_angle  =     88099.0469 
+E_dihed  =     42012.8828 E_impro  =      1802.4791 E_vdwl   =    -16331.8359 
+E_coul   =   1627211.4688 E_long   =  -2137562.6533 Press    =       -18.8894 
+Volume   =   2472545.3959
+------------ Step           2650 ----- CPU =     27.44318 (sec) -------------
+TotEng   =   -201486.8196 KinEng   =    171765.7480 Temp     =       299.3898 
+PotEng   =   -373252.5676 E_bond   =     20731.3789 E_angle  =     88350.7266 
+E_dihed  =     42267.4492 E_impro  =      1821.4814 E_vdwl   =    -16418.7188 
+E_coul   =   1627571.3047 E_long   =  -2137576.1897 Press    =        44.3942 
+Volume   =   2472330.4302
+------------ Step           2700 ----- CPU =     27.96171 (sec) -------------
+TotEng   =   -201102.8375 KinEng   =    172120.1006 Temp     =       300.0074 
+PotEng   =   -373222.9381 E_bond   =     20815.6113 E_angle  =     88419.9219 
+E_dihed  =     41957.8438 E_impro  =      1798.4087 E_vdwl   =    -16290.1055 
+E_coul   =   1627604.8652 E_long   =  -2137529.4835 Press    =        51.4664 
+Volume   =   2472215.5553
+------------ Step           2750 ----- CPU =     28.54082 (sec) -------------
+TotEng   =   -201138.9669 KinEng   =    172684.3168 Temp     =       300.9908 
+PotEng   =   -373823.2837 E_bond   =     20684.3301 E_angle  =     88240.5703 
+E_dihed  =     42023.4766 E_impro  =      1816.8695 E_vdwl   =    -16881.8906 
+E_coul   =   1627862.9688 E_long   =  -2137569.6083 Press    =       -57.5543 
+Volume   =   2472464.2353
+------------ Step           2800 ----- CPU =     29.05996 (sec) -------------
+TotEng   =   -201601.5697 KinEng   =    171782.4322 Temp     =       299.4189 
+PotEng   =   -373384.0019 E_bond   =     20393.4844 E_angle  =     88298.7969 
+E_dihed  =     42103.7422 E_impro  =      1830.7115 E_vdwl   =    -17158.8203 
+E_coul   =   1628725.2305 E_long   =  -2137577.1470 Press    =       -32.7950 
+Volume   =   2472274.6239
+------------ Step           2850 ----- CPU =     29.58016 (sec) -------------
+TotEng   =   -201738.4124 KinEng   =    172584.2997 Temp     =       300.8165 
+PotEng   =   -374322.7121 E_bond   =     20505.0312 E_angle  =     87709.1172 
+E_dihed  =     42039.8047 E_impro  =      1796.8406 E_vdwl   =    -16661.0977 
+E_coul   =   1627820.7480 E_long   =  -2137533.1562 Press    =        49.8304 
+Volume   =   2471987.2743
+------------ Step           2900 ----- CPU =     30.12088 (sec) -------------
+TotEng   =   -201788.4597 KinEng   =    172206.5290 Temp     =       300.1581 
+PotEng   =   -373994.9887 E_bond   =     20749.9902 E_angle  =     88432.3750 
+E_dihed  =     42145.5078 E_impro  =      1803.2156 E_vdwl   =    -16670.8359 
+E_coul   =   1627063.2695 E_long   =  -2137518.5109 Press    =      -127.7363 
+Volume   =   2472238.0319
+------------ Step           2950 ----- CPU =     30.62022 (sec) -------------
+TotEng   =   -201641.5948 KinEng   =    171897.3993 Temp     =       299.6192 
+PotEng   =   -373538.9941 E_bond   =     20839.6465 E_angle  =     88051.4531 
+E_dihed  =     42123.2812 E_impro  =      1820.1075 E_vdwl   =    -16505.6172 
+E_coul   =   1627687.9824 E_long   =  -2137555.8477 Press    =       -24.9611 
+Volume   =   2472156.3023
+------------ Step           3000 ----- CPU =     31.14022 (sec) -------------
+TotEng   =   -201169.8369 KinEng   =    172115.5264 Temp     =       299.9994 
+PotEng   =   -373285.3633 E_bond   =     20581.9961 E_angle  =     88598.3906 
+E_dihed  =     42149.8203 E_impro  =      1843.7915 E_vdwl   =    -16690.4688 
+E_coul   =   1627795.3008 E_long   =  -2137564.1939 Press    =        24.3778 
+Volume   =   2472065.0934
+------------ Step           3050 ----- CPU =     31.69796 (sec) -------------
+TotEng   =   -200879.3033 KinEng   =    172359.1198 Temp     =       300.4240 
+PotEng   =   -373238.4231 E_bond   =     20441.7734 E_angle  =     88274.4688 
+E_dihed  =     42343.4688 E_impro  =      1827.3456 E_vdwl   =    -16892.7695 
+E_coul   =   1628385.8828 E_long   =  -2137618.5929 Press    =        63.5287 
+Volume   =   2471971.5622
+------------ Step           3100 ----- CPU =     32.20782 (sec) -------------
+TotEng   =   -200948.9606 KinEng   =    171976.7621 Temp     =       299.7576 
+PotEng   =   -372925.7228 E_bond   =     20659.6465 E_angle  =     88725.9297 
+E_dihed  =     42359.0000 E_impro  =      1827.7811 E_vdwl   =    -15949.9492 
+E_coul   =   1627025.2227 E_long   =  -2137573.3535 Press    =        89.4855 
+Volume   =   2472113.4816
+------------ Step           3150 ----- CPU =     32.73914 (sec) -------------
+TotEng   =   -201595.8941 KinEng   =    172082.5968 Temp     =       299.9420 
+PotEng   =   -373678.4909 E_bond   =     20586.5469 E_angle  =     88242.3750 
+E_dihed  =     41995.6406 E_impro  =      1787.0006 E_vdwl   =    -16174.4805 
+E_coul   =   1627468.9863 E_long   =  -2137584.5599 Press    =        98.1814 
+Volume   =   2472578.9057
+------------ Step           3200 ----- CPU =     33.25163 (sec) -------------
+TotEng   =   -202243.7734 KinEng   =    171392.9764 Temp     =       298.7400 
+PotEng   =   -373636.7498 E_bond   =     20820.5625 E_angle  =     88419.0234 
+E_dihed  =     42129.9062 E_impro  =      1736.9393 E_vdwl   =    -16561.6758 
+E_coul   =   1627394.6035 E_long   =  -2137576.1091 Press    =        14.2449 
+Volume   =   2473153.5372
+------------ Step           3250 ----- CPU =     33.76545 (sec) -------------
+TotEng   =   -202176.2389 KinEng   =    172009.0092 Temp     =       299.8138 
+PotEng   =   -374185.2481 E_bond   =     20589.8516 E_angle  =     88224.3438 
+E_dihed  =     42026.4648 E_impro  =      1811.3580 E_vdwl   =    -16320.4961 
+E_coul   =   1627061.8984 E_long   =  -2137578.6687 Press    =       154.3673 
+Volume   =   2473356.3488
+------------ Step           3300 ----- CPU =        34.28 (sec) -------------
+TotEng   =   -201803.5195 KinEng   =    172172.6320 Temp     =       300.0990 
+PotEng   =   -373976.1515 E_bond   =     20538.9609 E_angle  =     88310.2188 
+E_dihed  =     42263.1094 E_impro  =      1841.9385 E_vdwl   =    -16516.1719 
+E_coul   =   1627138.3906 E_long   =  -2137552.5978 Press    =       -70.5540 
+Volume   =   2473469.1025
+------------ Step           3350 ----- CPU =     34.79513 (sec) -------------
+TotEng   =   -201541.4682 KinEng   =    172320.8023 Temp     =       300.3572 
+PotEng   =   -373862.2705 E_bond   =     20504.3203 E_angle  =     88356.2812 
+E_dihed  =     42117.3672 E_impro  =      1783.6560 E_vdwl   =    -16626.0000 
+E_coul   =   1627554.0312 E_long   =  -2137551.9265 Press    =        -0.2028 
+Volume   =   2473682.2188
+------------ Step           3400 ----- CPU =     35.31124 (sec) -------------
+TotEng   =   -201517.1254 KinEng   =    172607.6126 Temp     =       300.8572 
+PotEng   =   -374124.7379 E_bond   =     20405.9062 E_angle  =     88217.0156 
+E_dihed  =     42227.1875 E_impro  =      1773.8734 E_vdwl   =    -16750.2930 
+E_coul   =   1627583.2402 E_long   =  -2137581.6680 Press    =       -65.9171 
+Volume   =   2473851.2994
+------------ Step           3450 ----- CPU =     35.82743 (sec) -------------
+TotEng   =   -201592.0353 KinEng   =    171955.3800 Temp     =       299.7203 
+PotEng   =   -373547.4153 E_bond   =     20680.5723 E_angle  =     88391.2734 
+E_dihed  =     42171.6953 E_impro  =      1837.0162 E_vdwl   =    -16414.9609 
+E_coul   =   1627371.9922 E_long   =  -2137585.0038 Press    =        64.3592 
+Volume   =   2473699.9361
+------------ Step           3500 ----- CPU =     36.34442 (sec) -------------
+TotEng   =   -201801.4094 KinEng   =    171833.9321 Temp     =       299.5086 
+PotEng   =   -373635.3415 E_bond   =     20721.4062 E_angle  =     88420.2500 
+E_dihed  =     42233.1172 E_impro  =      1796.9729 E_vdwl   =    -16696.6797 
+E_coul   =   1627454.8633 E_long   =  -2137565.2714 Press    =      -128.5271 
+Volume   =   2473663.4490
+------------ Step           3550 ----- CPU =     36.86216 (sec) -------------
+TotEng   =   -201686.4087 KinEng   =    172069.3024 Temp     =       299.9189 
+PotEng   =   -373755.7111 E_bond   =     20633.6680 E_angle  =     88345.4062 
+E_dihed  =     42121.9062 E_impro  =      1776.3619 E_vdwl   =    -16842.8008 
+E_coul   =   1627779.0469 E_long   =  -2137569.2996 Press    =       -29.6268 
+Volume   =   2473511.7968
+------------ Step           3600 ----- CPU =     37.38014 (sec) -------------
+TotEng   =   -201388.8890 KinEng   =    172241.3170 Temp     =       300.2187 
+PotEng   =   -373630.2061 E_bond   =     20745.7188 E_angle  =     88469.0625 
+E_dihed  =     42192.5586 E_impro  =      1823.9720 E_vdwl   =    -16940.2598 
+E_coul   =   1627681.6094 E_long   =  -2137602.8676 Press    =      -154.5256 
+Volume   =   2473132.4344
+------------ Step           3650 ----- CPU =     37.89853 (sec) -------------
+TotEng   =   -201246.5549 KinEng   =    172671.4907 Temp     =       300.9685 
+PotEng   =   -373918.0456 E_bond   =     20555.7812 E_angle  =     88420.3281 
+E_dihed  =     42146.4375 E_impro  =      1738.4351 E_vdwl   =    -16849.4043 
+E_coul   =   1627662.7031 E_long   =  -2137592.3263 Press    =       -36.0567 
+Volume   =   2472780.3592
+------------ Step           3700 ----- CPU =     38.48049 (sec) -------------
+TotEng   =   -201289.3892 KinEng   =    172436.3762 Temp     =       300.5587 
+PotEng   =   -373725.7654 E_bond   =     20545.0781 E_angle  =     88366.3438 
+E_dihed  =     42061.6719 E_impro  =      1857.9973 E_vdwl   =    -16433.3594 
+E_coul   =   1627427.9883 E_long   =  -2137551.4854 Press    =        33.6700 
+Volume   =   2472665.2208
+------------ Step           3750 ----- CPU =     38.99938 (sec) -------------
+TotEng   =   -201924.6038 KinEng   =    171868.4892 Temp     =       299.5689 
+PotEng   =   -373793.0930 E_bond   =     20707.5469 E_angle  =     88156.6641 
+E_dihed  =     41983.3125 E_impro  =      1867.3315 E_vdwl   =    -16689.2969 
+E_coul   =   1627750.9375 E_long   =  -2137569.5886 Press    =       -99.6217 
+Volume   =   2472510.8566
+------------ Step           3800 ----- CPU =     39.53943 (sec) -------------
+TotEng   =   -202319.8034 KinEng   =    172127.9191 Temp     =       300.0210 
+PotEng   =   -374447.7225 E_bond   =     20527.3672 E_angle  =     88231.7422 
+E_dihed  =     42129.2734 E_impro  =      1807.5841 E_vdwl   =    -16311.2031 
+E_coul   =   1626759.6680 E_long   =  -2137592.1543 Press    =        35.8080 
+Volume   =   2471895.5551
+------------ Step           3850 ----- CPU =     40.05894 (sec) -------------
+TotEng   =   -202209.1898 KinEng   =    172090.0338 Temp     =       299.9550 
+PotEng   =   -374299.2236 E_bond   =     20678.8984 E_angle  =     88196.9844 
+E_dihed  =     42173.5469 E_impro  =      1776.1436 E_vdwl   =    -16764.3047 
+E_coul   =   1627248.0156 E_long   =  -2137608.5078 Press    =      -111.9695 
+Volume   =   2471394.0291
+------------ Step           3900 ----- CPU =     40.57877 (sec) -------------
+TotEng   =   -201893.0504 KinEng   =    171730.0846 Temp     =       299.3276 
+PotEng   =   -373623.1351 E_bond   =     20605.8867 E_angle  =     88337.8438 
+E_dihed  =     42109.6094 E_impro  =      1785.6951 E_vdwl   =    -16413.6094 
+E_coul   =   1627518.7656 E_long   =  -2137567.3262 Press    =       -59.2598 
+Volume   =   2470972.8145
+------------ Step           3950 ----- CPU =     41.09819 (sec) -------------
+TotEng   =   -201577.5302 KinEng   =    171833.0798 Temp     =       299.5071 
+PotEng   =   -373410.6101 E_bond   =     20377.7148 E_angle  =     88987.6719 
+E_dihed  =     42188.3750 E_impro  =      1801.8958 E_vdwl   =    -15910.0801 
+E_coul   =   1626708.2695 E_long   =  -2137564.4570 Press    =       164.2010 
+Volume   =   2470751.3390
+------------ Step           4000 ----- CPU =     41.61852 (sec) -------------
+TotEng   =   -201410.8993 KinEng   =    172341.8085 Temp     =       300.3939 
+PotEng   =   -373752.7078 E_bond   =     20496.0898 E_angle  =     88710.8203 
+E_dihed  =     42047.9492 E_impro  =      1828.9692 E_vdwl   =    -16273.8398 
+E_coul   =   1626987.3945 E_long   =  -2137550.0911 Press    =        60.8511 
+Volume   =   2471071.5271
+------------ Step           4050 ----- CPU =     42.17822 (sec) -------------
+TotEng   =   -201510.6263 KinEng   =    172347.7532 Temp     =       300.4042 
+PotEng   =   -373858.3795 E_bond   =     20630.5547 E_angle  =     88328.3281 
+E_dihed  =     42091.0547 E_impro  =      1769.1641 E_vdwl   =    -16318.2852 
+E_coul   =   1627184.2539 E_long   =  -2137543.4498 Press    =        56.0494 
+Volume   =   2471284.0642
+------------ Step           4100 ----- CPU =     42.68905 (sec) -------------
+TotEng   =   -201804.9491 KinEng   =    172008.9923 Temp     =       299.8138 
+PotEng   =   -373813.9413 E_bond   =     20637.9414 E_angle  =     88491.6562 
+E_dihed  =     42029.2656 E_impro  =      1805.3760 E_vdwl   =    -16768.4062 
+E_coul   =   1627549.1914 E_long   =  -2137558.9658 Press    =      -106.0974 
+Volume   =   2471739.5409
+------------ Step           4150 ----- CPU =     43.22107 (sec) -------------
+TotEng   =   -201822.5116 KinEng   =    172344.7165 Temp     =       300.3989 
+PotEng   =   -374167.2281 E_bond   =     20415.8672 E_angle  =     88687.7812 
+E_dihed  =     42058.9570 E_impro  =      1749.3279 E_vdwl   =    -16968.5508 
+E_coul   =   1627473.7695 E_long   =  -2137584.3802 Press    =         5.9310 
+Volume   =   2471979.3730
+------------ Step           4200 ----- CPU =      43.7351 (sec) -------------
+TotEng   =   -201864.8920 KinEng   =    171986.9936 Temp     =       299.7754 
+PotEng   =   -373851.8856 E_bond   =     20651.4668 E_angle  =     88321.0469 
+E_dihed  =     42156.3945 E_impro  =      1749.2054 E_vdwl   =    -16348.9609 
+E_coul   =   1627185.0645 E_long   =  -2137566.1028 Press    =        43.8925 
+Volume   =   2471841.9595
+------------ Step           4250 ----- CPU =     44.25022 (sec) -------------
+TotEng   =   -201574.3231 KinEng   =    172252.1511 Temp     =       300.2376 
+PotEng   =   -373826.4741 E_bond   =     20651.0117 E_angle  =     88571.0703 
+E_dihed  =     41986.5078 E_impro  =      1816.8372 E_vdwl   =    -16888.3418 
+E_coul   =   1627618.3203 E_long   =  -2137581.8797 Press    =      -184.4598 
+Volume   =   2471985.8877
+------------ Step           4300 ----- CPU =     44.78624 (sec) -------------
+TotEng   =   -201163.7122 KinEng   =    172526.7654 Temp     =       300.7162 
+PotEng   =   -373690.4776 E_bond   =     20554.1367 E_angle  =     88837.2812 
+E_dihed  =     42097.3906 E_impro  =      1705.4354 E_vdwl   =    -16664.1523 
+E_coul   =   1627400.7500 E_long   =  -2137621.3193 Press    =        73.9266 
+Volume   =   2471655.9040
+------------ Step           4350 ----- CPU =     45.30285 (sec) -------------
+TotEng   =   -201251.5347 KinEng   =    172501.2735 Temp     =       300.6718 
+PotEng   =   -373752.8082 E_bond   =     20737.4824 E_angle  =     88455.7344 
+E_dihed  =     42147.9297 E_impro  =      1810.7422 E_vdwl   =    -16484.9258 
+E_coul   =   1627177.3730 E_long   =  -2137597.1442 Press    =      -118.6969 
+Volume   =   2471538.7219
+------------ Step           4400 ----- CPU =      45.8203 (sec) -------------
+TotEng   =   -201797.7212 KinEng   =    172028.7394 Temp     =       299.8482 
+PotEng   =   -373826.4606 E_bond   =     20612.3848 E_angle  =     88655.1484 
+E_dihed  =     42068.5859 E_impro  =      1775.1794 E_vdwl   =    -16513.6367 
+E_coul   =   1627141.7949 E_long   =  -2137565.9173 Press    =       139.8503 
+Volume   =   2471556.3172
+------------ Step           4450 ----- CPU =     46.33804 (sec) -------------
+TotEng   =   -202400.4506 KinEng   =    172001.1769 Temp     =       299.8001 
+PotEng   =   -374401.6275 E_bond   =     20656.9570 E_angle  =     88419.8984 
+E_dihed  =     41995.5273 E_impro  =      1789.0651 E_vdwl   =    -16417.9258 
+E_coul   =   1626752.5000 E_long   =  -2137597.6496 Press    =       -38.7800 
+Volume   =   2472038.7875
+------------ Step           4500 ----- CPU =     46.85616 (sec) -------------
+TotEng   =   -202725.6827 KinEng   =    171557.5241 Temp     =       299.0268 
+PotEng   =   -374283.2067 E_bond   =     20621.8418 E_angle  =     88659.5781 
+E_dihed  =     41977.0703 E_impro  =      1802.3373 E_vdwl   =    -16371.9961 
+E_coul   =   1626607.4902 E_long   =  -2137579.5284 Press    =       -53.0315 
+Volume   =   2472375.4585
+------------ Step           4550 ----- CPU =       47.375 (sec) -------------
+TotEng   =   -202298.1903 KinEng   =    172274.8692 Temp     =       300.2772 
+PotEng   =   -374573.0596 E_bond   =     20735.3809 E_angle  =     88153.5234 
+E_dihed  =     42038.4375 E_impro  =      1796.3989 E_vdwl   =    -16896.3984 
+E_coul   =   1627209.6660 E_long   =  -2137610.0679 Press    =      -181.2994 
+Volume   =   2472690.7359
+------------ Step           4600 ----- CPU =     47.89394 (sec) -------------
+TotEng   =   -201582.5418 KinEng   =    172334.4605 Temp     =       300.3810 
+PotEng   =   -373917.0022 E_bond   =     20826.1699 E_angle  =     88357.3281 
+E_dihed  =     42238.6250 E_impro  =      1841.5087 E_vdwl   =    -16651.3965 
+E_coul   =   1627059.0938 E_long   =  -2137588.3312 Press    =      -158.3767 
+Volume   =   2472510.9709
+------------ Step           4650 ----- CPU =     48.41271 (sec) -------------
+TotEng   =   -201313.9913 KinEng   =    172642.2382 Temp     =       300.9175 
+PotEng   =   -373956.2294 E_bond   =     20599.6836 E_angle  =     88801.9219 
+E_dihed  =     42047.6289 E_impro  =      1765.8116 E_vdwl   =    -16560.8398 
+E_coul   =   1626988.1719 E_long   =  -2137598.6075 Press    =       -39.6825 
+Volume   =   2472092.4700
+------------ Step           4700 ----- CPU =     48.99031 (sec) -------------
+TotEng   =   -201776.6080 KinEng   =    172322.3642 Temp     =       300.3600 
+PotEng   =   -374098.9722 E_bond   =     20624.6602 E_angle  =     88394.0156 
+E_dihed  =     42235.1836 E_impro  =      1833.0889 E_vdwl   =    -16207.4492 
+E_coul   =   1626561.6055 E_long   =  -2137540.0767 Press    =        45.7007 
+Volume   =   2471373.0920
+------------ Step           4750 ----- CPU =     49.51025 (sec) -------------
+TotEng   =   -202637.1256 KinEng   =    171839.6762 Temp     =       299.5186 
+PotEng   =   -374476.8019 E_bond   =     20752.2227 E_angle  =     88302.7109 
+E_dihed  =     42175.8438 E_impro  =      1810.6858 E_vdwl   =    -16617.8438 
+E_coul   =   1626702.5020 E_long   =  -2137602.9232 Press    =       -95.2854 
+Volume   =   2471081.9952
+------------ Step           4800 ----- CPU =     50.05048 (sec) -------------
+TotEng   =   -203038.5922 KinEng   =    171866.7125 Temp     =       299.5658 
+PotEng   =   -374905.3047 E_bond   =     20589.3242 E_angle  =     88257.6094 
+E_dihed  =     42149.5781 E_impro  =      1822.1294 E_vdwl   =    -16442.8359 
+E_coul   =   1626311.2480 E_long   =  -2137592.3580 Press    =       -73.8825 
+Volume   =   2470669.9288
+------------ Step           4850 ----- CPU =     50.57126 (sec) -------------
+TotEng   =   -202707.8298 KinEng   =    171810.4487 Temp     =       299.4677 
+PotEng   =   -374518.2785 E_bond   =     20662.0918 E_angle  =     88412.7031 
+E_dihed  =     42092.1641 E_impro  =      1765.6571 E_vdwl   =    -16582.6641 
+E_coul   =   1626740.9785 E_long   =  -2137609.2091 Press    =       -12.9571 
+Volume   =   2470216.2557
+------------ Step           4900 ----- CPU =      51.0919 (sec) -------------
+TotEng   =   -201872.3241 KinEng   =    172374.3957 Temp     =       300.4507 
+PotEng   =   -374246.7199 E_bond   =     20532.2266 E_angle  =     88548.5312 
+E_dihed  =     42219.0781 E_impro  =      1783.5123 E_vdwl   =    -17050.3516 
+E_coul   =   1627283.7461 E_long   =  -2137563.4627 Press    =      -139.0688 
+Volume   =   2469902.2763
+------------ Step           4950 ----- CPU =     51.61276 (sec) -------------
+TotEng   =   -201121.5113 KinEng   =    172680.7718 Temp     =       300.9847 
+PotEng   =   -373802.2832 E_bond   =     20644.7930 E_angle  =     88565.0000 
+E_dihed  =     42341.4297 E_impro  =      1817.5272 E_vdwl   =    -16424.3320 
+E_coul   =   1626836.4336 E_long   =  -2137583.1346 Press    =       -10.8691 
+Volume   =   2469683.4798
+------------ Step           5000 ----- CPU =     52.13351 (sec) -------------
+TotEng   =   -201236.5953 KinEng   =    172281.3890 Temp     =       300.2885 
+PotEng   =   -373517.9843 E_bond   =     20723.7070 E_angle  =     88748.4531 
+E_dihed  =     42106.8281 E_impro  =      1810.5055 E_vdwl   =    -16309.0684 
+E_coul   =   1626961.2383 E_long   =  -2137559.6480 Press    =        22.4051 
+Volume   =   2469524.7823
+------------ Step           5050 ----- CPU =     52.69416 (sec) -------------
+TotEng   =   -202165.3173 KinEng   =    172159.4914 Temp     =       300.0761 
+PotEng   =   -374324.8087 E_bond   =     20644.5098 E_angle  =     88504.3438 
+E_dihed  =     42051.0508 E_impro  =      1825.9707 E_vdwl   =    -16701.8086 
+E_coul   =   1626903.1992 E_long   =  -2137552.0743 Press    =       -83.9495 
+Volume   =   2469436.3780
+------------ Step           5100 ----- CPU =     53.20599 (sec) -------------
+TotEng   =   -203013.6865 KinEng   =    171317.5054 Temp     =       298.6085 
+PotEng   =   -374331.1919 E_bond   =     20701.8477 E_angle  =     88798.5391 
+E_dihed  =     42020.7188 E_impro  =      1822.9248 E_vdwl   =    -16456.5000 
+E_coul   =   1626322.6680 E_long   =  -2137541.3902 Press    =      -130.8116 
+Volume   =   2469325.9467
+------------ Step           5150 ----- CPU =     53.71922 (sec) -------------
+TotEng   =   -203068.7358 KinEng   =    171906.6124 Temp     =       299.6353 
+PotEng   =   -374975.3483 E_bond   =     20632.2930 E_angle  =     88455.2734 
+E_dihed  =     42160.0547 E_impro  =      1824.7388 E_vdwl   =    -16534.1738 
+E_coul   =   1626071.7148 E_long   =  -2137585.2491 Press    =      -171.4428 
+Volume   =   2469159.2389
+------------ Step           5200 ----- CPU =     54.23525 (sec) -------------
+TotEng   =   -202274.5452 KinEng   =    172144.7950 Temp     =       300.0505 
+PotEng   =   -374419.3402 E_bond   =     20747.0820 E_angle  =     88481.3281 
+E_dihed  =     42065.5000 E_impro  =      1816.4121 E_vdwl   =    -15688.3672 
+E_coul   =   1625729.6973 E_long   =  -2137570.9926 Press    =        13.4567 
+Volume   =   2468952.8176
+------------ Step           5250 ----- CPU =     54.73244 (sec) -------------
+TotEng   =   -201679.1951 KinEng   =    171994.7959 Temp     =       299.7890 
+PotEng   =   -373673.9910 E_bond   =     20697.8711 E_angle  =     88979.4062 
+E_dihed  =     42273.1719 E_impro  =      1815.3547 E_vdwl   =    -16286.2305 
+E_coul   =   1626440.3066 E_long   =  -2137593.8711 Press    =        64.3821 
+Volume   =   2468855.6404
+------------ Step           5300 ----- CPU =     55.24915 (sec) -------------
+TotEng   =   -201605.0222 KinEng   =    172308.0137 Temp     =       300.3349 
+PotEng   =   -373913.0358 E_bond   =     20771.1562 E_angle  =     88468.0781 
+E_dihed  =     42320.9102 E_impro  =      1825.1495 E_vdwl   =    -15989.3047 
+E_coul   =   1626284.5469 E_long   =  -2137593.5721 Press    =         3.5889 
+Volume   =   2469355.0706
+------------ Step           5350 ----- CPU =     55.78995 (sec) -------------
+TotEng   =   -201982.5259 KinEng   =    171898.4935 Temp     =       299.6211 
+PotEng   =   -373881.0194 E_bond   =     20704.8906 E_angle  =     88880.0938 
+E_dihed  =     42241.8047 E_impro  =      1877.6941 E_vdwl   =    -16881.5234 
+E_coul   =   1626888.5195 E_long   =  -2137592.4986 Press    =         1.7250 
+Volume   =   2470420.4009
+------------ Step           5400 ----- CPU =     56.31087 (sec) -------------
+TotEng   =   -202330.2165 KinEng   =    171982.5476 Temp     =       299.7677 
+PotEng   =   -374312.7641 E_bond   =     20737.1328 E_angle  =     88577.7188 
+E_dihed  =     42146.5234 E_impro  =      1832.1141 E_vdwl   =    -16670.0742 
+E_coul   =   1626683.8203 E_long   =  -2137619.9994 Press    =       -54.3790 
+Volume   =   2470992.6670
+------------ Step           5450 ----- CPU =     56.83032 (sec) -------------
+TotEng   =   -202356.0834 KinEng   =    172007.9769 Temp     =       299.8120 
+PotEng   =   -374364.0604 E_bond   =     20744.4512 E_angle  =     88464.1250 
+E_dihed  =     42180.7656 E_impro  =      1771.8948 E_vdwl   =    -16253.0039 
+E_coul   =   1626298.8750 E_long   =  -2137571.1680 Press    =      -185.1789 
+Volume   =   2471367.5689
+------------ Step           5500 ----- CPU =     57.34989 (sec) -------------
+TotEng   =   -202113.9963 KinEng   =    172143.1069 Temp     =       300.0475 
+PotEng   =   -374257.1031 E_bond   =     20611.1797 E_angle  =     88767.7734 
+E_dihed  =     42062.7656 E_impro  =      1755.9220 E_vdwl   =    -16376.7832 
+E_coul   =   1626523.3613 E_long   =  -2137601.3220 Press    =        49.3472 
+Volume   =   2471030.2564
+------------ Step           5550 ----- CPU =     57.86907 (sec) -------------
+TotEng   =   -201914.2651 KinEng   =    172330.3791 Temp     =       300.3739 
+PotEng   =   -374244.6442 E_bond   =     20846.7500 E_angle  =     88701.8438 
+E_dihed  =     41976.8281 E_impro  =      1812.8477 E_vdwl   =    -16762.9648 
+E_coul   =   1626787.6328 E_long   =  -2137607.5817 Press    =      -122.0664 
+Volume   =   2470387.7410
+------------ Step           5600 ----- CPU =     58.38895 (sec) -------------
+TotEng   =   -201767.6326 KinEng   =    172411.0940 Temp     =       300.5146 
+PotEng   =   -374178.7266 E_bond   =     20555.1836 E_angle  =     88783.3672 
+E_dihed  =     42145.6133 E_impro  =      1834.5026 E_vdwl   =    -16182.1582 
+E_coul   =   1626286.1445 E_long   =  -2137601.3795 Press    =        75.8825 
+Volume   =   2469371.5768
+------------ Step           5650 ----- CPU =     58.96713 (sec) -------------
+TotEng   =   -202110.1715 KinEng   =    172031.7876 Temp     =       299.8535 
+PotEng   =   -374141.9591 E_bond   =     20513.2930 E_angle  =     88803.0781 
+E_dihed  =     42128.0156 E_impro  =      1790.7687 E_vdwl   =    -15927.3887 
+E_coul   =   1626118.8047 E_long   =  -2137568.5305 Press    =       -74.3627 
+Volume   =   2468600.8049
+------------ Step           5700 ----- CPU =     59.48772 (sec) -------------
+TotEng   =   -202484.6911 KinEng   =    171707.5349 Temp     =       299.2883 
+PotEng   =   -374192.2259 E_bond   =     20701.7207 E_angle  =     88834.4375 
+E_dihed  =     42060.3320 E_impro  =      1825.2015 E_vdwl   =    -16847.8379 
+E_coul   =   1626836.2422 E_long   =  -2137602.3220 Press    =        43.0106 
+Volume   =   2468075.2034
+------------ Step           5750 ----- CPU =     60.00897 (sec) -------------
+TotEng   =   -202433.0837 KinEng   =    171901.9357 Temp     =       299.6271 
+PotEng   =   -374335.0193 E_bond   =     20727.3867 E_angle  =     88719.3125 
+E_dihed  =     42028.8867 E_impro  =      1821.4871 E_vdwl   =    -16141.5039 
+E_coul   =   1626108.6797 E_long   =  -2137599.2681 Press    =        52.1253 
+Volume   =   2467525.9970
+------------ Step           5800 ----- CPU =     60.53009 (sec) -------------
+TotEng   =   -202061.2795 KinEng   =    172020.7771 Temp     =       299.8343 
+PotEng   =   -374082.0566 E_bond   =     20572.0605 E_angle  =     88906.4922 
+E_dihed  =     42140.2383 E_impro  =      1780.1300 E_vdwl   =    -16185.8438 
+E_coul   =   1626276.2109 E_long   =  -2137571.3448 Press    =        -7.0499 
+Volume   =   2467253.2931
+------------ Step           5850 ----- CPU =     61.05173 (sec) -------------
+TotEng   =   -201758.8869 KinEng   =    172163.9610 Temp     =       300.0839 
+PotEng   =   -373922.8479 E_bond   =     20728.3438 E_angle  =     88793.4609 
+E_dihed  =     42102.6172 E_impro  =      1826.3840 E_vdwl   =    -16182.0664 
+E_coul   =   1626439.9492 E_long   =  -2137631.5366 Press    =       197.2339 
+Volume   =   2467342.7386
+------------ Step           5900 ----- CPU =     61.57398 (sec) -------------
+TotEng   =   -201905.4470 KinEng   =    172404.2235 Temp     =       300.5026 
+PotEng   =   -374309.6704 E_bond   =     20662.3887 E_angle  =     89007.1953 
+E_dihed  =     42134.2500 E_impro  =      1819.2428 E_vdwl   =    -16334.5332 
+E_coul   =   1626025.3867 E_long   =  -2137623.6007 Press    =       -47.6626 
+Volume   =   2467993.3666
+------------ Step           5950 ----- CPU =     62.09632 (sec) -------------
+TotEng   =   -202504.3901 KinEng   =    172437.7439 Temp     =       300.5611 
+PotEng   =   -374942.1340 E_bond   =     20603.0547 E_angle  =     88333.9531 
+E_dihed  =     42140.7344 E_impro  =      1817.8077 E_vdwl   =    -16953.3535 
+E_coul   =   1626684.9883 E_long   =  -2137569.3187 Press    =        11.8200 
+Volume   =   2468127.4082
+------------ Step           6000 ----- CPU =     62.61906 (sec) -------------
+TotEng   =   -202887.0123 KinEng   =    171922.1666 Temp     =       299.6624 
+PotEng   =   -374809.1789 E_bond   =     20720.9941 E_angle  =     88626.9688 
+E_dihed  =     42263.0703 E_impro  =      1749.9071 E_vdwl   =    -16395.0156 
+E_coul   =   1625876.6172 E_long   =  -2137651.7208 Press    =       -27.1349 
+Volume   =   2467807.6654
+------------ Step           6050 ----- CPU =     63.18002 (sec) -------------
+TotEng   =   -202740.1794 KinEng   =    171228.9583 Temp     =       298.4541 
+PotEng   =   -373969.1377 E_bond   =     20612.5762 E_angle  =     89006.0469 
+E_dihed  =     42188.9062 E_impro  =      1788.8593 E_vdwl   =    -16321.0469 
+E_coul   =   1626325.0430 E_long   =  -2137569.5223 Press    =       -53.2901 
+Volume   =   2467566.1859
+------------ Step           6100 ----- CPU =     63.69107 (sec) -------------
+TotEng   =   -202428.6811 KinEng   =    172327.1708 Temp     =       300.3683 
+PotEng   =   -374755.8519 E_bond   =     20800.1387 E_angle  =     88259.8203 
+E_dihed  =     42192.0547 E_impro  =      1804.9803 E_vdwl   =    -15824.0078 
+E_coul   =   1625625.1289 E_long   =  -2137613.9670 Press    =        65.0478 
+Volume   =   2467161.6114
+------------ Step           6150 ----- CPU =      64.1852 (sec) -------------
+TotEng   =   -202268.5650 KinEng   =    171921.5671 Temp     =       299.6614 
+PotEng   =   -374190.1321 E_bond   =     20675.7852 E_angle  =     88684.5312 
+E_dihed  =     42242.9453 E_impro  =      1819.5276 E_vdwl   =    -16141.7344 
+E_coul   =   1626158.2266 E_long   =  -2137629.4136 Press    =       187.7211 
+Volume   =   2467057.3742
+------------ Step           6200 ----- CPU =     64.72042 (sec) -------------
+TotEng   =   -202183.2037 KinEng   =    172218.1956 Temp     =       300.1784 
+PotEng   =   -374401.3994 E_bond   =     20791.7695 E_angle  =     88599.6094 
+E_dihed  =     42142.8906 E_impro  =      1855.2148 E_vdwl   =    -16472.5234 
+E_coul   =   1626291.8027 E_long   =  -2137610.1630 Press    =        47.0609 
+Volume   =   2467896.2244
+------------ Step           6250 ----- CPU =     65.23656 (sec) -------------
+TotEng   =   -202080.9579 KinEng   =    172268.8647 Temp     =       300.2667 
+PotEng   =   -374349.8226 E_bond   =     20754.2598 E_angle  =     88715.2031 
+E_dihed  =     42011.2461 E_impro  =      1772.5054 E_vdwl   =    -16691.0625 
+E_coul   =   1626692.1953 E_long   =  -2137604.1697 Press    =        13.0976 
+Volume   =   2468326.6614
+------------ Step           6300 ----- CPU =     65.73339 (sec) -------------
+TotEng   =   -202190.9345 KinEng   =    172466.7688 Temp     =       300.6117 
+PotEng   =   -374657.7033 E_bond   =     20687.8770 E_angle  =     88986.5781 
+E_dihed  =     41825.3555 E_impro  =      1785.8831 E_vdwl   =    -16941.6484 
+E_coul   =   1626606.5234 E_long   =  -2137608.2719 Press    =       -58.0466 
+Volume   =   2468715.7545
+------------ Step           6350 ----- CPU =     66.25058 (sec) -------------
+TotEng   =   -202453.0104 KinEng   =    172126.8169 Temp     =       300.0191 
+PotEng   =   -374579.8273 E_bond   =     20641.0059 E_angle  =     88641.6875 
+E_dihed  =     42232.9961 E_impro  =      1815.0165 E_vdwl   =    -16704.3242 
+E_coul   =   1626419.6172 E_long   =  -2137625.8262 Press    =       197.5204 
+Volume   =   2468564.0281
+------------ Step           6400 ----- CPU =     66.78896 (sec) -------------
+TotEng   =   -202486.8133 KinEng   =    171779.1464 Temp     =       299.4131 
+PotEng   =   -374265.9597 E_bond   =     20807.1562 E_angle  =     88861.0000 
+E_dihed  =     42261.0039 E_impro  =      1785.1434 E_vdwl   =    -16867.8535 
+E_coul   =   1626466.0098 E_long   =  -2137578.4196 Press    =      -128.6579 
+Volume   =   2468397.9603
+------------ Step           6450 ----- CPU =     67.30765 (sec) -------------
+TotEng   =   -202132.0064 KinEng   =    172057.1479 Temp     =       299.8977 
+PotEng   =   -374189.1543 E_bond   =     20778.7969 E_angle  =     88639.7969 
+E_dihed  =     42189.5625 E_impro  =      1771.9976 E_vdwl   =    -16655.4082 
+E_coul   =   1626649.7539 E_long   =  -2137563.6538 Press    =       -48.9950 
+Volume   =   2467972.3869
+------------ Step           6500 ----- CPU =      67.8269 (sec) -------------
+TotEng   =   -201872.0581 KinEng   =    172102.1814 Temp     =       299.9762 
+PotEng   =   -373974.2395 E_bond   =     20732.5000 E_angle  =     89048.5469 
+E_dihed  =     42186.9062 E_impro  =      1770.4409 E_vdwl   =    -16141.5020 
+E_coul   =   1625993.7441 E_long   =  -2137564.8757 Press    =        11.5297 
+Volume   =   2467628.0229
+------------ Step           6550 ----- CPU =     68.36718 (sec) -------------
+TotEng   =   -202231.5140 KinEng   =    172211.4659 Temp     =       300.1667 
+PotEng   =   -374442.9799 E_bond   =     20529.3320 E_angle  =     88816.9219 
+E_dihed  =     42337.1406 E_impro  =      1810.6597 E_vdwl   =    -16606.6523 
+E_coul   =   1626256.2324 E_long   =  -2137586.6141 Press    =       -97.6086 
+Volume   =   2467478.9965
+------------ Step           6600 ----- CPU =     68.86795 (sec) -------------
+TotEng   =   -202891.6620 KinEng   =    171716.1732 Temp     =       299.3034 
+PotEng   =   -374607.8352 E_bond   =     20552.5957 E_angle  =     88729.0625 
+E_dihed  =     42209.3516 E_impro  =      1830.5060 E_vdwl   =    -16420.9434 
+E_coul   =   1626072.0195 E_long   =  -2137580.4271 Press    =        75.2445 
+Volume   =   2467088.8868
+------------ Step           6650 ----- CPU =     69.44406 (sec) -------------
+TotEng   =   -203102.1453 KinEng   =    172219.1749 Temp     =       300.1801 
+PotEng   =   -375321.3203 E_bond   =     20494.2852 E_angle  =     88479.0781 
+E_dihed  =     42265.7031 E_impro  =      1821.0293 E_vdwl   =    -16100.6328 
+E_coul   =   1625322.1270 E_long   =  -2137602.9101 Press    =         4.0441 
+Volume   =   2466724.4371
+------------ Step           6700 ----- CPU =     69.96472 (sec) -------------
+TotEng   =   -202892.6228 KinEng   =    171432.3161 Temp     =       298.8086 
+PotEng   =   -374324.9390 E_bond   =     20758.9082 E_angle  =     88387.2500 
+E_dihed  =     42156.1406 E_impro  =      1840.4854 E_vdwl   =    -15943.3809 
+E_coul   =   1626056.6523 E_long   =  -2137580.9946 Press    =       166.7641 
+Volume   =   2466346.7946
+------------ Step           6750 ----- CPU =     70.48626 (sec) -------------
+TotEng   =   -202180.5796 KinEng   =    172043.7737 Temp     =       299.8744 
+PotEng   =   -374224.3532 E_bond   =     20765.1836 E_angle  =     88939.6562 
+E_dihed  =     42137.5312 E_impro  =      1812.8545 E_vdwl   =    -16644.6836 
+E_coul   =   1626363.4902 E_long   =  -2137598.3855 Press    =        18.9828 
+Volume   =   2466561.1132
+------------ Step           6800 ----- CPU =     71.00745 (sec) -------------
+TotEng   =   -201581.0335 KinEng   =    172455.1214 Temp     =       300.5914 
+PotEng   =   -374036.1549 E_bond   =     20731.5195 E_angle  =     89068.7422 
+E_dihed  =     42045.8008 E_impro  =      1804.0780 E_vdwl   =    -15891.2773 
+E_coul   =   1625788.3555 E_long   =  -2137583.3735 Press    =       119.7125 
+Volume   =   2466753.5906
+------------ Step           6850 ----- CPU =     71.52971 (sec) -------------
+TotEng   =   -201548.8642 KinEng   =    172844.0672 Temp     =       301.2693 
+PotEng   =   -374392.9315 E_bond   =     20672.2773 E_angle  =     88650.7891 
+E_dihed  =     42013.1719 E_impro  =      1834.6389 E_vdwl   =    -16537.7246 
+E_coul   =   1626576.6660 E_long   =  -2137602.7501 Press    =       -61.2208 
+Volume   =   2467009.9503
+------------ Step           6900 ----- CPU =     72.05119 (sec) -------------
+TotEng   =   -202067.6276 KinEng   =    172065.1532 Temp     =       299.9116 
+PotEng   =   -374132.7808 E_bond   =     20705.7773 E_angle  =     88445.2109 
+E_dihed  =     42316.7188 E_impro  =      1812.8361 E_vdwl   =    -16629.5898 
+E_coul   =   1626810.2051 E_long   =  -2137593.9391 Press    =       -45.2256 
+Volume   =   2467028.6488
+------------ Step           6950 ----- CPU =     72.59385 (sec) -------------
+TotEng   =   -202357.3913 KinEng   =    171693.4192 Temp     =       299.2637 
+PotEng   =   -374050.8105 E_bond   =     20752.7715 E_angle  =     88692.7812 
+E_dihed  =     42237.2656 E_impro  =      1771.7590 E_vdwl   =    -16502.8086 
+E_coul   =   1626575.6367 E_long   =  -2137578.2160 Press    =       -97.0502 
+Volume   =   2467389.3989
+------------ Step           7000 ----- CPU =     73.11633 (sec) -------------
+TotEng   =   -202282.4266 KinEng   =    172232.3004 Temp     =       300.2030 
+PotEng   =   -374514.7270 E_bond   =     20643.6328 E_angle  =     88716.5000 
+E_dihed  =     42165.8438 E_impro  =      1783.2441 E_vdwl   =    -16553.6230 
+E_coul   =   1626310.2539 E_long   =  -2137580.5786 Press    =       -91.9988 
+Volume   =   2467709.2568
+------------ Step           7050 ----- CPU =     73.65833 (sec) -------------
+TotEng   =   -202187.0908 KinEng   =    171978.7752 Temp     =       299.7611 
+PotEng   =   -374165.8661 E_bond   =     20752.5820 E_angle  =     88749.7344 
+E_dihed  =     42187.7812 E_impro  =      1833.7584 E_vdwl   =    -16119.9395 
+E_coul   =   1626043.1426 E_long   =  -2137612.9253 Press    =       103.5814 
+Volume   =   2467804.5812
+------------ Step           7100 ----- CPU =     74.18972 (sec) -------------
+TotEng   =   -202323.8692 KinEng   =    172161.3320 Temp     =       300.0793 
+PotEng   =   -374485.2011 E_bond   =     20643.6602 E_angle  =     88920.4219 
+E_dihed  =     42112.3125 E_impro  =      1837.3423 E_vdwl   =    -16359.2383 
+E_coul   =   1625953.2207 E_long   =  -2137592.9204 Press    =       -51.3308 
+Volume   =   2467823.4672
+------------ Step           7150 ----- CPU =     74.70439 (sec) -------------
+TotEng   =   -202545.4698 KinEng   =    172015.4165 Temp     =       299.8249 
+PotEng   =   -374560.8863 E_bond   =     20680.7383 E_angle  =     88718.6016 
+E_dihed  =     42133.2188 E_impro  =      1805.1338 E_vdwl   =    -16447.6094 
+E_coul   =   1626168.4141 E_long   =  -2137619.3834 Press    =       -15.0771 
+Volume   =   2467827.6022
+------------ Step           7200 ----- CPU =      75.2201 (sec) -------------
+TotEng   =   -202636.2667 KinEng   =    171800.3088 Temp     =       299.4500 
+PotEng   =   -374436.5754 E_bond   =     20708.8438 E_angle  =     88708.4453 
+E_dihed  =     42112.1445 E_impro  =      1768.5228 E_vdwl   =    -16341.9941 
+E_coul   =   1626214.3535 E_long   =  -2137606.8912 Press    =       -23.6743 
+Volume   =   2467624.6599
+------------ Step           7250 ----- CPU =     75.73611 (sec) -------------
+TotEng   =   -202397.1331 KinEng   =    172296.6229 Temp     =       300.3151 
+PotEng   =   -374693.7560 E_bond   =     20455.3711 E_angle  =     88488.9844 
+E_dihed  =     42142.8203 E_impro  =      1812.6704 E_vdwl   =    -15782.0195 
+E_coul   =   1625756.1875 E_long   =  -2137567.7701 Press    =        67.1074 
+Volume   =   2467433.9190
+------------ Step           7300 ----- CPU =     76.25346 (sec) -------------
+TotEng   =   -202010.5048 KinEng   =    172229.1410 Temp     =       300.1975 
+PotEng   =   -374239.6458 E_bond   =     20747.8516 E_angle  =     88734.3047 
+E_dihed  =     41882.4023 E_impro  =      1816.0361 E_vdwl   =    -16812.0098 
+E_coul   =   1627015.3301 E_long   =  -2137623.5608 Press    =       -50.4139 
+Volume   =   2467673.8290
+------------ Step           7350 ----- CPU =     76.77169 (sec) -------------
+TotEng   =   -201928.8919 KinEng   =    172630.6592 Temp     =       300.8973 
+PotEng   =   -374559.5511 E_bond   =     20516.7012 E_angle  =     88809.9375 
+E_dihed  =     42202.9766 E_impro  =      1825.8888 E_vdwl   =    -16524.2617 
+E_coul   =   1626227.3457 E_long   =  -2137618.1391 Press    =        17.6094 
+Volume   =   2467518.7322
+------------ Step           7400 ----- CPU =     77.29067 (sec) -------------
+TotEng   =   -202336.9229 KinEng   =    171959.6311 Temp     =       299.7277 
+PotEng   =   -374296.5541 E_bond   =     20633.3281 E_angle  =     88700.1094 
+E_dihed  =     42061.3867 E_impro  =      1768.0739 E_vdwl   =    -16535.6953 
+E_coul   =   1626680.3477 E_long   =  -2137604.1045 Press    =        32.6240 
+Volume   =   2467175.3671
+------------ Step           7450 ----- CPU =     77.81029 (sec) -------------
+TotEng   =   -202574.5268 KinEng   =    171870.5583 Temp     =       299.5725 
+PotEng   =   -374445.0851 E_bond   =     20617.5156 E_angle  =     88766.8594 
+E_dihed  =     41959.0703 E_impro  =      1786.8777 E_vdwl   =    -16796.1992 
+E_coul   =   1626826.2969 E_long   =  -2137605.5058 Press    =       -31.6006 
+Volume   =   2466882.6676
+------------ Step           7500 ----- CPU =     78.32984 (sec) -------------
+TotEng   =   -202452.6467 KinEng   =    171783.2531 Temp     =       299.4203 
+PotEng   =   -374235.8998 E_bond   =     20801.9219 E_angle  =     88946.7188 
+E_dihed  =     42003.9531 E_impro  =      1830.0005 E_vdwl   =    -16436.3086 
+E_coul   =   1626217.2461 E_long   =  -2137599.4315 Press    =       -65.5485 
+Volume   =   2466604.1328
+------------ Step           7550 ----- CPU =     78.85058 (sec) -------------
+TotEng   =   -202162.6892 KinEng   =    172385.9839 Temp     =       300.4709 
+PotEng   =   -374548.6731 E_bond   =     20824.1367 E_angle  =     88444.3281 
+E_dihed  =     42021.4766 E_impro  =      1828.9082 E_vdwl   =    -16414.3203 
+E_coul   =   1626347.8281 E_long   =  -2137601.0306 Press    =       109.4872 
+Volume   =   2466311.7506
+------------ Step           7600 ----- CPU =     79.43539 (sec) -------------
+TotEng   =   -201937.1292 KinEng   =    172228.5741 Temp     =       300.1965 
+PotEng   =   -374165.7033 E_bond   =     20625.3008 E_angle  =     89065.2812 
+E_dihed  =     42099.9219 E_impro  =      1761.7339 E_vdwl   =    -16830.6836 
+E_coul   =   1626692.0664 E_long   =  -2137579.3239 Press    =       -34.3082 
+Volume   =   2466376.0718
+------------ Step           7650 ----- CPU =     79.95606 (sec) -------------
+TotEng   =   -201998.4143 KinEng   =    172506.4740 Temp     =       300.6809 
+PotEng   =   -374504.8882 E_bond   =     20793.7539 E_angle  =     88648.5156 
+E_dihed  =     42080.3125 E_impro  =      1828.5956 E_vdwl   =    -16854.0098 
+E_coul   =   1626610.1328 E_long   =  -2137612.1889 Press    =       105.1905 
+Volume   =   2466327.6271
+------------ Step           7700 ----- CPU =     80.47708 (sec) -------------
+TotEng   =   -202426.5121 KinEng   =    172013.9061 Temp     =       299.8223 
+PotEng   =   -374440.4182 E_bond   =     20697.6680 E_angle  =     88658.7422 
+E_dihed  =     42058.9414 E_impro  =      1817.5883 E_vdwl   =    -16818.1426 
+E_coul   =   1626757.9609 E_long   =  -2137613.1763 Press    =      -147.9607 
+Volume   =   2466223.5277
+------------ Step           7750 ----- CPU =     80.99909 (sec) -------------
+TotEng   =   -202869.6695 KinEng   =    172052.4942 Temp     =       299.8896 
+PotEng   =   -374922.1638 E_bond   =     20726.5547 E_angle  =     88824.2188 
+E_dihed  =     42109.6211 E_impro  =      1790.6958 E_vdwl   =    -16177.7812 
+E_coul   =   1625415.8867 E_long   =  -2137611.3596 Press    =       -98.4309 
+Volume   =   2465609.7412
+------------ Step           7800 ----- CPU =     81.52092 (sec) -------------
+TotEng   =   -202880.1141 KinEng   =    171901.5538 Temp     =       299.6265 
+PotEng   =   -374781.6679 E_bond   =     20591.7188 E_angle  =     88890.9844 
+E_dihed  =     42025.5508 E_impro  =      1775.2896 E_vdwl   =    -16458.4238 
+E_coul   =   1626008.3398 E_long   =  -2137615.1274 Press    =        41.7836 
+Volume   =   2465283.7980
+------------ Step           7850 ----- CPU =     82.04306 (sec) -------------
+TotEng   =   -202528.8628 KinEng   =    172006.0556 Temp     =       299.8086 
+PotEng   =   -374534.9184 E_bond   =     20559.7559 E_angle  =     89125.9375 
+E_dihed  =     42202.2188 E_impro  =      1772.2628 E_vdwl   =    -16356.8340 
+E_coul   =   1625725.1191 E_long   =  -2137563.3785 Press    =        -1.5050 
+Volume   =   2465279.6245
+------------ Step           7900 ----- CPU =     82.56488 (sec) -------------
+TotEng   =   -202204.5130 KinEng   =    172454.9369 Temp     =       300.5910 
+PotEng   =   -374659.4499 E_bond   =     20806.0762 E_angle  =     88704.1719 
+E_dihed  =     42140.2969 E_impro  =      1820.7754 E_vdwl   =    -15866.3691 
+E_coul   =   1625348.7930 E_long   =  -2137613.1940 Press    =      -101.0293 
+Volume   =   2465310.0728
+------------ Step           7950 ----- CPU =     83.08721 (sec) -------------
+TotEng   =   -202285.6375 KinEng   =    172229.9283 Temp     =       300.1988 
+PotEng   =   -374515.5658 E_bond   =     20866.5859 E_angle  =     89039.8828 
+E_dihed  =     42133.5781 E_impro  =      1867.5668 E_vdwl   =    -16594.4023 
+E_coul   =   1625770.4180 E_long   =  -2137599.1950 Press    =       -29.2371 
+Volume   =   2465595.8499
+------------ Step           8000 ----- CPU =     83.60953 (sec) -------------
+TotEng   =   -202788.8010 KinEng   =    172011.1529 Temp     =       299.8175 
+PotEng   =   -374799.9539 E_bond   =     20577.0078 E_angle  =     89021.5156 
+E_dihed  =     42124.0234 E_impro  =      1844.8485 E_vdwl   =    -16281.0273 
+E_coul   =   1625522.4922 E_long   =  -2137608.8142 Press    =       138.6499 
+Volume   =   2466188.5759
+------------ Step           8050 ----- CPU =     84.18957 (sec) -------------
+TotEng   =   -203266.0733 KinEng   =    171365.6284 Temp     =       298.6924 
+PotEng   =   -374631.7016 E_bond   =     20668.4609 E_angle  =     88974.8516 
+E_dihed  =     42055.5820 E_impro  =      1784.6448 E_vdwl   =    -16649.1992 
+E_coul   =   1626134.7852 E_long   =  -2137600.8269 Press    =       -48.7655 
+Volume   =   2466684.6484
+------------ Step           8100 ----- CPU =      84.7017 (sec) -------------
+TotEng   =   -202923.5759 KinEng   =    171936.9969 Temp     =       299.6883 
+PotEng   =   -374860.5728 E_bond   =     20818.4668 E_angle  =     88667.1719 
+E_dihed  =     42126.3086 E_impro  =      1805.7198 E_vdwl   =    -16440.5430 
+E_coul   =   1625720.7539 E_long   =  -2137558.4508 Press    =       -57.8533 
+Volume   =   2466643.6168
+------------ Step           8150 ----- CPU =     85.21566 (sec) -------------
+TotEng   =   -202202.1783 KinEng   =    172035.8144 Temp     =       299.8605 
+PotEng   =   -374237.9927 E_bond   =     20918.2109 E_angle  =     88905.7500 
+E_dihed  =     42062.0938 E_impro  =      1755.3314 E_vdwl   =    -16287.5781 
+E_coul   =   1626026.1660 E_long   =  -2137617.9667 Press    =        68.4355 
+Volume   =   2466241.6411
+------------ Step           8200 ----- CPU =     85.73101 (sec) -------------
+TotEng   =   -201831.8811 KinEng   =    172747.7749 Temp     =       301.1015 
+PotEng   =   -374579.6560 E_bond   =     20890.3926 E_angle  =     88810.5938 
+E_dihed  =     42049.9688 E_impro  =      1772.1555 E_vdwl   =    -15888.4141 
+E_coul   =   1625392.1289 E_long   =  -2137606.4814 Press    =       -65.1225 
+Volume   =   2466093.2880
+------------ Step           8250 ----- CPU =     86.24763 (sec) -------------
+TotEng   =   -202129.1227 KinEng   =    172722.6922 Temp     =       301.0577 
+PotEng   =   -374851.8149 E_bond   =     20586.4980 E_angle  =     88837.3984 
+E_dihed  =     42103.7773 E_impro  =      1796.9115 E_vdwl   =    -16213.1855 
+E_coul   =   1625609.0469 E_long   =  -2137572.2616 Press    =         5.0539 
+Volume   =   2465938.8386
+------------ Step           8300 ----- CPU =     86.76482 (sec) -------------
+TotEng   =   -202871.5731 KinEng   =    172090.1788 Temp     =       299.9553 
+PotEng   =   -374961.7519 E_bond   =     20828.4785 E_angle  =     88618.9844 
+E_dihed  =     41913.1641 E_impro  =      1786.9487 E_vdwl   =    -16532.6992 
+E_coul   =   1626024.2383 E_long   =  -2137600.8666 Press    =        45.5097 
+Volume   =   2466158.3172
+------------ Step           8350 ----- CPU =     87.28281 (sec) -------------
+TotEng   =   -203189.0642 KinEng   =    171987.6621 Temp     =       299.7766 
+PotEng   =   -375176.7263 E_bond   =     20617.8633 E_angle  =     88381.4531 
+E_dihed  =     41946.5625 E_impro  =      1734.8999 E_vdwl   =    -16403.1289 
+E_coul   =   1626177.6250 E_long   =  -2137632.0012 Press    =        33.3202 
+Volume   =   2466880.5307
+------------ Step           8400 ----- CPU =     87.80098 (sec) -------------
+TotEng   =   -203011.5861 KinEng   =    172019.5212 Temp     =       299.8321 
+PotEng   =   -375031.1073 E_bond   =     20913.1484 E_angle  =     88599.4766 
+E_dihed  =     42063.2656 E_impro  =      1801.9106 E_vdwl   =    -16959.0078 
+E_coul   =   1626165.0938 E_long   =  -2137614.9945 Press    =      -109.1585 
+Volume   =   2468152.1024
+------------ Step           8450 ----- CPU =     88.31933 (sec) -------------
+TotEng   =   -202354.8485 KinEng   =    171672.8340 Temp     =       299.2278 
+PotEng   =   -374027.6825 E_bond   =     20730.6719 E_angle  =     89247.0938 
+E_dihed  =     42137.5508 E_impro  =      1763.6947 E_vdwl   =    -17151.0664 
+E_coul   =   1626843.0957 E_long   =  -2137598.7229 Press    =      -175.7150 
+Volume   =   2469056.7811
+------------ Step           8500 ----- CPU =     88.83837 (sec) -------------
+TotEng   =   -201707.9893 KinEng   =    172181.3584 Temp     =       300.1142 
+PotEng   =   -373889.3478 E_bond   =     20815.0684 E_angle  =     88788.1875 
+E_dihed  =     42057.6016 E_impro  =      1786.6555 E_vdwl   =    -16893.4336 
+E_coul   =   1627143.9023 E_long   =  -2137587.3295 Press    =       -14.2907 
+Volume   =   2468931.6104
+------------ Step           8550 ----- CPU =     89.35818 (sec) -------------
+TotEng   =   -201324.5304 KinEng   =    172397.5228 Temp     =       300.4910 
+PotEng   =   -373722.0532 E_bond   =     20839.9414 E_angle  =     89037.5625 
+E_dihed  =     42183.7695 E_impro  =      1807.0479 E_vdwl   =    -16189.1621 
+E_coul   =   1626193.9824 E_long   =  -2137595.1948 Press    =        73.5593 
+Volume   =   2468177.9752
+------------ Step           8600 ----- CPU =     89.93545 (sec) -------------
+TotEng   =   -201874.6727 KinEng   =    172434.4305 Temp     =       300.5553 
+PotEng   =   -374309.1032 E_bond   =     20776.9844 E_angle  =     88662.0000 
+E_dihed  =     42088.6172 E_impro  =      1819.8062 E_vdwl   =    -16558.7773 
+E_coul   =   1626498.0879 E_long   =  -2137595.8215 Press    =        27.9285 
+Volume   =   2467210.4200
+------------ Step           8650 ----- CPU =      90.4553 (sec) -------------
+TotEng   =   -202727.7541 KinEng   =    171373.7730 Temp     =       298.7066 
+PotEng   =   -374101.5271 E_bond   =     20856.5781 E_angle  =     89185.3281 
+E_dihed  =     42045.2617 E_impro  =      1803.7767 E_vdwl   =    -16454.4824 
+E_coul   =   1626059.8477 E_long   =  -2137597.8370 Press    =        28.4314 
+Volume   =   2465970.5598
+------------ Step           8700 ----- CPU =      90.9763 (sec) -------------
+TotEng   =   -203229.1301 KinEng   =    172194.9863 Temp     =       300.1379 
+PotEng   =   -375424.1164 E_bond   =     20779.3965 E_angle  =     88583.7656 
+E_dihed  =     42177.5039 E_impro  =      1768.1990 E_vdwl   =    -16431.2832 
+E_coul   =   1625284.0898 E_long   =  -2137585.7880 Press    =       -87.7482 
+Volume   =   2464966.1771
+------------ Step           8750 ----- CPU =     91.49739 (sec) -------------
+TotEng   =   -203212.9228 KinEng   =    171750.3248 Temp     =       299.3629 
+PotEng   =   -374963.2476 E_bond   =     20887.5391 E_angle  =     88604.5781 
+E_dihed  =     42090.2188 E_impro  =      1782.5270 E_vdwl   =    -15959.9434 
+E_coul   =   1625214.2539 E_long   =  -2137582.4211 Press    =       -41.1305 
+Volume   =   2464042.2491
+------------ Step           8800 ----- CPU =     92.01949 (sec) -------------
+TotEng   =   -202699.2724 KinEng   =    171988.2295 Temp     =       299.7776 
+PotEng   =   -374687.5019 E_bond   =     20512.9043 E_angle  =     89046.8438 
+E_dihed  =     42127.7773 E_impro  =      1772.1371 E_vdwl   =    -16042.6836 
+E_coul   =   1625462.0859 E_long   =  -2137566.5668 Press    =        42.6475 
+Volume   =   2463532.0194
+------------ Step           8850 ----- CPU =     92.54387 (sec) -------------
+TotEng   =   -202031.5576 KinEng   =    172306.6778 Temp     =       300.3326 
+PotEng   =   -374338.2355 E_bond   =     21027.8203 E_angle  =     89253.1875 
+E_dihed  =     41978.8242 E_impro  =      1798.1019 E_vdwl   =    -16471.5898 
+E_coul   =   1625623.7109 E_long   =  -2137548.2905 Press    =        -4.4930 
+Volume   =   2463717.3754
+------------ Step           8900 ----- CPU =     93.06678 (sec) -------------
+TotEng   =   -202040.8146 KinEng   =    172338.4853 Temp     =       300.3881 
+PotEng   =   -374379.2999 E_bond   =     20861.4648 E_angle  =     88859.3828 
+E_dihed  =     42150.0234 E_impro  =      1869.0221 E_vdwl   =    -16506.1895 
+E_coul   =   1625942.8320 E_long   =  -2137555.8357 Press    =        -4.4652 
+Volume   =   2463751.7082
+------------ Step           8950 ----- CPU =     93.58975 (sec) -------------
+TotEng   =   -202477.4017 KinEng   =    172320.3370 Temp     =       300.3564 
+PotEng   =   -374797.7386 E_bond   =     20831.8633 E_angle  =     88742.3203 
+E_dihed  =     42056.5664 E_impro  =      1829.2994 E_vdwl   =    -16274.8789 
+E_coul   =   1625556.6855 E_long   =  -2137539.5947 Press    =        32.2946 
+Volume   =   2464058.9524
+------------ Step           9000 ----- CPU =     94.11254 (sec) -------------
+TotEng   =   -202961.5301 KinEng   =    172025.0584 Temp     =       299.8418 
+PotEng   =   -374986.5886 E_bond   =     20800.9590 E_angle  =     88721.2969 
+E_dihed  =     42099.4531 E_impro  =      1840.3492 E_vdwl   =    -17011.1523 
+E_coul   =   1626135.3496 E_long   =  -2137572.8441 Press    =      -100.0878 
+Volume   =   2464789.3452
+------------ Step           9050 ----- CPU =      94.6746 (sec) -------------
+TotEng   =   -203073.5461 KinEng   =    171947.4894 Temp     =       299.7066 
+PotEng   =   -375021.0355 E_bond   =     20832.0391 E_angle  =     88407.0391 
+E_dihed  =     42283.3633 E_impro  =      1786.9426 E_vdwl   =    -16397.9668 
+E_coul   =   1625644.8711 E_long   =  -2137577.3238 Press    =        67.6342 
+Volume   =   2465171.4605
+------------ Step           9100 ----- CPU =     95.18747 (sec) -------------
+TotEng   =   -202696.8401 KinEng   =    171662.0434 Temp     =       299.2090 
+PotEng   =   -374358.8836 E_bond   =     20651.5137 E_angle  =     88893.8750 
+E_dihed  =     42092.4531 E_impro  =      1800.8785 E_vdwl   =    -15855.0098 
+E_coul   =   1625624.8047 E_long   =  -2137567.3988 Press    =       148.9461 
+Volume   =   2465807.9970
+------------ Step           9150 ----- CPU =     95.70232 (sec) -------------
+TotEng   =   -202420.9491 KinEng   =    172314.6692 Temp     =       300.3465 
+PotEng   =   -374735.6182 E_bond   =     20595.8867 E_angle  =     88938.2031 
+E_dihed  =     42285.4453 E_impro  =      1792.0734 E_vdwl   =    -16482.1816 
+E_coul   =   1625708.7715 E_long   =  -2137573.8166 Press    =       -25.5455 
+Volume   =   2466921.4029
+------------ Step           9200 ----- CPU =     96.21834 (sec) -------------
+TotEng   =   -202240.2589 KinEng   =    172269.0990 Temp     =       300.2671 
+PotEng   =   -374509.3578 E_bond   =     20704.0566 E_angle  =     88933.2344 
+E_dihed  =     42068.7344 E_impro  =      1804.0547 E_vdwl   =    -16974.0957 
+E_coul   =   1626533.3301 E_long   =  -2137578.6723 Press    =         3.1211 
+Volume   =   2467890.3188
+------------ Step           9250 ----- CPU =     96.73525 (sec) -------------
+TotEng   =   -201651.5548 KinEng   =    172168.3707 Temp     =       300.0915 
+PotEng   =   -373819.9254 E_bond   =     20703.6523 E_angle  =     89093.9531 
+E_dihed  =     42086.5703 E_impro  =      1874.2213 E_vdwl   =    -16809.5352 
+E_coul   =   1626811.8906 E_long   =  -2137580.6780 Press    =       -34.1617 
+Volume   =   2468300.6463
+------------ Step           9300 ----- CPU =     97.25268 (sec) -------------
+TotEng   =   -201454.6431 KinEng   =    172677.7493 Temp     =       300.9794 
+PotEng   =   -374132.3924 E_bond   =     20747.3340 E_angle  =     89142.4688 
+E_dihed  =     42066.8633 E_impro  =      1808.8591 E_vdwl   =    -16287.8457 
+E_coul   =   1625948.8477 E_long   =  -2137558.9195 Press    =       -15.4260 
+Volume   =   2468451.8986
+------------ Step           9350 ----- CPU =      97.7708 (sec) -------------
+TotEng   =   -202116.2435 KinEng   =    172170.0659 Temp     =       300.0945 
+PotEng   =   -374286.3094 E_bond   =     20838.5703 E_angle  =     88837.8594 
+E_dihed  =     42093.0000 E_impro  =      1783.3025 E_vdwl   =    -15815.1387 
+E_coul   =   1625555.5391 E_long   =  -2137579.4420 Press    =        70.6823 
+Volume   =   2468665.6431
+------------ Step           9400 ----- CPU =     98.28977 (sec) -------------
+TotEng   =   -202972.0002 KinEng   =    171804.8797 Temp     =       299.4580 
+PotEng   =   -374776.8799 E_bond   =     20701.6621 E_angle  =     88757.9766 
+E_dihed  =     41895.6289 E_impro  =      1780.1005 E_vdwl   =    -16137.5703 
+E_coul   =   1625830.7188 E_long   =  -2137605.3964 Press    =       106.8406 
+Volume   =   2469091.8558
+------------ Step           9450 ----- CPU =     98.80893 (sec) -------------
+TotEng   =   -203457.3264 KinEng   =    172096.1652 Temp     =       299.9657 
+PotEng   =   -375553.4916 E_bond   =     20588.7969 E_angle  =     88578.1484 
+E_dihed  =     42089.3203 E_impro  =      1801.6407 E_vdwl   =    -15802.4492 
+E_coul   =   1624775.6445 E_long   =  -2137584.5933 Press    =        67.0772 
+Volume   =   2469207.4902
+------------ Step           9500 ----- CPU =     99.32884 (sec) -------------
+TotEng   =   -203115.5334 KinEng   =    171870.9537 Temp     =       299.5731 
+PotEng   =   -374986.4871 E_bond   =     20612.3672 E_angle  =     88653.7344 
+E_dihed  =     42092.9297 E_impro  =      1805.5336 E_vdwl   =    -15995.8867 
+E_coul   =   1625439.8008 E_long   =  -2137594.9660 Press    =         5.4446 
+Volume   =   2468981.5780
+------------ Step           9550 ----- CPU =     99.92706 (sec) -------------
+TotEng   =   -202108.4392 KinEng   =    172523.5027 Temp     =       300.7105 
+PotEng   =   -374631.9420 E_bond   =     20821.4043 E_angle  =     88960.1406 
+E_dihed  =     42203.1172 E_impro  =      1785.8114 E_vdwl   =    -16073.4609 
+E_coul   =   1625223.8984 E_long   =  -2137552.8530 Press    =       -38.1577 
+Volume   =   2468589.1567
+------------ Step           9600 ----- CPU =     100.4274 (sec) -------------
+TotEng   =   -201744.9234 KinEng   =    172726.6238 Temp     =       301.0646 
+PotEng   =   -374471.5471 E_bond   =     20867.3066 E_angle  =     88997.6953 
+E_dihed  =     42054.1602 E_impro  =      1828.0153 E_vdwl   =    -16187.0312 
+E_coul   =   1625548.2246 E_long   =  -2137579.9178 Press    =        32.1737 
+Volume   =   2468548.0312
+------------ Step           9650 ----- CPU =     100.9477 (sec) -------------
+TotEng   =   -202146.3469 KinEng   =    172232.1289 Temp     =       300.2027 
+PotEng   =   -374378.4758 E_bond   =     20918.4688 E_angle  =     89144.1562 
+E_dihed  =     42139.3047 E_impro  =      1884.3016 E_vdwl   =    -16358.1914 
+E_coul   =   1625493.5625 E_long   =  -2137600.0782 Press    =      -100.0074 
+Volume   =   2468433.8823
+------------ Step           9700 ----- CPU =     101.4689 (sec) -------------
+TotEng   =   -202834.0374 KinEng   =    172111.3626 Temp     =       299.9922 
+PotEng   =   -374945.4000 E_bond   =     20833.2695 E_angle  =     88684.4766 
+E_dihed  =     42094.5547 E_impro  =      1801.2896 E_vdwl   =    -16167.0820 
+E_coul   =   1625406.5469 E_long   =  -2137598.4551 Press    =      -107.2848 
+Volume   =   2468131.7093
+------------ Step           9750 ----- CPU =     101.9905 (sec) -------------
+TotEng   =   -203313.3169 KinEng   =    171503.3326 Temp     =       298.9324 
+PotEng   =   -374816.6495 E_bond   =     20674.4961 E_angle  =     88681.8125 
+E_dihed  =     42060.0938 E_impro  =      1811.2371 E_vdwl   =    -16380.9375 
+E_coul   =   1625925.8027 E_long   =  -2137589.1541 Press    =       -77.0515 
+Volume   =   2467837.9377
+------------ Step           9800 ----- CPU =     102.5125 (sec) -------------
+TotEng   =   -203183.0630 KinEng   =    171621.5110 Temp     =       299.1384 
+PotEng   =   -374804.5740 E_bond   =     20835.9785 E_angle  =     88687.7109 
+E_dihed  =     42093.6523 E_impro  =      1800.7926 E_vdwl   =    -16107.7246 
+E_coul   =   1625476.8398 E_long   =  -2137591.8236 Press    =        43.0117 
+Volume   =   2467349.6542
+------------ Step           9850 ----- CPU =     103.0347 (sec) -------------
+TotEng   =   -202656.0606 KinEng   =    172113.1642 Temp     =       299.9953 
+PotEng   =   -374769.2247 E_bond   =     20733.7070 E_angle  =     88969.7969 
+E_dihed  =     42104.1523 E_impro  =      1804.5564 E_vdwl   =    -16009.1367 
+E_coul   =   1625177.3496 E_long   =  -2137549.6503 Press    =       -83.8492 
+Volume   =   2466752.2269
+------------ Step           9900 ----- CPU =     103.5574 (sec) -------------
+TotEng   =   -202154.8671 KinEng   =    172476.9538 Temp     =       300.6294 
+PotEng   =   -374631.8209 E_bond   =     20733.7598 E_angle  =     88927.0312 
+E_dihed  =     42161.6055 E_impro  =      1817.4003 E_vdwl   =    -16355.5078 
+E_coul   =   1625643.4219 E_long   =  -2137559.5317 Press    =        28.6613 
+Volume   =   2466340.6921
+------------ Step           9950 ----- CPU =     104.0801 (sec) -------------
+TotEng   =   -202232.2478 KinEng   =    172105.4385 Temp     =       299.9819 
+PotEng   =   -374337.6863 E_bond   =     20999.9688 E_angle  =     88780.2344 
+E_dihed  =     42168.2227 E_impro  =      1848.3723 E_vdwl   =    -16392.7852 
+E_coul   =   1625850.6289 E_long   =  -2137592.3281 Press    =       121.8296 
+Volume   =   2466001.2300
+------------ Step          10000 ----- CPU =     104.6034 (sec) -------------
+TotEng   =   -202582.9286 KinEng   =    172166.5353 Temp     =       300.0883 
+PotEng   =   -374749.4639 E_bond   =     21023.1016 E_angle  =     88841.8203 
+E_dihed  =     42321.0195 E_impro  =      1800.5413 E_vdwl   =    -16006.6758 
+E_coul   =   1624870.4414 E_long   =  -2137599.7122 Press    =       -23.5232 
+Volume   =   2466470.9356
+Loop time of 104.603 on 1 procs for 10000 steps with 256000 atoms
+
+Performance: 16.520 ns/day, 1.453 hours/ns, 95.599 timesteps/s, 24.473 Matom-step/s
+99.1% CPU use with 1 MPI tasks x 1 OpenMP threads
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 49.842     | 49.842     | 49.842     |   0.0 | 47.65
+Bond    | 4.1951     | 4.1951     | 4.1951     |   0.0 |  4.01
+Kspace  | 16.935     | 16.935     | 16.935     |   0.0 | 16.19
+Neigh   | 20.967     | 20.967     | 20.967     |   0.0 | 20.04
+Comm    | 3.6542     | 3.6542     | 3.6542     |   0.0 |  3.49
+Output  | 0.74056    | 0.74056    | 0.74056    |   0.0 |  0.71
+Modify  | 5.0652     | 5.0652     | 5.0652     |   0.0 |  4.84
+Other   |            | 3.204      |            |       |  3.06
+
+Nlocal:         256000 ave      256000 max      256000 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Nghost:         163411 ave      163411 max      163411 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Neighs:    1.05543e+08 ave 1.05543e+08 max 1.05543e+08 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+
+Total # of neighbors = 1.0554326e+08
+Ave neighs/atom = 412.27838
+Ave special neighs/atom = 7.431875
+Neighbor list builds = 1208
+Dangerous builds = 0
+Total wall time: 0:01:56

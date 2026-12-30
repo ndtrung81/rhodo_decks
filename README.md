@@ -18,14 +18,14 @@ No binaries are included. [INSTALL.md](INSTALL.md) says how to download, build o
 | GROMACS 2026.4 | GPU update, v-rescale, 32 cores, pair list every 100 steps | 642 | CPU update, Nose-Hoover | 426 |
 | OpenMM 8.5.2 | native switch, barostat every 100 steps, mixed (single: 297) | 299 | CHARMM switch, single | 257 |
 | NAMD 3.0.1 | GPU-resident, stochastic rescaling, `tune_h` | 298 | GPU-resident, Langevin, untuned | 195 |
-| LAMMPS KOKKOS, PRs 5375 + 5376 + 5377 | cluster pair list, async pair, skin 6 (from PR 5376) | 138.9 | develop, `newton on`, skin 2 (from PR 5376) | 41.9 |
+| LAMMPS KOKKOS | `kk-integ`: PRs 5375 + 5376 + 5377 + 3 later commits, cluster pair list, async pair, skin 6 (the three PRs only: 138) | 175 | develop, `newton on`, skin 2 | 42.0 |
 
-GROMACS, OpenMM and NAMD: means of two runs, one at a time, pinned to cores next to the GPU. PME accuracy, thermostats and barostats differ between codes.
-The LAMMPS numbers are quoted from the pull request, not rerun for this comparison.
+Means of repeated runs (two; four for LAMMPS with the three PRs only), one at a time, pinned to cores next to the GPU. PME accuracy, thermostats and barostats differ between codes.
+`kk-integ` is a local LAMMPS branch, see [below](#measured-with-lammpspbs).
 
-![Speed of the setups closest to the LAMMPS deck, ns/day on one A100: GROMACS 426, OpenMM 257, NAMD 195, LAMMPS with the three PRs 139, LAMMPS develop 42](figures/speed_closest.png)
+![Speed of the setups closest to the LAMMPS deck, ns/day on one A100: GROMACS 426, OpenMM 257, NAMD 195, LAMMPS kk-integ 175, LAMMPS with the three PRs 138, LAMMPS develop 42](figures/speed_closest.png)
 
-The plot shows the "Closest to the LAMMPS deck" column, plus LAMMPS with the three PRs. Redraw it (needs matplotlib) with
+The plot shows the "Closest to the LAMMPS deck" column, plus LAMMPS with the three PRs and `kk-integ`. Redraw it (needs matplotlib) with
 `python tools/plot_speed.py figures/speed_closest.png runs/bench/out.*/summary.txt`
 
 ### LAMMPS KOKKOS, 32K atoms, ns/day
@@ -51,7 +51,28 @@ The 138.9 run, with the build from [INSTALL.md](INSTALL.md#lammps):
     cd runs/bench/lammps && mpiexec -n 1 lmp -in in.rhodo.tune -v skin 6.0 -v delay 0 -v every 1 -v t 10000 \
       -k on g 1 -sf kk -pk kokkos newton on neigh half neigh/transpose on pair/compact cluster pair/async on
 
-`runs/bench/lammps.pbs` repeats the main rows from existing builds. It has not been run yet.
+#### Measured with `lammps.pbs`
+
+Means of repeated 10,000-step runs, ns/day (jobs 8114559 and 8119939). `on`, `nt` and `cl` as above.
+
+| Build | Settings | 32K atoms | 256K atoms |
+|---|---|---:|---:|
+| develop `7e49c318cf` | on, skin 2 | 42.0 | 12.4 (one run) |
+| develop | nt, skin 6 | 58.6 | - |
+| develop | nt, skin 2 | - | 14.6 |
+| PR 5375 alone | nt, skin 2 | 60.8 | 16.5 |
+| PR 5375 alone | nt, skin 4 | 63.5 | - |
+| PR 5375 alone | nt, skin 6 | 61.6 | - |
+| PR 5375 alone | on, skin 2 | - | 13.5 (one run) |
+| all three PRs | cl + `pair/async on`, skin 6 | 138.5 | 42.4 |
+| `kk-integ` `aa020c5800` | cl + `pair/async on`, skin 6 | **175.3** | **46.8** |
+
+* 256K atoms is `data.rhodo` replicated 2 x 2 x 2; `nt` uses `pair/team/size 128` there.
+* `kk-integ` adds to the three PRs: `3d1893392d` (virial-only cluster kernel), `b860895ddb` (PPPM on one rank without grid
+  communication, batched FFT) and `aa020c5800` (global energies and virials collected once per step).
+* The `kk-integ` library was built just before `aa020c5800` was committed, so its logs say `gb860895ddb-modified`.
+  By file times, its sources are those of the commit.
+* `qsub lammps.pbs` runs all rows but the last; `qsub -v ROWS=kki lammps.pbs` compares the last two.
 
 ### Logs and scripts
 

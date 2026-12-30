@@ -7,6 +7,7 @@
 #PBS -l filesystems=home:grand
 #PBS -j oe
 # rhodo on ONE A100: LAMMPS KOKKOS, reproduces rows of the tables in lammps/lammps PR 5376. One run at a time. No build.
+# qsub lammps.pbs: those rows.  qsub -v ROWS=kki lammps.pbs: only the three PRs against the later kk-integ commits.
 cd $PBS_O_WORKDIR; W=$PWD; TOP=$(cd $W/../../.. && pwd)
 module use /soft/modulefiles; module load spack-pe-base; module swap PrgEnv-nvidia PrgEnv-gnu; module load cuda/13.0; module unload darshan
 O=$W/out.${PBS_JOBID%%.*}; mkdir -p $O
@@ -16,8 +17,11 @@ LD0=$MPICH_DIR/lib:$CRAY_MPICH_ROOTDIR/gtl/lib:$LD_LIBRARY_PATH
 # directories holding liblammps.so.0
 #   dev  develop 7e49c318cf          pr1  develop + PR 5375, 7dcd49e816
 #   all  develop + PRs 5375, 5376, 5377, tree of 3c4d66ff70 (has 69dce7ab13)
+#   kki  all + 3d1893392d, b860895ddb, aa020c5800 of the local branch kk-integ. Built just before the last
+#        commit, so its logs say gb860895ddb-modified
 declare -A LIB=([dev]=$TOP/lammps-upstream/build-single [pr1]=$TOP/lammps-kkspecwin/build-cuda-single
-  [all]=${LMP_ALL:-$TOP/lammps-github/bench/kokkos/rhodo/tune/coul/old})
+  [all]=${LMP_ALL:-$TOP/lammps-github/bench/kokkos/rhodo/tune/coul/old}
+  [kki]=${LMP_KKI:-$TOP/lammps-kkinteg/build-cuda-test})
 X=$TOP/lammps-kkinteg/build-cuda-single/lmp        # small launcher, the code is in the library
 # cores local to GPU $1 first (one hardware thread per core), then the other cores
 cores() { local bus loc; bus=$(nvidia-smi -i $1 --query-gpu=pci.bus_id --format=csv,noheader | tr A-Z a-z | sed 's/^0000//')
@@ -44,6 +48,14 @@ run() { local n=$1 k=$2 s=$3 r=$4 t=lmp_$1_r$4; shift 4
   grep -q Performance: $f || { echo "$t FAILED: $(tail -n 2 $O/$t.out | tr '\n' ' ')"; return; }
   echo "$t $(awk '/^Performance:/{print $2}' $f) T=$(awk '/Temp +=/{for(i=1;i<=NF;i++)if($i=="Temp"){s+=$(i+2);n++}}END{if(n)printf "%.1f",s/n}' $f)" \
     "neigh_s=$(awk -F'|' '/^Neigh /{print $3+0}' $f) builds=$(awk '/^Neighbor list builds/{print $NF}' $f) dangerous=$(awk '/^Dangerous builds/{print $NF}' $f) $(grep -m1 -oE 'r14624-[0-9a-z-]+' $f)"; }
+if [ "$ROWS" = kki ]; then
+  sha256sum ${LIB[all]}/liblammps.so.0 ${LIB[kki]}/liblammps.so.0
+  for r in 1 2; do for s in 1 2; do for k in all kki; do
+    n=32k; [ $s = 2 ] && n=256k
+    run ${n}_${k}_cla_s6 $k $s $r $S6 $CLA
+  done; done; done 2>&1 | tee $O/summary.txt
+  exit
+fi
 { run 32k_all_cla_s6 all 1 1 $S6 $CLA
   grep -q "^Performance" $O/lmp_32k_all_cla_s6_r1.log || exit 1          # do not burn the allocation
   for r in 1 2; do

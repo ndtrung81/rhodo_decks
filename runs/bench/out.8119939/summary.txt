@@ -1,0 +1,8 @@
+lmp_32k_all_cla_s6_r1 138.136 T=300.0 neigh_s=0.15116 builds=142 dangerous=0 r14624-43944-g1ee0912dec-modified
+lmp_32k_kki_cla_s6_r1 174.894 T=300.1 neigh_s=0.14774 builds=140 dangerous=0 r14624-43947-gb860895ddb-modified
+lmp_256k_all_cla_s6_r1 42.370 T=300.0 neigh_s=0.91604 builds=173 dangerous=0 r14624-43944-g1ee0912dec-modified
+lmp_256k_kki_cla_s6_r1 46.767 T=300.0 neigh_s=0.91904 builds=173 dangerous=0 r14624-43947-gb860895ddb-modified
+lmp_32k_all_cla_s6_r2 138.912 T=300.0 neigh_s=0.14845 builds=139 dangerous=0 r14624-43944-g1ee0912dec-modified
+lmp_32k_kki_cla_s6_r2 175.640 T=300.0 neigh_s=0.15192 builds=141 dangerous=0 r14624-43947-gb860895ddb-modified
+lmp_256k_all_cla_s6_r2 42.373 T=300.1 neigh_s=0.9352 builds=174 dangerous=0 r14624-43944-g1ee0912dec-modified
+lmp_256k_kki_cla_s6_r2 46.916 T=300.0 neigh_s=0.91891 builds=173 dangerous=0 r14624-43947-gb860895ddb-modified
