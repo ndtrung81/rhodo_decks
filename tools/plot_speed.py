@@ -31,8 +31,11 @@ else:
     a, asrc = lmp('lmp_32k_all_cla_s6', 138.9); d, dsrc = lmp('lmp_32k_dev_nt_s6', 58.6)
     KKI = 'lmp_32k_kki_cla_s6'      # branch kk-integ, only drawn if measured
     rows = [('GROMACS 2026.4', 'Nose-Hoover, update on the CPU', mean('gmx_npt_gpu_ucpu_c8_l0'), 0),
+            ('GROMACS 2026.4, best', 'GPU update, v-rescale, 32 cores, pair list every 100', mean('gmx_npt_vr_ugpu_c32_l100'), 0),
             ('OpenMM 8.5.2', 'CHARMM LJ switch, Langevin', mean('omm_c100'), 0),
+            ('OpenMM 8.5.2, best', 'native switch, mixed precision, barostat every 100', mean('omm_n100mix'), 0),
             ('NAMD 3.1b1', 'CHARMM LJ switch, Langevin, GPU-resident', mean('namd31b1_npt_gpu_c8'), 0),
+            ('NAMD 3.1b1, best', 'GPU-resident, twoAwayZ, DeviceMigration', mean('namd31b1_npt_gpu_tuned_c8'), 0),
             ('LAMMPS KOKKOS + 3 PRs', f'cluster + async pair, skin 6; {asrc}', a, 1),
             ('LAMMPS KOKKOS develop', f'best tuned: newton off, skin 6; {dsrc}', d, 1)]
     if KKI in runs: rows.append(('LAMMPS KOKKOS kk-integ', '3 PRs + 3 later commits, same settings; measured', mean(KKI), 1))
@@ -51,6 +54,6 @@ for i, (name, sub, v, us) in enumerate(rows):
 ax.set_yticks([]); ax.xaxis.grid(True, color=LINE, lw=0.8); ax.set_axisbelow(True); ax.tick_params(length=0, colors=INK2)
 for s in ('top', 'right', 'bottom'): ax.spines[s].set_visible(False)
 ax.spines['left'].set_color(BASE); ax.set_xlabel('ns/day, higher is better', color=INK2)
-fig.text(0.02, 0.93, 'Rhodopsin on one A100: ' + ('all codes, closest and best setups' if BIG else 'setups closest to the LAMMPS deck'), fontsize=13, weight='bold', color=INK, va='center')
+fig.text(0.02, 0.93, 'Rhodopsin on one A100: ' + 'all codes, closest and best setups', fontsize=13, weight='bold', color=INK, va='center')
 fig.text(0.02, 0.86, ('256,000 atoms (2 x 2 x 2)' if BIG else '32,000 atoms') + ', CHARMM, NPT, 2 fs. Thermostats, barostats and PME accuracy still differ between codes.', fontsize=9, color=INK2, va='center')
 fig.savefig(sys.argv[1], dpi=200); print(*(f'{r[0]}: {r[2]:.1f}' for r in rows), sep='\n')

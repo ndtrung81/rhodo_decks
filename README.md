@@ -15,23 +15,6 @@ No binaries are included. [INSTALL.md](INSTALL.md) says how to download, build o
 
 ## Speed on one A100 SXM (Polaris), NPT, 2 fs
 
-| Code | Best setup | ns/day | Closest to the LAMMPS deck | ns/day |
-|---|---|---:|---|---:|
-| GROMACS 2026.4 | GPU update, v-rescale, 32 cores, pair list every 100 steps | 642 | CPU update, Nose-Hoover | 426 |
-| OpenMM 8.5.2 | native switch, barostat every 100 steps, mixed (single: 297) | 299 | CHARMM switch, single | 257 |
-| NAMD 3.1b1 | GPU-resident, `npt_gpu_tuned` (`twoAwayZ`, `DeviceMigration`), Langevin | 374 | GPU-resident, Langevin, untuned | 369 |
-| LAMMPS KOKKOS | `kk-integ`: PRs 5375 + 5376 + 5377 + 3 later commits, cluster pair list, async pair, skin 6 (the three PRs only: 138) | 175 | develop, best tuned (`nt`, skin 6) | 58.6 |
-
-NAMD 3.1b1 is the reconverse-CUDA build (job 8133504, `namd31.pbs`); NAMD 3.0.1 on the same decks gave 195 (`npt_gpu`), 248 (`npt_gpu_tuned`) and 298 (`tune_h`); 3.1b1 with `tune_h` gave 359, so `npt_gpu_tuned` is its best deck at 32K. At 256K, NAMD 3.0.1 gave 54.9 (`npt_gpu`) and 55.7 (`tune_h`).
-
-Means of repeated runs (two; four for LAMMPS with the three PRs only), one at a time, pinned to cores next to the GPU. PME accuracy, thermostats and barostats differ between codes.
-[`kk-integ`](https://github.com/ndtrung81/lammps/tree/kk-integ) is a LAMMPS branch ([how to build it](INSTALL.md#lammps)), and `nt` is `newton off neigh half neigh/thread on pair/team/size 256`; see [below](#measured-with-lammpspbs).
-
-![Speed of the setups closest to the LAMMPS deck, ns/day on one A100: GROMACS 426, NAMD 369, OpenMM 257, LAMMPS kk-integ 175, LAMMPS with the three PRs 138, LAMMPS develop, best tuned, 59](figures/speed_closest.png)
-
-The plot shows the "Closest to the LAMMPS deck" column, plus LAMMPS with the three PRs and `kk-integ`. Redraw it (needs matplotlib) with
-`python tools/plot_speed.py figures/speed_closest.png runs/bench/out.*/summary.txt`
-
 ### 256K atoms (2 x 2 x 2 replica), one A100, NPT, 2 fs
 
 `python tools/replicate.py runs/bench/in256k 2` writes the LAMMPS data file (also read by OpenMM), the GROMACS and the NAMD inputs; atom order is that of LAMMPS `replicate`.
@@ -50,6 +33,26 @@ Step-0 energies of the NAMD run are 8x those of the 32K run term by term, which 
 ![Speed of all codes at 256K atoms, ns/day on one A100: GROMACS best 106, NAMD 3.1b1 79, GROMACS 67, LAMMPS kk-integ 46, LAMMPS 3 PRs 42, OpenMM best 41, OpenMM 33, LAMMPS develop 15](figures/speed_closest_256k.png)
 
 Redraw with `python tools/plot_speed.py figures/speed_closest_256k.png runs/bench/out.8142434/summary.txt runs/bench/out.8142490/summary.txt runs/bench/out.8142874/summary.txt`.
+
+### 32K atoms, one A100, NPT, 2 fs
+
+
+| Code | Best setup | ns/day | Closest to the LAMMPS deck | ns/day |
+|---|---|---:|---|---:|
+| GROMACS 2026.4 | GPU update, v-rescale, 32 cores, pair list every 100 steps | 642 | CPU update, Nose-Hoover | 426 |
+| OpenMM 8.5.2 | native switch, barostat every 100 steps, mixed (single: 297) | 299 | CHARMM switch, single | 257 |
+| NAMD 3.1b1 | GPU-resident, `npt_gpu_tuned` (`twoAwayZ`, `DeviceMigration`), Langevin | 374 | GPU-resident, Langevin, untuned | 369 |
+| LAMMPS KOKKOS | `kk-integ`: PRs 5375 + 5376 + 5377 + 3 later commits, cluster pair list, async pair, skin 6 (the three PRs only: 138) | 175 | develop, best tuned (`nt`, skin 6) | 58.6 |
+
+NAMD 3.1b1 is the reconverse-CUDA build (job 8133504, `namd31.pbs`); NAMD 3.0.1 on the same decks gave 195 (`npt_gpu`), 248 (`npt_gpu_tuned`) and 298 (`tune_h`); 3.1b1 with `tune_h` gave 359, so `npt_gpu_tuned` is its best deck at 32K. At 256K, NAMD 3.0.1 gave 54.9 (`npt_gpu`) and 55.7 (`tune_h`).
+
+Means of repeated runs (two; four for LAMMPS with the three PRs only), one at a time, pinned to cores next to the GPU. PME accuracy, thermostats and barostats differ between codes.
+[`kk-integ`](https://github.com/ndtrung81/lammps/tree/kk-integ) is a LAMMPS branch ([how to build it](INSTALL.md#lammps)), and `nt` is `newton off neigh half neigh/thread on pair/team/size 256`; see [below](#measured-with-lammpspbs).
+
+![Speed of all codes at 32K atoms, ns/day on one A100: GROMACS best 642, GROMACS 426, NAMD 3.1b1 best 374, NAMD 3.1b1 369, OpenMM best 299, OpenMM 257, LAMMPS kk-integ 175, LAMMPS with the three PRs 138, LAMMPS develop, best tuned, 59](figures/speed_closest.png)
+
+The plot shows both columns (best and closest to the LAMMPS deck), plus LAMMPS with the three PRs and `kk-integ`. Redraw it (needs matplotlib) with
+`python tools/plot_speed.py figures/speed_closest.png runs/bench/out.*/summary.txt`
 
 ### LAMMPS KOKKOS, 32K atoms, ns/day
 
