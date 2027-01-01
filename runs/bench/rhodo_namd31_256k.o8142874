@@ -1,0 +1,17 @@
+
+Lmod is automatically replacing "nvidia/25.9" with "gcc-native/14".
+
+
+Due to MODULEPATH changes, the following have been reloaded:
+  1) cray-libsci/26.03.0     2) cray-mpich/9.1.0
+
+GPU 0: NVIDIA A100-SXM4-40GB (UUID: GPU-2b58e29e-202b-66dc-5b1c-2baba3800da5)
+GPU 1: NVIDIA A100-SXM4-40GB (UUID: GPU-1ad4d683-5785-d551-d227-5dd893ded9bb)
+GPU 2: NVIDIA A100-SXM4-40GB (UUID: GPU-c9410480-ace4-70d0-69d5-08acde3129f2)
+GPU 3: NVIDIA A100-SXM4-40GB (UUID: GPU-a7742bb8-3023-70a6-a258-999624028a85)
+namd31b1_tune_h_c8_r1 PERFORMANCE: 100000  averaging 359.534 ns/day, 0.000480623 sec/step with standard deviation 1.01773e-06 WallClock: 49.288696  CPUTime: 49.288696  Memory: 614.128906 MB
+256k_namd31b1_npt_gpu_c8_r1 PERFORMANCE: 20000  averaging 79.4205 ns/day, 0.00217576 sec/step with standard deviation 2.2621e-06 WallClock: 55.788544  CPUTime: 55.788544  Memory: 1454.562500 MB
+256k_namd31b1_tune_h_c8_r1 PERFORMANCE: 20000  averaging 73.9885 ns/day, 0.0023355 sec/step with standard deviation 4.42178e-06 WallClock: 49.154095  CPUTime: 49.154095  Memory: 1901.765625 MB
+namd31b1_tune_h_c8_r2 PERFORMANCE: 100000  averaging 357.927 ns/day, 0.000482779 sec/step with standard deviation 6.72368e-06 WallClock: 49.083385  CPUTime: 49.083385  Memory: 612.558594 MB
+256k_namd31b1_npt_gpu_c8_r2 PERFORMANCE: 20000  averaging 78.9429 ns/day, 0.00218892 sec/step with standard deviation 5.70724e-06 WallClock: 45.923225  CPUTime: 45.923225  Memory: 1452.285156 MB
+256k_namd31b1_tune_h_c8_r2 PERFORMANCE: 20000  averaging 73.9126 ns/day, 0.0023379 sec/step with standard deviation 2.31413e-06 WallClock: 49.153358  CPUTime: 49.153358  Memory: 1902.214844 MB

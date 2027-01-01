@@ -1,0 +1,36 @@
+Reconverse> Starting Reconverse with 1 process, 8 PEs (1 PE = 1 thread), and 8 PEs per process
+CharmLB> Load balancer assumes all CPUs are same.
+Reconverse> +setcpuaffinity disabled: this build has no hwloc (configure with RECONVERSE_ENABLE_CPU_AFFINITY=ON).
+Reconverse> +pemap disabled: this build has no hwloc (configure with RECONVERSE_ENABLE_CPU_AFFINITY=ON).
+Charm++> cpu topology info is gathered in 0.002 seconds.
+Info: Built with CUDA version 12090
+Pe 0 physical rank 0 will use CUDA device of pe 4
+Pe 5 physical rank 5 will use CUDA device of pe 4
+Pe 7 physical rank 7 will use CUDA device of pe 4
+Pe 3 physical rank 3 will use CUDA device of pe 4
+Pe 1 physical rank 1 will use CUDA device of pe 4
+Pe 6 physical rank 6 will use CUDA device of pe 4
+Pe 2 physical rank 2 will use CUDA device of pe 4
+Pe 4 physical rank 4 binding to CUDA device 0 on x3001c0s7b0n0: 'NVIDIA A100-SXM4-40GB'  Mem: 40441MB  Rev: 8.0  PCI: 0:7:0
+WARNING: +commap is a command line argument beginning with a '+' but was not parsed by the RTS.
+If any of the above arguments were intended for the RTS you may need to recompile Charm++ with different options.
+CharmLB> Load balancing instrumentation for communication is off.
+Info: NAMD 3.1b1 for Linux-x86_64-reconverse-CUDA
+Info: 
+Info: Please visit http://www.ks.uiuc.edu/Research/namd/
+Info: for updates, documentation, and support information.
+Info: 
+Info: Please cite Phillips et al., J. Chem. Phys. 153:044130 (2020) doi:10.1063/5.0014475
+Info: in all publications reporting results obtained with NAMD.
+Info: 
+Info: Based on Charm++/Converse 90000 for reconverse-linux-x86_64
+Info: Built Mon Dec 21 16:12:43 CST 2026 by bohm on geneva.ks.uiuc.edu
+Info: 1 NAMD  3.1b1  Linux-x86_64-reconverse-CUDA  8    x3001c0s7b0n0  ndtrung
+Info: Running on 8 processors, 1 nodes, 1 physical nodes.
+Info: CPU topology information available.
+Info: Charm++/Converse parallel runtime startup completed at 0.366062 s
+CkLoopLib is used in SMP with simple dynamic scheduling (converse-level notification)
+Info: 140.879 MB of memory in use based on /proc/self/statm
+Info: Configuration file is +commap
+FATAL ERROR: Unknown command-line option +commap
+FATAL ERROR: Unknown command-line option +commap

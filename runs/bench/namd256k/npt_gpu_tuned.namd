@@ -1,0 +1,37 @@
+twoAwayZ on
+DeviceMigration on
+GPUresident on
+# Equivalent of LAMMPS bench/in.rhodo: 100 steps of 2 fs, 300 K, P = 0 along z, fixed x and y
+source common.namd
+outputName npt_gpu_tuned
+binVelocities rhodo.vel
+seed                12345
+
+timestep            2.0
+# fix shake ... m 1.0 a 232
+rigidBonds          all
+useSettle           on
+# kspace_style pppm 1e-4
+PMEInterpOrder      4
+PMEGridSpacing      1.0
+
+# NAMD has no deterministic Nose-Hoover chain for the particles, so Langevin is used
+langevin            on
+langevinTemp        300.0
+langevinDamping     1.0
+langevinHydrogen    off
+
+# fix npt z 0 0 1000: period = 2 pi Pdamp
+langevinPiston       on
+langevinPistonTarget 0.0
+langevinPistonPeriod 6283.0
+langevinPistonDecay  3141.0
+langevinPistonTemp   300.0
+useGroupPressure     yes
+useFlexibleCell      yes
+useConstantArea      yes
+
+outputEnergies 5000
+outputPressure 5000
+outputTiming 5000
+run 20000

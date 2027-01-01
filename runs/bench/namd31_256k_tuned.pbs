@@ -1,0 +1,33 @@
+#!/bin/bash -l
+#PBS -N rhodo_namd31_256k_tuned
+#PBS -A LASSCF_gpudev
+#PBS -l select=1:system=polaris
+#PBS -l walltime=0:20:00
+#PBS -q debug
+#PBS -l filesystems=home:grand
+#PBS -j oe
+# NAMD 3.1b1 (reconverse-CUDA), one A100, GPU-resident, 8 cores pinned with taskset, one run at a time.
+# 256K: npt_gpu_tuned (twoAwayZ, DeviceMigration), 20000 steps; completes job 8142874 (npt_gpu, tune_h).
+cd $PBS_O_WORKDIR; W=$PWD; TOP=$W/../../..
+module swap PrgEnv-nvidia PrgEnv-gnu; module load cuda/13.0
+N31=$TOP/NAMD_3.1b1_Linux-x86_64-reconverse-CUDA/namd3
+O=$W/out.${PBS_JOBID%%.*}; mkdir -p $O
+export CUDA_DEVICE_ORDER=PCI_BUS_ID CUDA_VISIBLE_DEVICES=0 LD_LIBRARY_PATH=$(dirname $N31):$LD_LIBRARY_PATH
+nvidia-smi -L
+bus=$(nvidia-smi -i 0 --query-gpu=pci.bus_id --format=csv,noheader | tr A-Z a-z | sed 's/^0000//')
+loc=$(cat /sys/bus/pci/devices/$bus/local_cpulist)
+CORES=$(python3 - "$loc" <<'P'
+import sys
+loc=set()
+for p in sys.argv[1].split(','):
+    a,_,b=p.partition('-'); loc|=set(range(int(a),int(b or a)+1))
+print(*sorted(range(32),key=lambda c:(c not in loc,c)))
+P
+)
+first() { echo $CORES | cut -d' ' -f1-$1 | tr ' ' ,; }
+# run <dir> <prefix> <deck> <repeat>
+run() { local t=$2namd31b1_$3_c8_r$4
+  ( cd $1; timeout 600 taskset -c $(first 8) $N31 +p8 +devices 0 $3.namd > $O/$t.log 2>&1 )
+  grep -q "Running with GPU-resident mode" $O/$t.log || echo "WARNING $t: not GPU-resident"
+  echo "$t $(grep -E 'ns/day' $O/$t.log | tail -1) $(tail -1 $O/$t.log)"; }
+for r in 1 2; do run namd256k 256k_ npt_gpu_tuned $r; done 2>&1 | tee $O/summary.txt

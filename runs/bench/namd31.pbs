@@ -1,0 +1,39 @@
+#!/bin/bash -l
+#PBS -N rhodo_namd31
+#PBS -A LASSCF_gpudev
+#PBS -l select=1:system=polaris
+#PBS -l walltime=0:20:00
+#PBS -q debug
+#PBS -l filesystems=home:grand
+#PBS -j oe
+# NAMD 3.1b1 reconverse-CUDA vs 3.0.1 netlrts-smp-CUDA (same inputs as gpu.pbs), one A100, GPU-resident. Run one at a time.
+cd $PBS_O_WORKDIR; W=$PWD; TOP=$W/../../..
+module swap PrgEnv-nvidia PrgEnv-gnu; module load cuda/13.0
+N31=$TOP/NAMD_3.1b1_Linux-x86_64-reconverse-CUDA/namd3; N30=$TOP/namd-3.0.1/namd3
+O=$W/out.${PBS_JOBID%%.*}; mkdir -p $O
+export CUDA_DEVICE_ORDER=PCI_BUS_ID CUDA_VISIBLE_DEVICES=0 LD_LIBRARY_PATH=$(dirname $N31):$LD_LIBRARY_PATH
+nvidia-smi -L
+bus=$(nvidia-smi -i 0 --query-gpu=pci.bus_id --format=csv,noheader | tr A-Z a-z | sed 's/^0000//')
+loc=$(cat /sys/bus/pci/devices/$bus/local_cpulist)
+CORES=$(python3 - "$loc" <<'P'
+import sys
+loc=set()
+for p in sys.argv[1].split(','):
+    a,_,b=p.partition('-'); loc|=set(range(int(a),int(b or a)+1))
+print(*sorted(range(32),key=lambda c:(c not in loc,c)))
+P
+)
+first() { echo $CORES | cut -d' ' -f1-$1 | tr ' ' ,; }
+run() { local bin=$1 v=$2 d=$3 n=$4 r=$5 t=namd${2}_$3_c$4_r$5
+  if [ "$bin" = "$N31" ]; then  # reconverse: no hwloc, no +commap/+pemap; pin with taskset
+    timeout 200 taskset -c $(first $n) $bin +p$n +devices 0 namd/$d.namd > $O/$t.log 2>&1
+  else
+    timeout 200 $bin +p$n +setcpuaffinity +pemap $(first $n) +commap $(echo $CORES | cut -d" " -f$((n+1))) +devices 0 namd/$d.namd > $O/$t.log 2>&1
+  fi
+  grep -q "Running with GPU-resident mode" $O/$t.log || echo "WARNING $t: not GPU-resident"
+  echo "$t $(grep -E 'ns/day' $O/$t.log | tail -1) $(tail -1 $O/$t.log)"; }
+for r in 1 2; do
+  for d in npt_gpu npt_gpu_tuned; do for n in 1 8; do
+    run $N30 301 $d $n $r; run $N31 31b1 $d $n $r
+  done; done
+done 2>&1 | tee $O/summary.txt

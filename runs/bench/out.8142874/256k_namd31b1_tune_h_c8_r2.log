@@ -1,0 +1,277 @@
+Reconverse> Starting Reconverse with 1 process, 8 PEs (1 PE = 1 thread), and 8 PEs per process
+CharmLB> Load balancer assumes all CPUs are same.
+Charm++> cpu topology info is gathered in 0.001 seconds.
+Info: Built with CUDA version 12090
+Pe 0 physical rank 0 will use CUDA device of pe 4
+Pe 7 physical rank 7 will use CUDA device of pe 4
+Pe 2 physical rank 2 will use CUDA device of pe 4
+Pe 5 physical rank 5 will use CUDA device of pe 4
+Pe 1 physical rank 1 will use CUDA device of pe 4
+Pe 3 physical rank 3 will use CUDA device of pe 4
+Pe 6 physical rank 6 will use CUDA device of pe 4
+Pe 4 physical rank 4 binding to CUDA device 0 on x3005c0s13b1n0: 'NVIDIA A100-SXM4-40GB'  Mem: 40441MB  Rev: 8.0  PCI: 0:7:0
+CharmLB> Load balancing instrumentation for communication is off.
+Info: NAMD 3.1b1 for Linux-x86_64-reconverse-CUDA
+Info: 
+Info: Please visit http://www.ks.uiuc.edu/Research/namd/
+Info: for updates, documentation, and support information.
+Info: 
+Info: Please cite Phillips et al., J. Chem. Phys. 153:044130 (2020) doi:10.1063/5.0014475
+Info: in all publications reporting results obtained with NAMD.
+Info: 
+Info: Based on Charm++/Converse 90000 for reconverse-linux-x86_64
+Info: Built Mon Dec 21 16:12:43 CST 2026 by bohm on geneva.ks.uiuc.edu
+Info: 1 NAMD  3.1b1  Linux-x86_64-reconverse-CUDA  8    x3005c0s13b1n0  ndtrung
+Info: Running on 8 processors, 1 nodes, 1 physical nodes.
+Info: CPU topology information available.
+Info: Charm++/Converse parallel runtime startup completed at 0.357068 s
+CkLoopLib is used in SMP with simple dynamic scheduling (converse-level notification)
+Info: 140.848 MB of memory in use based on /proc/self/statm
+Info: Configuration file is tune_h.namd
+Info: Working in the current directory /lus/grand/projects/LASSCF_gpudev/ndtrung/rhodo_decks/runs/bench/namd256k
+TCL: Suspending until startup complete.
+Warning: Option "1-4scaling" has been deprecated. Instead use "oneFourScaling".
+Warning: Setting "GPUAtomMigration on" is considered experimental.
+Info: Tuning parameters to improve GPU-resident performance
+Warning: Keeping margin at user-specified value 2
+Warning: Performance might be improved by increasing margin size to >= 4
+Info: GPU-RESIDENT DEFAULTS: DEFERRED MARGIN CHECK OFF (IT NEEDS GPUPairlistBuffer)
+Info: GPU-RESIDENT DEFAULTS ON (GPUResidentDefaults off restores the previous ones)
+Info: Running with GPU-resident mode
+Info: COMBINING FAST AND SLOW NONBONDED FORCES IN GPU KERNEL
+Info: USING 8x4 CLUSTER-PAIR LISTS IN GPU NONBONDED KERNEL
+Warning: GPUAtomMigration is experimental
+Info: limitDist is not specified or negative, will be set to 0.0 (default)
+Info: SIMULATION PARAMETERS:
+Info: TIMESTEP               2
+Info: NUMBER OF STEPS        0
+Info: STEPS PER CYCLE        20
+Info: PERIODIC CELL BASIS 1  110 0 0
+Info: PERIODIC CELL BASIS 2  0 154 0
+Info: PERIODIC CELL BASIS 3  0 0 145.452
+Info: PERIODIC CELL CENTER   0 0 -0.00155
+Info: LOAD BALANCER  Centralized
+Info: LOAD BALANCING STRATEGY  New Load Balancers -- DEFAULT
+Info: LDB PERIOD             4000 steps
+Info: FIRST LDB TIMESTEP     100
+Info: LAST LDB TIMESTEP     -1
+Info: LDB BACKGROUND SCALING 1
+Info: HOM BACKGROUND SCALING 1
+Info: PME BACKGROUND SCALING 1
+Info: MIN ATOMS PER PATCH    40
+Info: EMPTY PATCH LOAD       40 ATOMS
+Info: VELOCITY FILE          rhodo.vel
+Info: CENTER OF MASS MOVING INITIALLY? NO
+Info: DIELECTRIC             1
+Info: EXCLUDE                SCALED ONE-FOUR
+Info: 1-4 ELECTROSTATICS SCALED BY 1
+Info: MODIFIED 1-4 VDW PARAMETERS WILL BE USED
+Info: NO DCD TRAJECTORY OUTPUT
+Info: NO EXTENDED SYSTEM TRAJECTORY OUTPUT
+Info: NO VELOCITY DCD OUTPUT
+Info: NO FORCE DCD OUTPUT
+Info: OUTPUT FILENAME        tune_h
+Info: BINARY OUTPUT FILES WILL BE USED
+Info: NO RESTART FILE
+Info: NAMD will save positions and velocities to tune_h.crash.csv when  atoms are moving too fast.
+Info: SWITCHING ACTIVE
+Info: SWITCHING ON           8
+Info: SWITCHING OFF          10
+Info: PAIRLIST DISTANCE      12
+Info: PAIRLIST SHRINK RATE   0.01
+Info: PAIRLIST GROW RATE     0.01
+Info: PAIRLIST TRIGGER       0.3
+Info: PAIRLISTS PER CYCLE    2
+Info: PAIRLISTS ENABLED
+Info: MARGIN                 2
+Info: HYDROGEN GROUP CUTOFF  2.5
+Info: PATCH DIMENSION        16.5
+Info: ENERGY OUTPUT STEPS    5000
+Info: ENERGY EVALUATION STEPS    5000
+Info: OUTPUT ENERGY PRECISION 4
+Info: CROSSTERM ENERGY INCLUDED IN DIHEDRAL
+Info: TIMING OUTPUT STEPS    5000
+Info: PRESSURE OUTPUT STEPS  5000
+Info: STOCHASTIC RESCALING ACTIVE
+Info: STOCHASTIC RESCALING TEMPERATURE 300 K
+Info: STOCHASTIC RESCALING PERIOD 1 PS
+Info: STOCHASTIC RESCALING WILL OCCUR EVERY 20 STEPS
+Info: LANGEVIN PISTON PRESSURE CONTROL ACTIVE
+Info:        TARGET PRESSURE IS 0 BAR
+Info:     OSCILLATION PERIOD IS 6283 FS
+Info:             DECAY TIME IS 3141 FS
+Info:     PISTON TEMPERATURE IS 300 K
+Info:       PRESSURE CONTROL IS GROUP-BASED
+Info:    INITIAL STRAIN RATE IS 0 0 0
+Info:       CELL FLUCTUATION IS ANISOTROPIC
+Info:     CONSTANT AREA PRESSURE CONTROL ACTIVE
+Info: PARTICLE MESH EWALD (PME) ACTIVE
+Info: PME TOLERANCE               1e-06
+Info: PME EWALD COEFFICIENT       0.312341
+Info: PME INTERPOLATION ORDER     4
+Info: PME GRID DIMENSIONS         112 160 160
+Info: PME MAXIMUM GRID SPACING    1
+Info: PME CALCULATION WILL BE PERFORMED ON GPU
+Info: FULL ELECTROSTATIC EVALUATION FREQUENCY      1
+Info: USING VERLET I (r-RESPA) MTS SCHEME.
+Info: C1 SPLITTING OF LONG RANGE ELECTROSTATICS
+Info: PLACING ATOMS IN PATCHES BY HYDROGEN GROUPS
+Info: RIGID BONDS TO HYDROGEN : ALL
+Info:         ERROR TOLERANCE : 1e-08
+Info:          MAX ITERATIONS : 100
+Info: RIGID WATER USING SETTLE ALGORITHM
+Info: HEAVY-HEAVY RIGID BONDS  : NONE
+Info: RANDOM NUMBER SEED     12345
+Info: USE HYDROGEN BONDS?    NO
+Info: COORDINATE PDB         rhodo.pdb
+Info: STRUCTURE FILE         rhodo.psf
+Info: PARAMETER file: CHARMM format! 
+Info: PARAMETERS             rhodo.prm
+Info: USING ARITHMETIC MEAN TO COMBINE L-J SIGMA PARAMETERS
+Info: BINARY COORDINATES     rhodo.coor
+Info: SUMMARY OF PARAMETERS:
+Info: 114 BONDS
+Info: 243 ANGLES
+Info: 452 DIHEDRAL
+Info: 18 IMPROPER
+Info: 0 CROSSTERM
+Info: 68 VDW
+Info: 0 VDW_PAIRS
+Info: 0 NBTHOLE_PAIRS
+Info: No lone pairs detected in waters
+Info: TIME FOR READING PSF FILE: 0.653708
+Info: Reading pdb file rhodo.pdb
+Info: TIME FOR READING PDB FILE: 0.209912
+Info: 
+Info: ****************************
+Info: STRUCTURE SUMMARY:
+Info: 256000 ATOMS
+Info: 221784 BONDS
+Info: 323736 ANGLES
+Info: 408288 DIHEDRALS
+Info: 8272 IMPROPERS
+Info: 0 CROSSTERMS
+Info: 64 EXCLUSIONS
+Info: 190584 RIGID BONDS
+Info: 577413 DEGREES OF FREEDOM
+Info: 99280 HYDROGEN GROUPS
+Info: 4 ATOMS IN LARGEST HYDROGEN GROUP
+Info: 99280 MIGRATION GROUPS
+Info: 4 ATOMS IN LARGEST MIGRATION GROUP
+Info: TOTAL MASS = 1.558e+06 amu
+Info: TOTAL CHARGE = 3.5271e-05 e
+Info: MASS DENSITY = 1.05001 g/cm^3
+Info: ATOM DENSITY = 0.103898 atoms/A^3
+Info: *****************************
+Info: Reading from binary file rhodo.coor
+Info: 
+Info: Entering startup at 1.24021 s, 220.094 MB of memory in use
+Info: Startup phase 0 took 0.000427485 s, 220.098 MB of memory in use
+Info: ADDED 951216 IMPLICIT EXCLUSIONS
+Info: Startup phase 1 took 0.121514 s, 305.203 MB of memory in use
+Info: NONBONDED TABLE R-SQUARED SPACING: 0.0625
+Info: NONBONDED TABLE SIZE: 705 POINTS
+Info: INCONSISTENCY IN FAST TABLE ENERGY VS FORCE: 0.000290479 AT 0.251946
+Info: INCONSISTENCY IN SCOR TABLE ENERGY VS FORCE: 0.000178193 AT 9.97184
+Info: INCONSISTENCY IN VDWA TABLE ENERGY VS FORCE: 0.0040507 AT 0.251946
+Info: INCONSISTENCY IN VDWB TABLE ENERGY VS FORCE: 0.00150189 AT 0.251946
+Info: Startup phase 2 took 0.000317097 s, 305.227 MB of memory in use
+Info: Startup phase 3 took 7.96318e-05 s, 305.23 MB of memory in use
+Info: Startup phase 4 took 0.00112081 s, 318.91 MB of memory in use
+Info: Startup phase 5 took 8.2016e-05 s, 318.91 MB of memory in use
+Info: PATCH GRID IS 6 (PERIODIC) BY 9 (PERIODIC) BY 17 (PERIODIC)
+Info: PATCH GRID IS 1-AWAY BY 1-AWAY BY 2-AWAY
+Info: Reading from binary file rhodo.vel
+Info: REMOVING COM VELOCITY -0.000243755 0.00044363 0.000171947
+Info: LARGEST PATCH (134) HAS 338 ATOMS
+Info: TORUS A SIZE 1 USING 0
+Info: TORUS B SIZE 1 USING 0
+Info: TORUS C SIZE 1 USING 0
+Info: TORUS MINIMAL MESH SIZE IS 1 BY 1 BY 1
+Info: Placed 100% of base nodes on same physical node as patch
+Info: Startup phase 6 took 0.480372 s, 1020.4 MB of memory in use
+Info: Use 3D box decompostion in PME FFT.
+Info: PME using 1 x 1 x 1 pencil grid for FFT and reciprocal sum.
+Info: Startup phase 7 took 0.000667095 s, 1021.04 MB of memory in use
+Info: Updated CUDA force table with 4096 elements.
+Info: Updated CUDA LJ table with 68 x 68 elements.
+Info: Startup phase 8 took 0.00202155 s, 1023.5 MB of memory in use
+Info: Startup phase 9 took 0.000174046 s, 1023.64 MB of memory in use
+Info: Startup phase 10 took 7.98702e-05 s, 1023.64 MB of memory in use
+Info: Startup phase 11 took 0.00670052 s, 1055.26 MB of memory in use
+LDB: Central LB being created...
+Info: Startup phase 12 took 0.0162222 s, 1062.13 MB of memory in use
+Info: Startup phase 13 took 9.89437e-05 s, 1062.14 MB of memory in use
+Info: Startup phase 14 took 0.000394344 s, 1062.34 MB of memory in use
+Info: GPU-RESIDENT FUSED INTEGRATION: VELOCITY VERLET, MARGIN CHECK AND COMPUTE POSITIONS IN ONE KERNEL
+Info: GPU-RESIDENT BONDED TERMS HELD FIXED BY RIGID-BOND CONSTRAINTS ARE NOT EVALUATED
+Info: GPU-RESIDENT FEATURES: combine-slow cluster-pairs nonbonded-first pme-priority integration-tuning fused-integration auto-two-away settle-lanes mshake-double-single single-bonded-force-array bonded-skip-constrained; exact pairlist tolerance (GPUResidentDefaults on, GPUResidentFast off)
+Info: Startup phase 15 took 0.000105143 s, 1062.34 MB of memory in use
+Info: CREATING 27604 COMPUTE OBJECTS
+Info: Found 424 unique exclusion lists needing 65792 bytes
+Info: GPU-RESIDENT SETTLE ON THREE LANES PER WATER: DOUBLE ARITHMETIC ON DEVICE 0
+Info: GPU-RESIDENT MSHAKE: DOUBLE ARITHMETIC ON DEVICE 0
+Info: useSync: 0 useProxySync: 0
+Info: Startup phase 16 took 0.0818539 s, 1151.91 MB of memory in use
+Info: Startup phase 17 took 9.27448e-05 s, 1151.91 MB of memory in use
+Info: Startup phase 18 took 0.000129938 s, 1152.15 MB of memory in use
+Info: Finished startup at 1.95266 s, 1152.18 MB of memory in use
+
+TCL: Running for 20000 steps
+Info: GPU-RESIDENT BONDED (DEVICE 0): 156720 BONDS AND 33864 ANGLES HELD FIXED BY RIGID-BOND CONSTRAINTS ARE NOT EVALUATED
+Info: GPU-RESIDENT BONDED (DEVICE 0): SKIPPED TERMS AT STEP 0: BOND ENERGY 1.54e-06 (MAX 3.95e-10 PER TERM), ANGLE ENERGY 1.34e-07 (MAX 1.12e-10 PER TERM) KCAL/MOL, MAX FORCE 0.000844 KCAL/MOL/A (0 TERMS NOT CHECKED: ATOMS NOT HOME ON THIS DEVICE)
+PRESSURE: 0 -274.485 -219.172 58.1016 -219.172 401.804 -102.007 58.1014 -102.007 -332.103
+GPRESSURE: 0 -280.769 -336.752 -139.498 -166.477 334.279 -141.781 -89.6359 -312.865 -266.245
+ETITLE:      TS           BOND          ANGLE          DIHED          IMPRP               ELECT            VDW       BOUNDARY           MISC        KINETIC               TOTAL           TEMP      POTENTIAL       TOTALAVG        TEMPAVG            PRESSURE      GPRESSURE         VOLUME       PRESSAVG      GPRESSAVG
+
+ENERGY:       0     20303.8119     87371.0696     41694.3156      1708.0962        -507060.0285    -18463.1219         0.0000         0.0000    171558.6692        -202887.1878       299.0312   -374445.8570   -202887.1878       299.0312            -68.2613       -70.9117   2463960.2680       -68.2613       -70.9117
+
+Info: Initial time: 8 CPUs 0.0025873 s/step 66.7877 ns/day 1873.01 MB memory
+Info: Initial time: 8 CPUs 0.0022856 s/step 75.6037 ns/day 1873.01 MB memory
+Info: Initial time: 8 CPUs 0.00231012 s/step 74.8013 ns/day 1874.13 MB memory
+Info: Benchmark time: 8 CPUs 0.00225741 s/step 76.5478 ns/day 1874.13 MB memory
+Info: Benchmark time: 8 CPUs 0.00232297 s/step 74.3876 ns/day 1874.67 MB memory
+Info: Benchmark time: 8 CPUs 0.00230748 s/step 74.8869 ns/day 1874.67 MB memory
+Info: Benchmark time: 8 CPUs 0.00234965 s/step 73.5428 ns/day 1875.02 MB memory
+Info: Benchmark time: 8 CPUs 0.00230836 s/step 74.8584 ns/day 1875.02 MB memory
+Info: Benchmark time: 8 CPUs 0.00233821 s/step 73.9026 ns/day 1875.37 MB memory
+PRESSURE: 5000 84.0713 35.9127 185.668 35.9126 -103.896 112.521 185.668 112.521 -105.519
+GPRESSURE: 5000 124.775 -27.9244 134.747 76.3528 -125.397 126.321 160.064 56.7727 -108.491
+PRESSAVG: 5000 -95.207 -91.6295 121.885 -91.6295 148.954 5.25695 121.885 5.25695 -218.811
+GPRESSAVG: 5000 -77.997 -182.338 -2.37579 -45.0622 104.441 -7.72989 35.2141 -128.046 -187.368
+TIMING: 5000  CPU: 12.1896, 0.00234119/step  Wall: 12.1896, 0.00234119/step, 73.8085 ns/days, 0.00975498 hours remaining, 1877.355469 MB of memory in use.
+PERFORMANCE: 5000  averaging 73.8085 ns/day, 0.00234119 sec/step with standard deviation 0
+ENERGY:    5000     20833.9572     88085.8206     42176.3764      1829.4802        -510973.2916    -16256.5177         0.0000         0.0000    172302.3336        -202001.8413       300.3274   -374304.1749   -202444.5145       299.6793            -41.7812       -36.3712   2475812.1928       -55.0212       -53.6415
+
+PRESSURE: 10000 282.912 65.1062 58.5732 65.1066 -310.715 -68.8959 58.573 -68.8959 272.335
+GPRESSURE: 10000 235.506 6.36956 77.9638 94.6 -258.204 -69.0325 70.5613 -26.2129 266.401
+PRESSAVG: 10000 30.8326 -39.3842 100.781 -39.3842 -4.26887 -19.4607 100.781 -19.4607 -55.0957
+GPRESSAVG: 10000 26.5041 -119.435 24.4041 1.49186 -16.4408 -28.1641 46.9965 -94.1017 -36.1117
+TIMING: 10000  CPU: 23.8713, 0.00233634/step  Wall: 23.8713, 0.00233634/step, 73.962 ns/days, 0.00648982 hours remaining, 1878.085938 MB of memory in use.
+PERFORMANCE: 10000  averaging 73.8851 ns/day, 0.00233877 sec/step with standard deviation 3.43514e-06
+ENERGY:   10000     20695.1030     89575.7650     42074.2014      1786.1127        -511987.8318    -15950.3292         0.0000         0.0000    172254.7908        -201552.1881       300.2446   -373806.9789   -202147.0724       299.8677             81.5105        81.2346   2472066.4969        -9.5107        -8.6828
+
+PRESSURE: 15000 -171.61 -40.4065 38.319 -40.4066 -31.5867 -17.4339 38.319 -17.4338 162.692
+GPRESSURE: 15000 -164.23 -68.3437 29.4806 -77.6756 -2.23391 -6.99952 61.4228 -73.3088 136.384
+PRESSAVG: 15000 -19.778 -39.6398 85.1654 -39.6398 -11.0983 -18.954 85.1654 -18.954 -0.648805
+GPRESSAVG: 15000 -21.1793 -106.663 25.6732 -18.3 -12.8891 -22.873 50.6031 -88.9035 7.01234
+TIMING: 15000  CPU: 35.5525, 0.00233624/step  Wall: 35.5525, 0.00233624/step, 73.9651 ns/days, 0.00324478 hours remaining, 1878.542969 MB of memory in use.
+PERFORMANCE: 15000  averaging 73.9118 ns/day, 0.00233792 sec/step with standard deviation 2.8335e-06
+ENERGY:   15000     20978.0101     89084.0346     42329.2236      1819.6782        -513372.3188    -15959.9825         0.0000         0.0000    171879.8504        -203241.5043       299.5910   -375121.3548   -202420.6804       299.7985            -13.5015       -10.0264   2470791.0021       -10.5084        -9.0187
+
+PRESSURE: 20000 -231.227 70.2509 -66.0455 70.2509 -268.192 -85.662 -66.0455 -85.6621 -130.656
+GPRESSURE: 20000 -194.78 50.6013 -76.9024 73.1631 -328.022 -64.6804 -108.727 -158.263 -109.32
+PRESSAVG: 20000 -62.0677 -17.6616 54.9232 -17.6616 -62.5172 -32.2956 54.9232 -32.2956 -26.6502
+GPRESSAVG: 20000 -55.8995 -75.2098 5.15806 -0.00739372 -75.9157 -31.2344 18.7371 -102.775 -16.254
+TIMING: 20000  CPU: 47.2416, 0.00233782/step  Wall: 47.2416, 0.00233782/step, 73.915 ns/days, 0 hours remaining, 1878.863281 MB of memory in use.
+PERFORMANCE: 20000  averaging 73.9126 ns/day, 0.0023379 sec/step with standard deviation 2.31413e-06
+ENERGY:   20000     20995.1830     89608.8621     42346.9281      1840.1205        -512607.8083    -16203.8140         0.0000         0.0000    171992.7731        -202027.7555       299.7878   -374020.5286   -202342.0954       299.7964           -210.0251      -210.7073   2469927.6296       -50.4117       -49.3564
+
+WRITING EXTENDED SYSTEM TO OUTPUT FILE AT STEP 20000
+WRITING COORDINATES TO OUTPUT FILE AT STEP 20000
+The last position output (seq=-2) takes 0.008 seconds, 1902.184 MB of memory in use
+WRITING VELOCITIES TO OUTPUT FILE AT STEP 20000
+The last velocity output (seq=-2) takes 0.007 seconds, 1902.199 MB of memory in use
+====================================================
+
+WallClock: 49.153358  CPUTime: 49.153358  Memory: 1902.214844 MB

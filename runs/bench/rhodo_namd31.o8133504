@@ -1,0 +1,27 @@
+
+Lmod is automatically replacing "nvidia/25.9" with "gcc-native/14".
+
+
+Due to MODULEPATH changes, the following have been reloaded:
+  1) cray-libsci/26.03.0     2) cray-mpich/9.1.0
+
+GPU 0: NVIDIA A100-SXM4-40GB (UUID: GPU-f3575677-49a8-fe28-6722-c8e51308f34f)
+GPU 1: NVIDIA A100-SXM4-40GB (UUID: GPU-f7f71cc8-b1f2-9884-88aa-847ba4481c3e)
+GPU 2: NVIDIA A100-SXM4-40GB (UUID: GPU-f4424b59-288b-1a65-4dfe-3baa1ec17b5d)
+GPU 3: NVIDIA A100-SXM4-40GB (UUID: GPU-9a3dc584-e30d-bee2-b47a-7df9a2732d66)
+namd301_npt_gpu_c1_r1 PERFORMANCE: 100000  averaging 194.103 ns/day, 0.000890251 sec/step with standard deviation 3.85335e-06 [Partition 0][Node 0] End of program
+namd31b1_npt_gpu_c1_r1 PERFORMANCE: 100000  averaging 372.072 ns/day, 0.000464426 sec/step with standard deviation 5.60877e-06 WallClock: 47.318665  CPUTime: 47.318665  Memory: 632.421875 MB
+namd301_npt_gpu_c8_r1 PERFORMANCE: 100000  averaging 193.761 ns/day, 0.000891823 sec/step with standard deviation 7.77034e-06 [Partition 0][Node 0] End of program
+namd31b1_npt_gpu_c8_r1 PERFORMANCE: 100000  averaging 369.775 ns/day, 0.000467311 sec/step with standard deviation 5.80961e-06 WallClock: 47.525517  CPUTime: 47.525517  Memory: 615.316406 MB
+namd301_npt_gpu_tuned_c1_r1 PERFORMANCE: 100000  averaging 246.615 ns/day, 0.000700689 sec/step with standard deviation 6.60904e-06 [Partition 0][Node 0] End of program
+namd31b1_npt_gpu_tuned_c1_r1 PERFORMANCE: 100000  averaging 374.792 ns/day, 0.000461056 sec/step with standard deviation 5.99273e-06 WallClock: 46.885544  CPUTime: 46.885544  Memory: 606.691406 MB
+namd301_npt_gpu_tuned_c8_r1 PERFORMANCE: 100000  averaging 247.485 ns/day, 0.000698224 sec/step with standard deviation 5.86883e-06 [Partition 0][Node 0] End of program
+namd31b1_npt_gpu_tuned_c8_r1 PERFORMANCE: 100000  averaging 373.151 ns/day, 0.000463083 sec/step with standard deviation 7.28942e-06 WallClock: 47.093021  CPUTime: 47.093021  Memory: 608.976562 MB
+namd301_npt_gpu_c1_r2 PERFORMANCE: 100000  averaging 191.497 ns/day, 0.000902362 sec/step with standard deviation 9.83183e-06 [Partition 0][Node 0] End of program
+namd31b1_npt_gpu_c1_r2 PERFORMANCE: 100000  averaging 372.352 ns/day, 0.000464077 sec/step with standard deviation 5.11957e-06 WallClock: 47.250412  CPUTime: 47.250412  Memory: 616.144531 MB
+namd301_npt_gpu_c8_r2 PERFORMANCE: 100000  averaging 194.724 ns/day, 0.000887409 sec/step with standard deviation 6.99046e-06 [Partition 0][Node 0] End of program
+namd31b1_npt_gpu_c8_r2 PERFORMANCE: 100000  averaging 368.02 ns/day, 0.00046954 sec/step with standard deviation 6.1881e-06 WallClock: 47.749046  CPUTime: 47.749046  Memory: 613.148438 MB
+namd301_npt_gpu_tuned_c1_r2 PERFORMANCE: 100000  averaging 247.711 ns/day, 0.000697587 sec/step with standard deviation 7.39425e-06 [Partition 0][Node 0] End of program
+namd31b1_npt_gpu_tuned_c1_r2 PERFORMANCE: 100000  averaging 374.659 ns/day, 0.000461219 sec/step with standard deviation 4.98574e-06 WallClock: 46.906399  CPUTime: 46.906399  Memory: 611.101562 MB
+namd301_npt_gpu_tuned_c8_r2 PERFORMANCE: 100000  averaging 248.896 ns/day, 0.000694266 sec/step with standard deviation 3.03498e-06 [Partition 0][Node 0] End of program
+namd31b1_npt_gpu_tuned_c8_r2 PERFORMANCE: 100000  averaging 374.675 ns/day, 0.0004612 sec/step with standard deviation 4.99719e-06 WallClock: 46.912453  CPUTime: 46.912453  Memory: 625.667969 MB

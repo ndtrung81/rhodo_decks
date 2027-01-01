@@ -1,0 +1,405 @@
+Charm++: standalone mode (not using charmrun)
+Charm++> Running in SMP mode: 1 processes, 8 worker threads (PEs) + 1 comm threads per process, 8 PEs total
+Charm++> The comm. thread both sends and receives messages
+Charm++> Using recursive bisection (scheme 3) for topology aware partitions
+Converse/Charm++ Commit ID: v80000
+Charm++> scheduler running in netpoll mode.
+Charm++ communication thread will sleep due to single-process run.
+CharmLB> Load balancer assumes all CPUs are same.
+Charm++> cpu affinity enabled. 
+Charm++> cpuaffinity PE-core map (OS indices): 24,25,26,27,28,29,30,31
+Charm++> Running on 1 hosts (1 sockets x 32 cores x 2 PUs = 64-way SMP)
+Charm++> cpu topology info is gathered in 0.005 seconds.
+Info: Built with CUDA version 12020
+Pe 5 physical rank 5 will use CUDA device of pe 4
+Pe 3 physical rank 3 will use CUDA device of pe 4
+Pe 0 physical rank 0 will use CUDA device of pe 4
+Pe 6 physical rank 6 will use CUDA device of pe 4
+Pe 2 physical rank 2 will use CUDA device of pe 4
+Pe 7 physical rank 7 will use CUDA device of pe 4
+Pe 1 physical rank 1 will use CUDA device of pe 4
+Pe 4 physical rank 4 binding to CUDA device 0 on x3011c0s7b1n0: 'NVIDIA A100-SXM4-40GB'  Mem: 40441MB  Rev: 8.0  PCI: 0:7:0
+CharmLB> Load balancing instrumentation for communication is off.
+Info: NAMD 3.0.1 for Linux-x86_64-netlrts-smp-CUDA
+Info: 
+Info: Please visit http://www.ks.uiuc.edu/Research/namd/
+Info: for updates, documentation, and support information.
+Info: 
+Info: Please cite Phillips et al., J. Chem. Phys. 153:044130 (2020) doi:10.1063/5.0014475
+Info: in all publications reporting results obtained with NAMD.
+Info: 
+Info: Based on Charm++/Converse 80000 for netlrts-linux-x86_64
+Info: Built Tue 17 Dec 2024 03:31:20 PM UTC by wjiang on sirius-uan-0002
+Info: 1 NAMD  3.0.1  Linux-x86_64-netlrts-smp-CUDA  8    x3011c0s7b1n0  ndtrung
+Info: Running on 8 processors, 1 nodes, 1 physical nodes.
+Info: CPU topology information available.
+Info: Charm++/Converse parallel runtime startup completed at 0.372928 s
+CkLoopLib is used in SMP with simple dynamic scheduling (converse-level notification)
+Info: 0 MB of memory in use based on /proc/self/stat
+Info: Configuration file is namd/npt_gpu_tuned.namd
+Info: Changed directory to namd
+TCL: Suspending until startup complete.
+Warning: Option "1-4scaling" has been deprecated. Instead use "oneFourScaling".
+Warning: Option "DeviceMigration" has been deprecated. Instead use "GPUAtomMigration".
+Warning: Setting "GPUAtomMigration on" is considered experimental.
+Info: Tuning parameters to improve GPU-resident performance
+Info: Setting margin to 4
+Warning: The Langevin gamma parameters differ over the particles,
+Warning: requiring extra work per step to constrain rigid bonds.
+Warning: Disabling lonepair support due to incompatability with GPU-resident.
+Info: Running with GPU-resident mode
+Warning: GPUAtomMigration is experimental
+Info: SIMULATION PARAMETERS:
+Info: TIMESTEP               2
+Info: NUMBER OF STEPS        0
+Info: STEPS PER CYCLE        20
+Info: PERIODIC CELL BASIS 1  55 0 0
+Info: PERIODIC CELL BASIS 2  0 77 0
+Info: PERIODIC CELL BASIS 3  0 0 72.7261
+Info: PERIODIC CELL CENTER   0 0 -0.00155
+Info: LOAD BALANCER  Centralized
+Info: LOAD BALANCING STRATEGY  New Load Balancers -- DEFAULT
+Info: LDB PERIOD             4000 steps
+Info: FIRST LDB TIMESTEP     100
+Info: LAST LDB TIMESTEP     -1
+Info: LDB BACKGROUND SCALING 1
+Info: HOM BACKGROUND SCALING 1
+Info: PME BACKGROUND SCALING 1
+Info: MIN ATOMS PER PATCH    40
+Info: EMPTY PATCH LOAD       40 ATOMS
+Info: VELOCITY FILE          rhodo.vel
+Info: CENTER OF MASS MOVING INITIALLY? NO
+Info: DIELECTRIC             1
+Info: EXCLUDE                SCALED ONE-FOUR
+Info: 1-4 ELECTROSTATICS SCALED BY 1
+Info: MODIFIED 1-4 VDW PARAMETERS WILL BE USED
+Info: NO DCD TRAJECTORY OUTPUT
+Info: NO EXTENDED SYSTEM TRAJECTORY OUTPUT
+Info: NO VELOCITY DCD OUTPUT
+Info: NO FORCE DCD OUTPUT
+Info: OUTPUT FILENAME        npt_gpu_tuned
+Info: BINARY OUTPUT FILES WILL BE USED
+Info: NO RESTART FILE
+Info: SWITCHING ACTIVE
+Info: SWITCHING ON           8
+Info: SWITCHING OFF          10
+Info: PAIRLIST DISTANCE      12
+Info: PAIRLIST SHRINK RATE   0.01
+Info: PAIRLIST GROW RATE     0.01
+Info: PAIRLIST TRIGGER       0.3
+Info: PAIRLISTS PER CYCLE    2
+Info: PAIRLISTS ENABLED
+Info: MARGIN                 4
+Info: HYDROGEN GROUP CUTOFF  2.5
+Info: PATCH DIMENSION        18.5
+Info: ENERGY OUTPUT STEPS    5000
+Info: ENERGY EVALUATION STEPS    5000
+Info: OUTPUT ENERGY PRECISION 4
+Info: CROSSTERM ENERGY INCLUDED IN DIHEDRAL
+Info: TIMING OUTPUT STEPS    5000
+Info: PRESSURE OUTPUT STEPS  5000
+Info: LANGEVIN DYNAMICS ACTIVE
+Info: LANGEVIN TEMPERATURE   300
+Info: LANGEVIN USING BBK INTEGRATOR
+Info: LANGEVIN DAMPING COEFFICIENT IS 1 INVERSE PS
+Info: LANGEVIN DYNAMICS NOT APPLIED TO HYDROGENS
+Info: LANGEVIN PISTON PRESSURE CONTROL ACTIVE
+Info:        TARGET PRESSURE IS 0 BAR
+Info:     OSCILLATION PERIOD IS 6283 FS
+Info:             DECAY TIME IS 3141 FS
+Info:     PISTON TEMPERATURE IS 300 K
+Info:       PRESSURE CONTROL IS GROUP-BASED
+Info:    INITIAL STRAIN RATE IS 0 0 0
+Info:       CELL FLUCTUATION IS ANISOTROPIC
+Info:     CONSTANT AREA PRESSURE CONTROL ACTIVE
+Info: PARTICLE MESH EWALD (PME) ACTIVE
+Info: PME TOLERANCE               1e-06
+Info: PME EWALD COEFFICIENT       0.312341
+Info: PME INTERPOLATION ORDER     4
+Info: PME GRID DIMENSIONS         56 80 80
+Info: PME MAXIMUM GRID SPACING    1
+Info: PME CALCULATION WILL BE PERFORMED ON GPU
+Info: FULL ELECTROSTATIC EVALUATION FREQUENCY      1
+Info: USING VERLET I (r-RESPA) MTS SCHEME.
+Info: C1 SPLITTING OF LONG RANGE ELECTROSTATICS
+Info: PLACING ATOMS IN PATCHES BY HYDROGEN GROUPS
+Info: RIGID BONDS TO HYDROGEN : ALL
+Info:         ERROR TOLERANCE : 1e-08
+Info:          MAX ITERATIONS : 100
+Info: RIGID WATER USING SETTLE ALGORITHM
+Info: RANDOM NUMBER SEED     12345
+Info: USE HYDROGEN BONDS?    NO
+Info: COORDINATE PDB         rhodo.pdb
+Info: STRUCTURE FILE         rhodo.psf
+Info: PARAMETER file: CHARMM format! 
+Info: PARAMETERS             rhodo.prm
+Info: USING ARITHMETIC MEAN TO COMBINE L-J SIGMA PARAMETERS
+Info: BINARY COORDINATES     rhodo.coor
+Info: SUMMARY OF PARAMETERS:
+Info: 114 BONDS
+Info: 243 ANGLES
+Info: 452 DIHEDRAL
+Info: 18 IMPROPER
+Info: 0 CROSSTERM
+Info: 68 VDW
+Info: 0 VDW_PAIRS
+Info: 0 NBTHOLE_PAIRS
+Info: TIME FOR READING PSF FILE: 0.140888
+Info: Reading pdb file rhodo.pdb
+Info: TIME FOR READING PDB FILE: 0.0275194
+Info: 
+Info: ****************************
+Info: STRUCTURE SUMMARY:
+Info: 32000 ATOMS
+Info: 27723 BONDS
+Info: 40467 ANGLES
+Info: 51036 DIHEDRALS
+Info: 1034 IMPROPERS
+Info: 0 CROSSTERMS
+Info: 8 EXCLUSIONS
+Info: 23823 RIGID BONDS
+Info: 72177 DEGREES OF FREEDOM
+Info: 12410 HYDROGEN GROUPS
+Info: 4 ATOMS IN LARGEST HYDROGEN GROUP
+Info: 12410 MIGRATION GROUPS
+Info: 4 ATOMS IN LARGEST MIGRATION GROUP
+Info: TOTAL MASS = 194749 amu
+Info: TOTAL CHARGE = 4.40888e-06 e
+Info: MASS DENSITY = 1.05001 g/cm^3
+Info: ATOM DENSITY = 0.103898 atoms/A^3
+Info: *****************************
+Info: Reading from binary file rhodo.coor
+Info: 
+Info: Entering startup at 0.5535 s, 0 MB of memory in use
+Info: Startup phase 0 took 7.6734e-05 s, 0 MB of memory in use
+Info: ADDED 118902 IMPLICIT EXCLUSIONS
+Info: Startup phase 1 took 0.0128302 s, 0 MB of memory in use
+Info: NONBONDED TABLE R-SQUARED SPACING: 0.0625
+Info: NONBONDED TABLE SIZE: 705 POINTS
+Info: INCONSISTENCY IN FAST TABLE ENERGY VS FORCE: 0.000290479 AT 0.251946
+Info: INCONSISTENCY IN SCOR TABLE ENERGY VS FORCE: 0.000178193 AT 9.97184
+Info: INCONSISTENCY IN VDWA TABLE ENERGY VS FORCE: 0.0040507 AT 0.251946
+Info: INCONSISTENCY IN VDWB TABLE ENERGY VS FORCE: 0.00150189 AT 0.251946
+Info: Startup phase 2 took 0.000250039 s, 0 MB of memory in use
+Info: Startup phase 3 took 5.2649e-05 s, 0 MB of memory in use
+Info: Startup phase 4 took 0.000172203 s, 0 MB of memory in use
+Info: Startup phase 5 took 5.0666e-05 s, 0 MB of memory in use
+Info: PATCH GRID IS 2 (PERIODIC) BY 4 (PERIODIC) BY 7 (PERIODIC)
+Info: PATCH GRID IS 1-AWAY BY 1-AWAY BY 2-AWAY
+Info: Reading from binary file rhodo.vel
+Info: REMOVING COM VELOCITY -0.000243755 0.00044363 0.000171947
+Info: LARGEST PATCH (41) HAS 620 ATOMS
+Info: TORUS A SIZE 1 USING 0
+Info: TORUS B SIZE 1 USING 0
+Info: TORUS C SIZE 1 USING 0
+Info: TORUS MINIMAL MESH SIZE IS 1 BY 1 BY 1
+Info: Placed 100% of base nodes on same physical node as patch
+Info: Startup phase 6 took 0.0145414 s, 0 MB of memory in use
+Info: Use 3D box decompostion in PME FFT.
+Info: PME using 1 x 1 x 1 pencil grid for FFT and reciprocal sum.
+Info: Startup phase 7 took 0.000314501 s, 0 MB of memory in use
+Info: Updated CUDA force table with 4096 elements.
+Info: Updated CUDA LJ table with 68 x 68 elements.
+Info: Startup phase 8 took 0.000722516 s, 0 MB of memory in use
+Info: Startup phase 9 took 6.8518e-05 s, 0 MB of memory in use
+Info: Startup phase 10 took 5.1567e-05 s, 0 MB of memory in use
+Info: Startup phase 11 took 0.00750547 s, 0 MB of memory in use
+LDB: Central LB being created...
+Info: Startup phase 12 took 0.0300458 s, 0 MB of memory in use
+Info: CREATING 1744 COMPUTE OBJECTS
+Info: Found 424 unique exclusion lists needing 65792 bytes
+Info: useSync: 0 useProxySync: 0
+Info: Startup phase 13 took 0.0236226 s, 0 MB of memory in use
+Info: Startup phase 14 took 6.7407e-05 s, 0 MB of memory in use
+Info: Startup phase 15 took 3.3462e-05 s, 0 MB of memory in use
+Info: Finished startup at 0.643905 s, 0 MB of memory in use
+
+TCL: Running for 100000 steps
+PRESSURE: 0 -274.201 -219.172 58.0873 -219.172 402.1 -101.998 58.087 -101.997 -331.838
+GPRESSURE: 0 -280.485 -336.753 -139.514 -166.476 334.575 -141.77 -89.6499 -312.856 -265.979
+ETITLE:      TS           BOND          ANGLE          DIHED          IMPRP               ELECT            VDW       BOUNDARY           MISC        KINETIC               TOTAL           TEMP      POTENTIAL       TOTALAVG        TEMPAVG            PRESSURE      GPRESSURE         VOLUME       PRESSAVG      GPRESSAVG
+
+ENERGY:       0      2537.9770     10921.3839      5211.7894       213.5119         -63382.5114     -2307.7031         0.0000         0.0000     21444.8337         -25360.7186       299.0296    -46805.5523    -25360.7186       299.0296            -67.9796       -70.6296    307995.0335       -67.9796       -70.6296
+
+Info: Initial time: 8 CPUs 0.000801776 s/step 215.522 ns/day 0 MB memory
+Info: Initial time: 8 CPUs 0.000751636 s/step 229.899 ns/day 0 MB memory
+Info: Initial time: 8 CPUs 0.000744811 s/step 232.005 ns/day 0 MB memory
+Info: Benchmark time: 8 CPUs 0.000698935 s/step 247.233 ns/day 0 MB memory
+Info: Benchmark time: 8 CPUs 0.000699256 s/step 247.12 ns/day 0 MB memory
+Info: Benchmark time: 8 CPUs 0.000695505 s/step 248.452 ns/day 0 MB memory
+Info: Benchmark time: 8 CPUs 0.000694039 s/step 248.977 ns/day 0 MB memory
+Info: Benchmark time: 8 CPUs 0.000766866 s/step 225.333 ns/day 0 MB memory
+Info: Benchmark time: 8 CPUs 0.00068427 s/step 252.532 ns/day 0 MB memory
+PRESSURE: 5000 33.9251 -8.4656 169.535 -8.46455 168.886 -246.449 169.535 -246.449 93.1892
+GPRESSURE: 5000 -65.5498 -34.585 6.16265 -25.5046 189.136 -72.4583 296.49 -172.902 161.509
+PRESSAVG: 5000 -120.138 -113.818 113.811 -113.818 285.493 -174.223 113.811 -174.223 -119.324
+GPRESSAVG: 5000 -173.017 -185.669 -66.6755 -95.9903 261.855 -107.114 103.42 -242.879 -52.2348
+TIMING: 5000  CPU: 3.6175, 0.000702515/step  Wall: 3.62896, 0.000705127/step, 245.062 ns/days, 0.0186075 hours remaining, 0.000000 MB of memory in use.
+PERFORMANCE: 5000  averaging 245.062 ns/day, 0.000705127 sec/step with standard deviation 0
+ENERGY:    5000      2650.1075     11119.4865      5267.2632       216.2383         -64320.0440     -1994.0729         0.0000         0.0000     21505.3363         -25555.6850       299.8733    -47061.0213    -25458.2018       299.4515             98.6667        95.0317    309297.0810        15.3435        12.2010
+
+PRESSURE: 10000 -308.157 -24.5676 191.885 -24.567 -10.9692 -40.3762 191.885 -40.3762 -47.6057
+GPRESSURE: 10000 -192.394 21.5434 349.511 -35.1346 -60.3743 -36.3085 180.51 -146.54 -90.9622
+PRESSAVG: 10000 -182.811 -84.0678 139.836 -84.0678 186.672 -129.607 139.836 -129.607 -95.4181
+GPRESSAVG: 10000 -179.476 -116.598 72.0534 -75.7051 154.445 -83.5122 129.116 -210.766 -65.144
+TIMING: 10000  CPU: 7.08905, 0.000694311/step  Wall: 7.1052, 0.000695248/step, 248.544 ns/days, 0.0173812 hours remaining, 0.000000 MB of memory in use.
+PERFORMANCE: 10000  averaging 246.791 ns/day, 0.000700187 sec/step with standard deviation 6.98499e-06
+ENERGY:   10000      2599.8562     11200.8203      5294.9081       212.6536         -64447.5768     -1977.0804         0.0000         0.0000     21586.7611         -25529.6579       301.0087    -47116.4190    -25482.0205       299.9705           -122.2441      -114.5769    308471.8964       -30.5190       -30.0583
+
+PRESSURE: 15000 14.0487 -145.189 -212.141 -145.189 142.035 -33.4998 -212.142 -33.5005 -99.6397
+GPRESSURE: 15000 -36.2163 -115.751 -261.531 50.7979 123.273 40.4096 -262.082 -105.425 -22.0447
+PRESSAVG: 15000 -133.596 -99.348 51.8415 -99.348 175.513 -105.581 51.8415 -105.581 -96.4735
+GPRESSAVG: 15000 -143.661 -116.386 -11.3426 -44.0793 146.652 -52.5317 31.3167 -184.431 -54.3691
+TIMING: 15000  CPU: 10.5529, 0.000692773/step  Wall: 10.5688, 0.000692723/step, 249.45 ns/days, 0.016356 hours remaining, 0.000000 MB of memory in use.
+PERFORMANCE: 15000  averaging 247.671 ns/day, 0.000697699 sec/step with standard deviation 6.55508e-06
+ENERGY:   15000      2659.6504     11214.2274      5323.3348       220.2943         -64273.4258     -2097.8717         0.0000         0.0000     21391.2366         -25562.5540       298.2823    -46953.7906    -25502.1539       299.5485             18.8147        21.6708    308584.2091       -18.1856       -17.1260
+
+PRESSURE: 20000 -715.486 -330.732 -91.0569 -330.733 -167.002 127.074 -91.0563 127.074 26.1676
+GPRESSURE: 20000 -524.635 -317.549 -209.493 -156.072 -261.327 216.587 161.046 -20.9246 -95.9266
+PRESSAVG: 20000 -249.974 -145.625 23.2619 -145.625 107.01 -59.0497 23.2619 -59.0497 -71.9453
+GPRESSAVG: 20000 -219.856 -156.619 -50.9726 -66.4778 65.0565 1.29199 57.2626 -151.73 -62.6806
+TIMING: 20000  CPU: 14.0154, 0.000692506/step  Wall: 14.0356, 0.000693366/step, 249.219 ns/days, 0.0154081 hours remaining, 0.000000 MB of memory in use.
+PERFORMANCE: 20000  averaging 248.056 ns/day, 0.000696616 sec/step with standard deviation 5.77415e-06
+ENERGY:   20000      2609.0344     11188.1615      5277.9227       220.8111         -64256.3607     -2215.6282         0.0000         0.0000     21464.8040         -25711.2552       299.3081    -47176.0592    -25543.9742       299.5004           -285.4401      -293.9630    307160.0147       -71.6365       -72.4934
+
+PRESSURE: 25000 382.028 412.279 147.83 412.28 54.6452 -154.479 147.832 -154.478 230.8
+GPRESSURE: 25000 294.911 226.428 35.8403 487.635 58.5724 -124.945 -79.3607 -53.158 346.781
+PRESSAVG: 25000 -144.641 -52.6409 44.0236 -52.6409 98.2825 -74.9544 44.0236 -74.9544 -21.4878
+GPRESSAVG: 25000 -134.062 -92.7777 -36.5038 25.8743 63.9758 -19.7476 34.492 -135.301 5.56297
+TIMING: 25000  CPU: 17.4914, 0.000695198/step  Wall: 17.5128, 0.000695424/step, 248.481 ns/days, 0.014488 hours remaining, 0.000000 MB of memory in use.
+PERFORMANCE: 25000  averaging 248.141 ns/day, 0.000696378 sec/step with standard deviation 5.02886e-06
+ENERGY:   25000      2588.3447     11351.7054      5265.4545       225.3114         -64232.1061     -2135.0358         0.0000         0.0000     21406.5556         -25529.7704       298.4959    -46936.3260    -25541.6069       299.3330            222.4910       233.4215    308516.0749       -22.6152       -21.5076
+
+PRESSURE: 30000 80.5126 -382.994 -318.469 -382.993 425.835 -240.134 -318.469 -240.132 185.01
+GPRESSURE: 30000 118.417 -217.056 -182.379 -139.648 325.802 -324.929 -53.0288 -156.179 254.41
+PRESSAVG: 30000 -112.476 -99.8341 -7.76108 -99.8341 145.076 -98.5512 -7.76108 -98.5512 8.0119
+GPRESSAVG: 30000 -97.9932 -110.532 -57.3431 2.2283 101.38 -63.3449 21.9891 -138.284 41.1126
+TIMING: 30000  CPU: 20.9674, 0.000695185/step  Wall: 20.9898, 0.000695406/step, 248.488 ns/days, 0.0135218 hours remaining, 0.000000 MB of memory in use.
+PERFORMANCE: 30000  averaging 248.199 ns/day, 0.000696216 sec/step with standard deviation 4.5154e-06
+ENERGY:   30000      2582.5712     11247.5624      5267.4528       234.6030         -64655.7287     -1847.3937         0.0000         0.0000     21199.5016         -25971.4315       295.6087    -47170.9331    -25603.0104       298.8009            230.4525       232.8764    307702.0830        13.5373        14.8330
+
+PRESSURE: 35000 153.962 54.026 517.804 54.0267 -488.577 -502.051 517.804 -502.05 23.0591
+GPRESSURE: 35000 168.908 82.752 658.577 36.4643 -465.465 -438.584 407.668 -491.84 -63.0999
+PRESSAVG: 35000 -79.171 -80.6015 57.9345 -80.6015 65.8692 -148.989 57.9345 -148.989 9.8928
+GPRESSAVG: 35000 -64.6306 -86.3713 32.1469 6.5078 30.524 -110.25 70.1989 -182.478 28.086
+TIMING: 35000  CPU: 24.4273, 0.000691993/step  Wall: 24.4485, 0.000691749/step, 249.802 ns/days, 0.0124899 hours remaining, 0.000000 MB of memory in use.
+PERFORMANCE: 35000  averaging 248.427 ns/day, 0.000695577 sec/step with standard deviation 4.45437e-06
+ENERGY:   35000      2631.2170     11243.1701      5289.7518       231.6499         -64729.7011     -1893.3271         0.0000         0.0000     21652.8569         -25574.3825       301.9303    -47227.2394    -25599.4319       299.1921           -103.8518      -119.8858    308661.6222        -1.1363        -2.0069
+
+PRESSURE: 40000 -210.569 124.226 63.4076 124.225 145.861 -34.6487 63.4078 -34.6493 -70.2533
+GPRESSURE: 40000 -314.43 106.189 118.575 -8.38997 169.75 111.927 21.4871 -324.931 13.7364
+PRESSAVG: 40000 -93.7708 -57.8431 58.5427 -57.8431 74.7572 -136.284 58.5427 -136.284 0.987677
+GPRESSAVG: 40000 -92.3861 -64.9757 41.75 4.85249 45.9936 -85.5634 64.7865 -198.306 26.4916
+TIMING: 40000  CPU: 27.886, 0.000691731/step  Wall: 27.912, 0.000692689/step, 249.463 ns/days, 0.0115448 hours remaining, 0.000000 MB of memory in use.
+PERFORMANCE: 40000  averaging 248.556 ns/day, 0.000695216 sec/step with standard deviation 4.24851e-06
+ENERGY:   40000      2690.8039     11207.7194      5263.8370       224.6935         -64560.3299     -1963.0260         0.0000         0.0000     21430.3782         -25705.9238       298.8281    -47136.3020    -25611.2643       299.1517            -44.9870       -43.6478    309114.0807        -6.0086        -6.6336
+
+PRESSURE: 45000 375.04 419.54 198.34 419.54 -121.509 166.383 198.34 166.383 199.521
+GPRESSURE: 45000 378.587 246.586 109.406 358.272 -124.698 0.205477 267.657 109.892 224.443
+PRESSAVG: 45000 -46.8897 -10.1048 72.5224 -10.1048 55.1306 -106.018 72.5224 -106.018 20.841
+GPRESSAVG: 45000 -45.2888 -33.8196 48.5156 40.1945 28.9244 -76.9866 85.0735 -167.486 46.2867
+TIMING: 45000  CPU: 31.35, 0.000692795/step  Wall: 31.3746, 0.000692531/step, 249.519 ns/days, 0.0105803 hours remaining, 0.000000 MB of memory in use.
+PERFORMANCE: 45000  averaging 248.662 ns/day, 0.000694918 sec/step with standard deviation 4.07366e-06
+ENERGY:   45000      2678.8121     11150.7493      5214.0489       224.7706         -64567.4972     -1915.1530         0.0000         0.0000     21433.5865         -25780.6828       298.8728    -47214.2693    -25628.2062       299.1238            151.0172       159.4439    308588.0699         9.6939         9.9741
+
+PRESSURE: 50000 -246.165 -112.522 188.438 -112.522 -78.2289 -196.556 188.438 -196.555 98.246
+GPRESSURE: 50000 -271.65 -70.2028 362.552 -2.90378 -134.334 -250.711 252.386 -114.257 179.932
+PRESSAVG: 50000 -65.0057 -19.4154 83.0602 -19.4154 43.007 -114.248 83.0602 -114.248 27.8778
+GPRESSAVG: 50000 -65.8671 -37.1271 77.0643 36.2765 14.0827 -92.7797 100.284 -162.647 58.4363
+TIMING: 50000  CPU: 34.8139, 0.000692798/step  Wall: 34.8385, 0.00069277/step, 249.433 ns/days, 0.00962181 hours remaining, 0.000000 MB of memory in use.
+PERFORMANCE: 50000  averaging 248.739 ns/day, 0.000694703 sec/step with standard deviation 3.90027e-06
+ETITLE:      TS           BOND          ANGLE          DIHED          IMPRP               ELECT            VDW       BOUNDARY           MISC        KINETIC               TOTAL           TEMP      POTENTIAL       TOTALAVG        TEMPAVG            PRESSURE      GPRESSURE         VOLUME       PRESSAVG      GPRESSAVG
+
+ENERGY:   50000      2647.1487     11261.6360      5379.6303       214.9750         -64596.1553     -2086.2494         0.0000         0.0000     21294.9395         -25884.0750       296.9395    -47179.0146    -25651.4670       298.9252            -75.3828       -75.3506    307527.3529         1.9597         2.2173
+
+PRESSURE: 55000 -463.935 524.284 -72.3252 524.285 -189.371 277.173 -72.3251 277.174 358.802
+GPRESSURE: 55000 -419.409 251.58 -199.442 550.735 -265.43 253.215 15.9265 151.274 378.817
+PRESSAVG: 55000 -98.2498 25.8929 70.1114 25.8929 23.6422 -81.6297 70.1114 -81.6297 55.4548
+GPRESSAVG: 55000 -95.3289 -13.0682 54.0221 79.148 -9.21003 -63.9468 93.254 -136.487 85.1347
+TIMING: 55000  CPU: 38.2735, 0.000691918/step  Wall: 38.2994, 0.000692176/step, 249.648 ns/days, 0.0086522 hours remaining, 0.000000 MB of memory in use.
+PERFORMANCE: 55000  averaging 248.822 ns/day, 0.000694474 sec/step with standard deviation 3.77779e-06
+ENERGY:   55000      2620.0892     11308.1246      5273.4314       209.8179         -64498.5983     -2077.4181         0.0000         0.0000     21467.9685         -25696.5849       299.3522    -47164.5534    -25655.2268       298.9608            -98.1677      -102.0074    307446.4346        -6.3843        -6.4681
+
+PRESSURE: 60000 218.827 63.7615 -42.5532 63.7614 657.867 225.93 -42.5511 225.93 206.312
+GPRESSURE: 60000 218.315 96.0562 -10.9158 110.448 669.992 105.064 -371.31 257.642 203.383
+PRESSAVG: 60000 -73.8593 28.8059 61.4451 28.8059 72.4287 -57.9712 61.4451 -57.9712 67.0593
+GPRESSAVG: 60000 -71.2024 -4.67401 49.0269 81.5557 43.0363 -50.9459 57.5183 -106.17 94.2307
+TIMING: 60000  CPU: 41.7335, 0.000691992/step  Wall: 41.7593, 0.00069198/step, 249.718 ns/days, 0.00768867 hours remaining, 0.000000 MB of memory in use.
+PERFORMANCE: 60000  averaging 248.896 ns/day, 0.000694266 sec/step with standard deviation 3.6732e-06
+ENERGY:   60000      2552.2802     11276.2928      5216.5975       215.5169         -64623.5057     -1907.8498         0.0000         0.0000     21273.4297         -25997.2384       296.6396    -47270.6682    -25681.5354       298.7822            361.0022       363.8970    307991.9063        21.8762        22.0215
+
+PRESSURE: 65000 -110.586 -124.498 -125.46 -124.498 259.614 211.017 -125.461 211.017 -41.3977
+GPRESSURE: 65000 -61.1871 -188.914 -236.046 -237.04 407.219 72.7466 91.386 153.773 -232.396
+PRESSAVG: 65000 -76.4826 17.8556 48.0946 17.8556 85.7991 -38.7578 48.0946 -38.7578 59.3123
+GPRESSAVG: 65000 -70.487 -17.834 28.6645 58.7988 69.0494 -42.1108 59.9374 -87.6024 70.9003
+TIMING: 65000  CPU: 45.1975, 0.000692794/step  Wall: 45.2232, 0.000692793/step, 249.425 ns/days, 0.00673549 hours remaining, 0.000000 MB of memory in use.
+PERFORMANCE: 65000  averaging 248.937 ns/day, 0.000694152 sec/step with standard deviation 3.54045e-06
+ENERGY:   65000      2654.1407     11340.5905      5123.6668       251.2428         -64388.0727     -2097.9514         0.0000         0.0000     21357.3935         -25758.9897       297.8104    -47116.3833    -25687.0678       298.7128             35.8768        37.8788    308075.4617        22.8763        23.1542
+
+PRESSURE: 70000 -202.244 274.665 142.418 274.665 -383.888 88.5536 142.418 88.5535 -442.813
+GPRESSURE: 70000 -144.554 253.886 329.907 261.761 -296.278 167.015 235.816 -112.408 -571.733
+PRESSAVG: 70000 -84.8667 34.9762 54.3829 34.9762 54.4866 -30.2704 54.3829 -30.2704 25.8373
+GPRESSAVG: 70000 -75.4248 0.280651 48.7473 72.3297 44.6942 -28.1691 71.6627 -89.2561 28.0581
+TIMING: 70000  CPU: 48.6596, 0.000692421/step  Wall: 48.6877, 0.000692893/step, 249.389 ns/days, 0.00577411 hours remaining, 0.000000 MB of memory in use.
+PERFORMANCE: 70000  averaging 248.969 ns/day, 0.000694062 sec/step with standard deviation 3.41817e-06
+ENERGY:   70000      2739.4521     11286.6211      5193.2131       215.3027         -64665.0986     -2035.0653         0.0000         0.0000     21403.8418         -25861.7331       298.4580    -47265.5749    -25698.7122       298.6958           -342.9817      -337.5213    306538.2086        -1.5143        -0.8908
+
+PRESSURE: 75000 144.422 -170.972 -71.4816 -170.97 -149.948 -291.128 -71.4806 -291.127 145.768
+GPRESSURE: 75000 230.409 -43.3541 -103.91 -121.469 -258.862 -200.16 38.1574 -377.688 165.276
+PRESSAVG: 75000 -70.5361 22.1046 46.5164 22.1046 41.7095 -46.5739 46.5164 -46.5739 33.3329
+GPRESSAVG: 75000 -56.3102 -2.44652 39.2062 60.2172 25.722 -38.9185 69.5686 -107.283 36.6342
+TIMING: 75000  CPU: 52.1396, 0.000695997/step  Wall: 52.1644, 0.000695338/step, 248.512 ns/days, 0.00482874 hours remaining, 0.000000 MB of memory in use.
+PERFORMANCE: 75000  averaging 248.938 ns/day, 0.000694148 sec/step with standard deviation 3.31026e-06
+ENERGY:   75000      2598.8735     11141.4556      5326.4471       223.7391         -64625.4232     -1881.7552         0.0000         0.0000     21399.9070         -25816.7561       298.4032    -47216.6630    -25706.0899       298.6775             46.7474        45.6076    307393.3949         1.5021         2.0153
+
+PRESSURE: 80000 -158.917 1.93713 -415.125 1.93738 -852.578 23.6657 -415.126 23.6659 -426.65
+GPRESSURE: 80000 -59.8659 -16.9717 -283.245 102.118 -963.143 -1.54942 -501.544 207.816 -461.377
+PRESSAVG: 80000 -75.735 20.9183 19.361 20.9183 -10.8957 -42.4422 19.361 -42.4422 6.27511
+GPRESSAVG: 80000 -56.5193 -3.30094 20.2385 62.682 -32.4465 -36.7203 35.9737 -88.7478 7.33937
+TIMING: 80000  CPU: 55.6154, 0.000695174/step  Wall: 55.6436, 0.000695835/step, 248.335 ns/days, 0.00386575 hours remaining, 0.000000 MB of memory in use.
+PERFORMANCE: 80000  averaging 248.901 ns/day, 0.000694253 sec/step with standard deviation 3.22574e-06
+ENERGY:   80000      2712.4804     11078.1099      5302.7945       230.1596         -64513.8637     -2014.6847         0.0000         0.0000     21493.7574         -25711.2466       299.7118    -47205.0039    -25706.3933       298.7384           -479.3817      -494.7953    306603.7464       -26.7852       -27.2088
+
+PRESSURE: 85000 91.4846 223.788 49.9536 223.788 698.923 -6.11603 49.954 -6.1162 587.25
+GPRESSURE: 85000 59.7936 77.0263 118.907 34.72 626.655 91.1319 122.668 195.977 670.5
+PRESSAVG: 85000 -66.445 32.1888 21.0606 32.1888 28.5387 -40.4241 21.0606 -40.4241 38.5515
+GPRESSAVG: 85000 -50.0575 1.16168 25.7201 61.1285 4.17023 -29.6174 40.7901 -72.9298 44.1816
+TIMING: 85000  CPU: 59.0825, 0.000693418/step  Wall: 59.1119, 0.000693664/step, 249.112 ns/days, 0.00289027 hours remaining, 0.000000 MB of memory in use.
+PERFORMANCE: 85000  averaging 248.913 ns/day, 0.000694218 sec/step with standard deviation 3.12658e-06
+ENERGY:   85000      2595.7999     11303.9629      5214.8033       227.3438         -64534.7759     -2035.5029         0.0000         0.0000     21667.3662         -25561.0025       302.1327    -47228.3687    -25698.3160       298.9270            459.2195       452.3162    307074.8049         0.2151        -0.5686
+
+PRESSURE: 90000 -647.969 -102.587 -12.0544 -102.586 -34.9435 40.4957 -12.0546 40.4939 -398.888
+GPRESSURE: 90000 -506.419 -26.7841 107.075 -54.0921 -264.052 -33.9096 26.4678 186.949 -289.9
+PRESSAVG: 90000 -97.0516 25.0954 19.3177 25.0954 25.1976 -36.1652 19.3177 -36.1652 15.5284
+GPRESSAVG: 90000 -74.0765 -0.309153 30.002 55.0643 -9.94671 -29.8433 40.0363 -59.252 26.5984
+TIMING: 90000  CPU: 62.5425, 0.000691997/step  Wall: 62.5701, 0.000691652/step, 249.837 ns/days, 0.00192126 hours remaining, 0.000000 MB of memory in use.
+PERFORMANCE: 90000  averaging 248.964 ns/day, 0.000694076 sec/step with standard deviation 3.09296e-06
+ENERGY:   90000      2656.4398     11144.8452      5272.9670       227.2440         -64145.8258     -2228.6024         0.0000         0.0000     21421.8651         -25651.0671       298.7094    -47072.9322    -25695.8292       298.9155           -360.6001      -353.4567    308048.2296       -18.7752       -19.1416
+
+PRESSURE: 95000 -51.6728 419.193 -306.511 419.195 388.188 -102.259 -306.512 -102.258 -189.89
+GPRESSURE: 95000 112.544 330.575 -201.195 290.885 242.285 -24.677 -321.245 -8.44396 -185.058
+PRESSAVG: 95000 -94.7826 44.8004 3.02621 44.8004 43.3471 -39.4699 3.02621 -39.4699 5.25747
+GPRESSAVG: 95000 -64.7455 16.235 18.4421 66.8553 2.66489 -29.585 21.9722 -56.7116 16.0156
+TIMING: 95000  CPU: 66.0145, 0.000694396/step  Wall: 66.0415, 0.00069427/step, 248.894 ns/days, 0.000964265 hours remaining, 0.000000 MB of memory in use.
+PERFORMANCE: 95000  averaging 248.96 ns/day, 0.000694086 sec/step with standard deviation 3.00615e-06
+ENERGY:   95000      2645.6987     11231.4407      5219.6033       234.5141         -64706.4445     -1862.2682         0.0000         0.0000     21319.3373         -25918.1187       297.2797    -47237.4560    -25706.9437       298.8337             48.8750        56.5904    307457.9780       -15.3927       -15.3550
+
+PRESSURE: 100000 -680.155 73.9838 156.626 73.9849 -525.33 -302.317 156.629 -302.317 -170.747
+GPRESSURE: 100000 -576.287 -16.1878 138.191 112.294 -595.07 -90.6686 199.809 -418.443 -233.69
+PRESSAVG: 100000 -115.08 59.4582 7.9533 59.4582 -3.02444 -49.4859 7.9533 -49.4859 13.312
+GPRESSAVG: 100000 -79.5356 32.2633 32.3273 80.7938 -43.8174 -27.0299 36.4451 -61.9909 17.63
+TIMING: 100000  CPU: 69.5011, 0.00069733/step  Wall: 69.53, 0.000697691/step, 247.674 ns/days, 0 hours remaining, 0.000000 MB of memory in use.
+PERFORMANCE: 100000  averaging 248.896 ns/day, 0.000694266 sec/step with standard deviation 3.03498e-06
+ETITLE:      TS           BOND          ANGLE          DIHED          IMPRP               ELECT            VDW       BOUNDARY           MISC        KINETIC               TOTAL           TEMP      POTENTIAL       TOTALAVG        TEMPAVG            PRESSURE      GPRESSURE         VOLUME       PRESSAVG      GPRESSAVG
+
+ENERGY:  100000      2656.1782     11152.8270      5277.1072       221.2694         -64578.8560     -2090.8716         0.0000         0.0000     21525.2775         -25837.0683       300.1514    -47362.3458    -25730.7612       298.8898           -458.7441      -468.3491    307283.8958       -34.9309       -35.2410
+
+WRITING EXTENDED SYSTEM TO OUTPUT FILE AT STEP 100000
+WRITING COORDINATES TO OUTPUT FILE AT STEP 100000
+The last position output (seq=-2) takes 0.002 seconds, 0.000 MB of memory in use
+WRITING VELOCITIES TO OUTPUT FILE AT STEP 100000
+The last velocity output (seq=-2) takes 0.002 seconds, 0.000 MB of memory in use
+====================================================
+
+WallClock: 70.154060  CPUTime: 70.092636  Memory: 0.000000 MB
+[Partition 0][Node 0] End of program

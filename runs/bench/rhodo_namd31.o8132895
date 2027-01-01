@@ -1,0 +1,35 @@
+
+Lmod is automatically replacing "nvidia/25.9" with "gcc-native/14".
+
+
+Due to MODULEPATH changes, the following have been reloaded:
+  1) cray-libsci/26.03.0     2) cray-mpich/9.1.0
+
+GPU 0: NVIDIA A100-SXM4-40GB (UUID: GPU-f6b308e8-c4f8-902d-eb58-f07b0b202114)
+GPU 1: NVIDIA A100-SXM4-40GB (UUID: GPU-5726637b-5852-c542-3a8d-174e24c69472)
+GPU 2: NVIDIA A100-SXM4-40GB (UUID: GPU-eab5b1dd-fd6f-ddab-9f98-80180692eb58)
+GPU 3: NVIDIA A100-SXM4-40GB (UUID: GPU-fd7eadf8-df89-6283-3892-7898f7b98989)
+namd301_npt_gpu_c1_r1 PERFORMANCE: 100000  averaging 193.407 ns/day, 0.000893452 sec/step with standard deviation 3.88905e-06 [Partition 0][Node 0] End of program
+WARNING namd31b1_npt_gpu_c1_r1: not GPU-resident
+namd31b1_npt_gpu_c1_r1  FATAL ERROR: Unknown command-line option +commap
+namd301_npt_gpu_c8_r1 PERFORMANCE: 100000  averaging 194.099 ns/day, 0.000890268 sec/step with standard deviation 2.70861e-06 [Partition 0][Node 0] End of program
+WARNING namd31b1_npt_gpu_c8_r1: not GPU-resident
+namd31b1_npt_gpu_c8_r1  FATAL ERROR: Unknown command-line option +commap
+namd301_npt_gpu_tuned_c1_r1 PERFORMANCE: 100000  averaging 248.804 ns/day, 0.000694523 sec/step with standard deviation 2.08519e-06 [Partition 0][Node 0] End of program
+WARNING namd31b1_npt_gpu_tuned_c1_r1: not GPU-resident
+namd31b1_npt_gpu_tuned_c1_r1  FATAL ERROR: Unknown command-line option +commap
+namd301_npt_gpu_tuned_c8_r1 PERFORMANCE: 100000  averaging 246.812 ns/day, 0.000700128 sec/step with standard deviation 5.75958e-06 [Partition 0][Node 0] End of program
+WARNING namd31b1_npt_gpu_tuned_c8_r1: not GPU-resident
+namd31b1_npt_gpu_tuned_c8_r1  FATAL ERROR: Unknown command-line option +commap
+namd301_npt_gpu_c1_r2 PERFORMANCE: 100000  averaging 191.227 ns/day, 0.000903638 sec/step with standard deviation 8.6093e-06 [Partition 0][Node 0] End of program
+WARNING namd31b1_npt_gpu_c1_r2: not GPU-resident
+namd31b1_npt_gpu_c1_r2  FATAL ERROR: Unknown command-line option +commap
+namd301_npt_gpu_c8_r2 PERFORMANCE: 100000  averaging 195.153 ns/day, 0.000885458 sec/step with standard deviation 2.87629e-06 [Partition 0][Node 0] End of program
+WARNING namd31b1_npt_gpu_c8_r2: not GPU-resident
+namd31b1_npt_gpu_c8_r2  FATAL ERROR: Unknown command-line option +commap
+namd301_npt_gpu_tuned_c1_r2 PERFORMANCE: 100000  averaging 249.488 ns/day, 0.000692618 sec/step with standard deviation 2.26574e-06 [Partition 0][Node 0] End of program
+WARNING namd31b1_npt_gpu_tuned_c1_r2: not GPU-resident
+namd31b1_npt_gpu_tuned_c1_r2  FATAL ERROR: Unknown command-line option +commap
+namd301_npt_gpu_tuned_c8_r2 PERFORMANCE: 100000  averaging 249.344 ns/day, 0.000693019 sec/step with standard deviation 2.71974e-06 [Partition 0][Node 0] End of program
+WARNING namd31b1_npt_gpu_tuned_c8_r2: not GPU-resident
+namd31b1_npt_gpu_tuned_c8_r2  FATAL ERROR: Unknown command-line option +commap

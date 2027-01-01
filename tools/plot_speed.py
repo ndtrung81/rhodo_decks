@@ -23,8 +23,7 @@ if BIG:
             ('GROMACS 2026.4, best', 'GPU update, v-rescale, 32 cores, pair list every 100', mean('256k_gmx_npt_vr_ugpu_c32_l100'), 0),
             ('OpenMM 8.5.2', 'CHARMM LJ switch, Langevin', mean('256k_omm_c100'), 0),
             ('OpenMM 8.5.2, best', 'native switch, mixed precision, barostat every 100', mean('256k_omm_n100mix'), 0),
-            ('NAMD 3.0.1', 'CHARMM LJ switch, Langevin, GPU-resident', mean('256k_namd_npt_gpu_c8'), 0),
-            ('NAMD 3.0.1, best', 'GPU-resident, stochastic rescaling, tune_h', mean('256k_namd_tune_h_c8'), 0),
+            ('NAMD 3.1b1', 'Langevin, GPU-resident; also best of 3 decks', mean('256k_namd31b1_npt_gpu_c8'), 0),
             ('LAMMPS KOKKOS + 3 PRs', 'cluster + async pair, skin 6; measured', mean('lmp_256k_all_cla_s6'), 1),
             ('LAMMPS KOKKOS kk-integ', '3 PRs + 3 later commits, same settings; measured', mean('lmp_256k_kki_cla_s6'), 1),
             ('LAMMPS KOKKOS develop', f'best tuned: newton off, skin {sk}; measured', mean(dev), 1)]
@@ -33,7 +32,7 @@ else:
     KKI = 'lmp_32k_kki_cla_s6'      # branch kk-integ, only drawn if measured
     rows = [('GROMACS 2026.4', 'Nose-Hoover, update on the CPU', mean('gmx_npt_gpu_ucpu_c8_l0'), 0),
             ('OpenMM 8.5.2', 'CHARMM LJ switch, Langevin', mean('omm_c100'), 0),
-            ('NAMD 3.0.1', 'CHARMM LJ switch, Langevin, GPU-resident', mean('namd_npt_gpu_c8'), 0),
+            ('NAMD 3.1b1', 'CHARMM LJ switch, Langevin, GPU-resident', mean('namd31b1_npt_gpu_c8'), 0),
             ('LAMMPS KOKKOS + 3 PRs', f'cluster + async pair, skin 6; {asrc}', a, 1),
             ('LAMMPS KOKKOS develop', f'best tuned: newton off, skin 6; {dsrc}', d, 1)]
     if KKI in runs: rows.append(('LAMMPS KOKKOS kk-integ', '3 PRs + 3 later commits, same settings; measured', mean(KKI), 1))

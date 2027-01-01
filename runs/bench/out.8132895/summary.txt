@@ -1,0 +1,24 @@
+namd301_npt_gpu_c1_r1 PERFORMANCE: 100000  averaging 193.407 ns/day, 0.000893452 sec/step with standard deviation 3.88905e-06 [Partition 0][Node 0] End of program
+WARNING namd31b1_npt_gpu_c1_r1: not GPU-resident
+namd31b1_npt_gpu_c1_r1  FATAL ERROR: Unknown command-line option +commap
+namd301_npt_gpu_c8_r1 PERFORMANCE: 100000  averaging 194.099 ns/day, 0.000890268 sec/step with standard deviation 2.70861e-06 [Partition 0][Node 0] End of program
+WARNING namd31b1_npt_gpu_c8_r1: not GPU-resident
+namd31b1_npt_gpu_c8_r1  FATAL ERROR: Unknown command-line option +commap
+namd301_npt_gpu_tuned_c1_r1 PERFORMANCE: 100000  averaging 248.804 ns/day, 0.000694523 sec/step with standard deviation 2.08519e-06 [Partition 0][Node 0] End of program
+WARNING namd31b1_npt_gpu_tuned_c1_r1: not GPU-resident
+namd31b1_npt_gpu_tuned_c1_r1  FATAL ERROR: Unknown command-line option +commap
+namd301_npt_gpu_tuned_c8_r1 PERFORMANCE: 100000  averaging 246.812 ns/day, 0.000700128 sec/step with standard deviation 5.75958e-06 [Partition 0][Node 0] End of program
+WARNING namd31b1_npt_gpu_tuned_c8_r1: not GPU-resident
+namd31b1_npt_gpu_tuned_c8_r1  FATAL ERROR: Unknown command-line option +commap
+namd301_npt_gpu_c1_r2 PERFORMANCE: 100000  averaging 191.227 ns/day, 0.000903638 sec/step with standard deviation 8.6093e-06 [Partition 0][Node 0] End of program
+WARNING namd31b1_npt_gpu_c1_r2: not GPU-resident
+namd31b1_npt_gpu_c1_r2  FATAL ERROR: Unknown command-line option +commap
+namd301_npt_gpu_c8_r2 PERFORMANCE: 100000  averaging 195.153 ns/day, 0.000885458 sec/step with standard deviation 2.87629e-06 [Partition 0][Node 0] End of program
+WARNING namd31b1_npt_gpu_c8_r2: not GPU-resident
+namd31b1_npt_gpu_c8_r2  FATAL ERROR: Unknown command-line option +commap
+namd301_npt_gpu_tuned_c1_r2 PERFORMANCE: 100000  averaging 249.488 ns/day, 0.000692618 sec/step with standard deviation 2.26574e-06 [Partition 0][Node 0] End of program
+WARNING namd31b1_npt_gpu_tuned_c1_r2: not GPU-resident
+namd31b1_npt_gpu_tuned_c1_r2  FATAL ERROR: Unknown command-line option +commap
+namd301_npt_gpu_tuned_c8_r2 PERFORMANCE: 100000  averaging 249.344 ns/day, 0.000693019 sec/step with standard deviation 2.71974e-06 [Partition 0][Node 0] End of program
+WARNING namd31b1_npt_gpu_tuned_c8_r2: not GPU-resident
+namd31b1_npt_gpu_tuned_c8_r2  FATAL ERROR: Unknown command-line option +commap

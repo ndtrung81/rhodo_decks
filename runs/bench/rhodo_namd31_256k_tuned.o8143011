@@ -1,0 +1,13 @@
+
+Lmod is automatically replacing "nvidia/25.9" with "gcc-native/14".
+
+
+Due to MODULEPATH changes, the following have been reloaded:
+  1) cray-libsci/26.03.0     2) cray-mpich/9.1.0
+
+GPU 0: NVIDIA A100-SXM4-40GB (UUID: GPU-7bdcd6fa-f234-1a8a-5fc5-3b207cc971d1)
+GPU 1: NVIDIA A100-SXM4-40GB (UUID: GPU-e76d43d2-5d46-7c38-0a5d-e0b8cd824247)
+GPU 2: NVIDIA A100-SXM4-40GB (UUID: GPU-4a22b24c-71e4-894e-a536-4896abdf04cc)
+GPU 3: NVIDIA A100-SXM4-40GB (UUID: GPU-0a518c16-f68a-3222-fe7b-ca6a427df3ec)
+256k_namd31b1_npt_gpu_tuned_c8_r1 PERFORMANCE: 20000  averaging 76.0393 ns/day, 0.00227251 sec/step with standard deviation 5.77021e-06 WallClock: 57.941715  CPUTime: 57.941715  Memory: 1744.437500 MB
+256k_namd31b1_npt_gpu_tuned_c8_r2 PERFORMANCE: 20000  averaging 76.1699 ns/day, 0.00226861 sec/step with standard deviation 3.07133e-06 WallClock: 47.742554  CPUTime: 47.742554  Memory: 1745.011719 MB
