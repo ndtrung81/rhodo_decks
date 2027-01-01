@@ -9,6 +9,8 @@ Each code has two decks: `sp` (energies and forces, no constraints) and `npt` (t
     cd namd    && namd3 +p8 sp.namd              ; namd3 +p8 npt.namd
     cd openmm  && python rhodo_openmm.py sp      ; python rhodo_openmm.py npt
 
+For 256,000 atoms (the same system replicated 2 x 2 x 2), generate the decks with `python tools/replicate.py runs/bench/in256k 2`; see [below](#256k-atoms-2-x-2-x-2-replica-one-a100-npt-2-fs).
+
 No binaries are included. [INSTALL.md](INSTALL.md) says how to download, build or pull each code.
 
 ## Speed on one A100 SXM (Polaris), NPT, 2 fs
@@ -27,6 +29,25 @@ Means of repeated runs (two; four for LAMMPS with the three PRs only), one at a 
 
 The plot shows the "Closest to the LAMMPS deck" column, plus LAMMPS with the three PRs and `kk-integ`. Redraw it (needs matplotlib) with
 `python tools/plot_speed.py figures/speed_closest.png runs/bench/out.*/summary.txt`
+
+### 256K atoms (2 x 2 x 2 replica), one A100, NPT, 2 fs
+
+`python tools/replicate.py runs/bench/in256k 2` writes the LAMMPS data file (also read by OpenMM), the GROMACS and the NAMD inputs; atom order is that of LAMMPS `replicate`.
+Means of two runs, one at a time, 20,000 steps (10,000 for LAMMPS); jobs 8142434 (`big256k.pbs`) and 8142490 (`lammps256k.pbs`).
+
+| Code | Best setup | ns/day | Closest to the LAMMPS deck | ns/day |
+|---|---|---:|---|---:|
+| GROMACS 2026.4 | GPU update, v-rescale, 32 cores, pair list every 100 steps | 106.1 | CPU update, Nose-Hoover, 8 cores (32 cores: 82.1) | 66.7 |
+| NAMD 3.0.1 | GPU-resident, stochastic rescaling, `tune_h`, 8 cores | 55.7 | GPU-resident, Langevin, untuned | 54.9 |
+| OpenMM 8.5.2 | native switch, barostat every 100 steps, mixed | 41.2 | CHARMM switch, single | 33.5 |
+| LAMMPS KOKKOS | `kk-integ`, cluster + async pair, skin 6 | 46.4 | 3 PRs 5375 + 5376 + 5377, same settings | 42.1 |
+| LAMMPS KOKKOS | develop, best tuned (`nt`, skin 4; skin 2: 14.2, skin 6: 11.9) | 14.8 | | |
+
+Step-0 energies of the NAMD run are 8x those of the 32K run term by term, which checks the replicated topology.
+
+![Speed of all codes at 256K atoms, ns/day on one A100: GROMACS best 106, GROMACS 67, NAMD best 56, NAMD 55, LAMMPS kk-integ 46, LAMMPS 3 PRs 42, OpenMM best 41, OpenMM 33, LAMMPS develop 15](figures/speed_closest_256k.png)
+
+Redraw with `python tools/plot_speed.py figures/speed_closest_256k.png runs/bench/out.8142434/summary.txt runs/bench/out.8142490/summary.txt`.
 
 ### LAMMPS KOKKOS, 32K atoms, ns/day
 
@@ -67,7 +88,7 @@ Means of repeated 10,000-step runs, ns/day (jobs 8114559 and 8119939). `on`, `nt
 | all three PRs | cl + `pair/async on`, skin 6 | 138.5 | 42.4 |
 | `kk-integ` `aa020c5800` | cl + `pair/async on`, skin 6 | **175.3** | **46.8** |
 
-* 256K atoms is `data.rhodo` replicated 2 x 2 x 2; `nt` uses `pair/team/size 128` there.
+* 256K atoms is `data.rhodo` replicated 2 x 2 x 2; `nt` uses `pair/team/size 128` there. The later [256K runs](#256k-atoms-2-x-2-x-2-replica-one-a100-npt-2-fs) (jobs 8142434 and 8142490) also measured develop with skin 4 and 6.
 * `kk-integ` adds to the three PRs: `3d1893392d` (virial-only cluster kernel), `b860895ddb` (PPPM on one rank without grid
   communication, batched FFT) and `aa020c5800` (global energies and virials collected once per step).
 * The `kk-integ` library was built just before `aa020c5800` was committed, so its logs say `gb860895ddb-modified`.
@@ -77,6 +98,8 @@ Means of repeated 10,000-step runs, ns/day (jobs 8114559 and 8119939). `on`, `nt
 ### Logs and scripts
 
 * `runs/bench/*.pbs` job scripts, `runs/bench/out.<jobid>` logs. Every repeated timing: `python tools/summarize.py runs/bench/out.*/summary.txt`
+* `big256k.pbs` (GROMACS, OpenMM, NAMD) and `lammps256k.pbs` (LAMMPS) are the 256K jobs; `runs/bench/in256k/` (generated, not committed) and `runs/bench/namd256k/` hold their inputs.
+  Their GROMACS `.tpr` files are made inside the job. 256K run names start with `256k_` (GROMACS, OpenMM, NAMD) or `lmp_256k_` (LAMMPS).
 * `runs/bench/report/report.html` is the full report; rebuild it with `python runs/bench/report/build.py report.html runs/bench/out.*/summary.txt`
 * Before resubmitting `gmx.pbs` or `tune.pbs`, make the run inputs: in `runs/bench/gmx`, for d in `npt_gpu` and `npt_vr`,
   `gmx_mpi grompp -f $d.mdp -c ../../../gromacs/rhodo.gro -p ../../../gromacs/rhodo.top -o $d.tpr`

@@ -15,15 +15,28 @@ for f in sys.argv[2:]:
         v = re.search(r'= ([\d.]+) ns/day|averaging ([\d.]+) ns/day|Performance:\s+([\d.]+)|^\w+_r\d+ ([\d.]+)(?: T=|$)', l)
         if m and v: runs[m[1]].append(float(next(x for x in v.groups() if x)))
 mean = lambda k: sum(runs[k])/len(runs[k])
+BIG = '256k' in sys.argv[1]      # output name with 256k: the 2x2x2 decks, measured values only, best setups drawn too
 def lmp(k, quoted): return (mean(k), 'measured') if k in runs else (quoted, 'quoted from PR 5376')
-a, asrc = lmp('lmp_32k_all_cla_s6', 138.9); d, dsrc = lmp('lmp_32k_dev_nt_s6', 58.6)
-KKI = 'lmp_32k_kki_cla_s6'      # branch kk-integ, only drawn if measured
-rows = [('GROMACS 2026.4', 'Nose-Hoover, update on the CPU', mean('gmx_npt_gpu_ucpu_c8_l0'), 0),
-        ('OpenMM 8.5.2', 'CHARMM LJ switch, Langevin', mean('omm_c100'), 0),
-        ('NAMD 3.0.1', 'CHARMM LJ switch, Langevin, GPU-resident', mean('namd_npt_gpu_c8'), 0),
-        ('LAMMPS KOKKOS + 3 PRs', f'cluster + async pair, skin 6; {asrc}', a, 1),
-        ('LAMMPS KOKKOS develop', f'best tuned: newton off, skin 6; {dsrc}', d, 1)]
-if KKI in runs: rows.append(('LAMMPS KOKKOS kk-integ', '3 PRs + 3 later commits, same settings; measured', mean(KKI), 1))
+if BIG:
+    dev = max(('lmp_256k_dev_nt_s2', 'lmp_256k_dev_nt_s4', 'lmp_256k_dev_nt_s6'), key=mean); sk = dev[-1]
+    rows = [('GROMACS 2026.4', 'Nose-Hoover, update on the CPU', mean('256k_gmx_npt_gpu_ucpu_c8_l0'), 0),
+            ('GROMACS 2026.4, best', 'GPU update, v-rescale, 32 cores, pair list every 100', mean('256k_gmx_npt_vr_ugpu_c32_l100'), 0),
+            ('OpenMM 8.5.2', 'CHARMM LJ switch, Langevin', mean('256k_omm_c100'), 0),
+            ('OpenMM 8.5.2, best', 'native switch, mixed precision, barostat every 100', mean('256k_omm_n100mix'), 0),
+            ('NAMD 3.0.1', 'CHARMM LJ switch, Langevin, GPU-resident', mean('256k_namd_npt_gpu_c8'), 0),
+            ('NAMD 3.0.1, best', 'GPU-resident, stochastic rescaling, tune_h', mean('256k_namd_tune_h_c8'), 0),
+            ('LAMMPS KOKKOS + 3 PRs', 'cluster + async pair, skin 6; measured', mean('lmp_256k_all_cla_s6'), 1),
+            ('LAMMPS KOKKOS kk-integ', '3 PRs + 3 later commits, same settings; measured', mean('lmp_256k_kki_cla_s6'), 1),
+            ('LAMMPS KOKKOS develop', f'best tuned: newton off, skin {sk}; measured', mean(dev), 1)]
+else:
+    a, asrc = lmp('lmp_32k_all_cla_s6', 138.9); d, dsrc = lmp('lmp_32k_dev_nt_s6', 58.6)
+    KKI = 'lmp_32k_kki_cla_s6'      # branch kk-integ, only drawn if measured
+    rows = [('GROMACS 2026.4', 'Nose-Hoover, update on the CPU', mean('gmx_npt_gpu_ucpu_c8_l0'), 0),
+            ('OpenMM 8.5.2', 'CHARMM LJ switch, Langevin', mean('omm_c100'), 0),
+            ('NAMD 3.0.1', 'CHARMM LJ switch, Langevin, GPU-resident', mean('namd_npt_gpu_c8'), 0),
+            ('LAMMPS KOKKOS + 3 PRs', f'cluster + async pair, skin 6; {asrc}', a, 1),
+            ('LAMMPS KOKKOS develop', f'best tuned: newton off, skin 6; {dsrc}', d, 1)]
+    if KKI in runs: rows.append(('LAMMPS KOKKOS kk-integ', '3 PRs + 3 later commits, same settings; measured', mean(KKI), 1))
 rows.sort(key=lambda r: -r[2])
 INK, INK2, LINE, BASE, BLUE, GRAY = '#191919', '#666666', '#e7e7e7', '#c2c2c2', '#257de0', '#a8a8a8'
 plt.rcParams.update({'font.family': 'sans-serif', 'font.sans-serif': ['Helvetica', 'Arial', 'DejaVu Sans'], 'font.size': 10})
@@ -39,6 +52,6 @@ for i, (name, sub, v, us) in enumerate(rows):
 ax.set_yticks([]); ax.xaxis.grid(True, color=LINE, lw=0.8); ax.set_axisbelow(True); ax.tick_params(length=0, colors=INK2)
 for s in ('top', 'right', 'bottom'): ax.spines[s].set_visible(False)
 ax.spines['left'].set_color(BASE); ax.set_xlabel('ns/day, higher is better', color=INK2)
-fig.text(0.02, 0.93, 'Rhodopsin on one A100: setups closest to the LAMMPS deck', fontsize=13, weight='bold', color=INK, va='center')
-fig.text(0.02, 0.86, '32,000 atoms, CHARMM, NPT, 2 fs. Thermostats, barostats and PME accuracy still differ between codes.', fontsize=9, color=INK2, va='center')
+fig.text(0.02, 0.93, 'Rhodopsin on one A100: ' + ('all codes, closest and best setups' if BIG else 'setups closest to the LAMMPS deck'), fontsize=13, weight='bold', color=INK, va='center')
+fig.text(0.02, 0.86, ('256,000 atoms (2 x 2 x 2)' if BIG else '32,000 atoms') + ', CHARMM, NPT, 2 fs. Thermostats, barostats and PME accuracy still differ between codes.', fontsize=9, color=INK2, va='center')
 fig.savefig(sys.argv[1], dpi=200); print(*(f'{r[0]}: {r[2]:.1f}' for r in rows), sep='\n')

@@ -13,3 +13,10 @@ __pycache__/
 *.tar.bz2
 *.tar.gz
 *.sif
+# 256K inputs, made by tools/replicate.py
+runs/bench/in256k/
+runs/bench/namd256k/rhodo.*
+!runs/bench/namd256k/rhodo.prm
+runs/bench/namd256k/*.coor
+runs/bench/namd256k/*.vel
+runs/bench/namd256k/*.xsc

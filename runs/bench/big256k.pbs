@@ -1,0 +1,60 @@
+#!/bin/bash -l
+#PBS -N rhodo_256k
+#PBS -A LASSCF_gpudev
+#PBS -l select=1:system=polaris
+#PBS -l walltime=1:00:00
+#PBS -q debug
+#PBS -l filesystems=home:grand
+#PBS -j oe
+# rhodo replicated 2x2x2 (256,000 atoms) on ONE A100: GROMACS, OpenMM, NAMD. Same setups as the 32K best / closest-to-LAMMPS rows.
+# Inputs: python3 tools/replicate.py runs/bench/in256k 2 (from the repository root). One timed run at a time, 20000 steps each.
+cd $PBS_O_WORKDIR; W=$PWD; TOP=$W/../../..
+module swap PrgEnv-nvidia PrgEnv-gnu; module load cuda/13.0
+GMX=$TOP/gromacs/install/bin/gmx_mpi; NAMD=$TOP/namd-3.0.1/namd3; PY=$TOP/openmm-8.5/bin/python
+O=$W/out.${PBS_JOBID%%.*}; mkdir -p $O; I=$W/in256k
+ulimit -c 0; export OPENBLAS_NUM_THREADS=1 CUDA_DEVICE_ORDER=PCI_BUS_ID CUDA_VISIBLE_DEVICES=0
+nvidia-smi -L; lscpu | grep -E 'Model name|Core|NUMA'
+bus=$(nvidia-smi -i 0 --query-gpu=pci.bus_id --format=csv,noheader | tr A-Z a-z | sed 's/^0000//')
+loc=$(cat /sys/bus/pci/devices/$bus/local_cpulist)
+CORES=$(python3 - "$loc" <<'P'
+import sys
+loc=set()
+for p in sys.argv[1].split(','):
+    a,_,b=p.partition('-'); loc|=set(range(int(a),int(b or a)+1))
+print(*sorted(range(32),key=lambda c:(c not in loc,c)))
+P
+)
+first() { echo $CORES | cut -d' ' -f1-$1 | tr ' ' ,; }
+STEPS=20000
+
+# ---- inputs: one tpr per setup. Step-0 potential energy in md.log should be ~8x that of the 32K run.
+echo "### grompp"
+( cd $I/gromacs
+  for m in npt_vr npt_gpu; do $GMX grompp -f $W/gmx/$m.mdp -c rhodo.gro -p rhodo.top -o $m.tpr -maxwarn 2 > grompp_$m.log 2>&1 || { tail -20 grompp_$m.log; exit 1; }; done ) || exit 1
+
+# gmx <tpr> <update gpu|cpu> <cores> <nstlist, 0=auto> <repeat>
+gmx() { local d=$1 u=$2 n=$3 l=$4 r=$5 t=256k_gmx_$1_u$2_c$3_l$4_r$5; mkdir -p $O/$t; ( cd $O/$t
+  OMP_NUM_THREADS=$n OMP_PLACES=cores OMP_PROC_BIND=close timeout 600 mpiexec -n 1 --ppn 1 --cpu-bind list:$(first $n) \
+   $GMX mdrun -s $I/gromacs/$d.tpr -ntomp $n -nstlist $l -nb gpu -pme gpu -bonded gpu -update $u -nsteps $STEPS -resethway -noconfout -g md.log > run.log 2>&1 )
+  echo "$t $(grep Performance: $O/$t/md.log || grep -A8 'Fatal\|Inconsistency' $O/$t/run.log || tail -3 $O/$t/run.log)"; }
+# omm <name> <bench2 options> <repeat>
+omm() { local t=256k_omm_$1_r$3
+  taskset -c $(first 8) timeout 900 $PY omm/bench2.py npt --data $I/data.rhodo --platform CUDA $2 --steps $STEPS --report 5000 > $O/$t.log 2>&1
+  echo "$t $(tail -1 $O/$t.log)"; }
+# namd <deck> <cores> <repeat>
+namd() { local d=$1 n=$2 t=256k_namd_$1_c$2_r$3
+  ( cd namd256k; timeout 900 $NAMD +p$n +setcpuaffinity +pemap $(first $n) +commap $(echo $CORES | cut -d" " -f$((n+1))) +devices 0 $d.namd > $O/$t.log 2>&1 )
+  grep -q "Running with GPU-resident mode" $O/$t.log || echo "WARNING $t: not GPU-resident"
+  echo "$t $(grep -E 'ns/day' $O/$t.log | tail -1 || true) $(tail -1 $O/$t.log)"; }
+# stop at once if the first run fails, rather than burning the allocation
+gmx npt_vr gpu 32 100 1 | tee $O/summary.txt; grep -q Performance: $O/summary.txt || exit 1
+for r in 1 2; do
+  [ $r = 2 ] && gmx npt_vr gpu 32 100 2
+  gmx npt_gpu cpu 8 0 $r; gmx npt_gpu cpu 32 0 $r
+  omm n100mix "--switch native --baro 100 --precision mixed" $r
+  omm c100 "--switch charmm --baro 100" $r
+  namd tune_h 8 $r
+  namd npt_gpu 8 $r
+done 2>&1 | tee -a $O/summary.txt
+echo "### step-0 potential energy (256K, should be ~8x the 32K one)"
+grep -A4 "Step.*Time" $O/256k_gmx_npt_vr_ugpu_c32_l100_r1/md.log | head -6
