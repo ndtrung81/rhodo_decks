@@ -1,0 +1,10 @@
+lmp_256k_all_cla_s6_r1 42.003 T=300.1 neigh_s=1.1344 builds=173 dangerous=0 r14624-43944-g1ee0912dec-modified
+lmp_256k_kki_cla_s6_r1 46.454 T=300.0 neigh_s=1.1308 builds=170 dangerous=0 r14624-43947-gb860895ddb-modified
+lmp_256k_dev_nt_s2_r1 14.219 T=300.0 neigh_s=37.376 builds=1204 dangerous=0 r14624-43898-g7e49c318cf
+lmp_256k_dev_nt_s4_r1 14.849 T=300.0 neigh_s=18.374 builds=418 dangerous=0 r14624-43898-g7e49c318cf
+lmp_256k_dev_nt_s6_r1 11.949 T=300.0 neigh_s=11.595 builds=174 dangerous=0 r14624-43898-g7e49c318cf
+lmp_256k_all_cla_s6_r2 42.151 T=300.0 neigh_s=1.139 builds=174 dangerous=0 r14624-43944-g1ee0912dec-modified
+lmp_256k_kki_cla_s6_r2 46.352 T=300.0 neigh_s=1.1694 builds=175 dangerous=0 r14624-43947-gb860895ddb-modified
+lmp_256k_dev_nt_s2_r2 14.185 T=300.0 neigh_s=37.41 builds=1207 dangerous=0 r14624-43898-g7e49c318cf
+lmp_256k_dev_nt_s4_r2 14.831 T=300.0 neigh_s=18.517 builds=421 dangerous=0 r14624-43898-g7e49c318cf
+lmp_256k_dev_nt_s6_r2 11.947 T=300.0 neigh_s=11.395 builds=172 dangerous=0 r14624-43898-g7e49c318cf

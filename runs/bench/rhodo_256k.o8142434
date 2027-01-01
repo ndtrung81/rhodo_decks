@@ -1,0 +1,40 @@
+
+Lmod is automatically replacing "nvidia/25.9" with "gcc-native/14".
+
+
+Due to MODULEPATH changes, the following have been reloaded:
+  1) cray-libsci/26.03.0     2) cray-mpich/9.1.0
+
+GPU 0: NVIDIA A100-SXM4-40GB (UUID: GPU-dd5d9268-95b5-a0f9-6389-f1bc91c4df5e)
+GPU 1: NVIDIA A100-SXM4-40GB (UUID: GPU-e7d2f4b4-bc82-8202-b861-932629987ce7)
+GPU 2: NVIDIA A100-SXM4-40GB (UUID: GPU-28d58ee4-1b16-8364-93cb-2058c6d77829)
+GPU 3: NVIDIA A100-SXM4-40GB (UUID: GPU-4b42b192-e818-6897-4a80-7ae7d6fc8c0b)
+Model name:                              AMD EPYC 7543P 32-Core Processor
+Core(s) per socket:                      32
+NUMA node(s):                            4
+NUMA node0 CPU(s):                       0-7,32-39
+NUMA node1 CPU(s):                       8-15,40-47
+NUMA node2 CPU(s):                       16-23,48-55
+NUMA node3 CPU(s):                       24-31,56-63
+### grompp
+gmx_npt_vr_ugpu_c32_l100_r1 Performance:      105.967        0.226        1.631          156.988 
+gmx_npt_gpu_ucpu_c8_l0_r1 Performance:       67.189        0.357        2.572           99.540 
+gmx_npt_gpu_ucpu_c32_l0_r1 Performance:       82.146        0.292        2.104          121.698 
+omm_n100mix_r1 20000 steps in 84.18 s = 41.1 ns/day
+omm_c100_r1 20000 steps in 103.44 s = 33.4 ns/day
+namd_tune_h_c8_r1 PERFORMANCE: 20000  averaging 55.6517 ns/day, 0.00310502 sec/step with standard deviation 3.39e-05 [Partition 0][Node 0] End of program
+namd_npt_gpu_c8_r1 PERFORMANCE: 20000  averaging 54.9529 ns/day, 0.00314451 sec/step with standard deviation 1.24857e-05 [Partition 0][Node 0] End of program
+gmx_npt_vr_ugpu_c32_l100_r2 Performance:      106.234        0.226        1.627          157.383 
+gmx_npt_gpu_ucpu_c8_l0_r2 Performance:       66.278        0.362        2.607           98.189 
+gmx_npt_gpu_ucpu_c32_l0_r2 Performance:       82.040        0.293        2.106          121.541 
+omm_n100mix_r2 20000 steps in 83.77 s = 41.3 ns/day
+omm_c100_r2 20000 steps in 103.31 s = 33.5 ns/day
+namd_tune_h_c8_r2 PERFORMANCE: 20000  averaging 55.6767 ns/day, 0.00310363 sec/step with standard deviation 3.13432e-05 [Partition 0][Node 0] End of program
+namd_npt_gpu_c8_r2 PERFORMANCE: 20000  averaging 54.8519 ns/day, 0.0031503 sec/step with standard deviation 1.56526e-05 [Partition 0][Node 0] End of program
+### step-0 potential energy (256K, should be ~8x the 32K one)
+           Step           Time
+              0        0.00000
+
+   Energies (kJ/mol)
+           Bond          Angle            U-B    Proper Dih.  Improper Dih.
+--

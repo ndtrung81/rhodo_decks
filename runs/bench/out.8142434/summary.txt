@@ -1,0 +1,14 @@
+256k_gmx_npt_vr_ugpu_c32_l100_r1 Performance:      105.967        0.226        1.631          156.988 
+256k_gmx_npt_gpu_ucpu_c8_l0_r1 Performance:       67.189        0.357        2.572           99.540 
+256k_gmx_npt_gpu_ucpu_c32_l0_r1 Performance:       82.146        0.292        2.104          121.698 
+256k_omm_n100mix_r1 20000 steps in 84.18 s = 41.1 ns/day
+256k_omm_c100_r1 20000 steps in 103.44 s = 33.4 ns/day
+256k_namd_tune_h_c8_r1 PERFORMANCE: 20000  averaging 55.6517 ns/day, 0.00310502 sec/step with standard deviation 3.39e-05 [Partition 0][Node 0] End of program
+256k_namd_npt_gpu_c8_r1 PERFORMANCE: 20000  averaging 54.9529 ns/day, 0.00314451 sec/step with standard deviation 1.24857e-05 [Partition 0][Node 0] End of program
+256k_gmx_npt_vr_ugpu_c32_l100_r2 Performance:      106.234        0.226        1.627          157.383 
+256k_gmx_npt_gpu_ucpu_c8_l0_r2 Performance:       66.278        0.362        2.607           98.189 
+256k_gmx_npt_gpu_ucpu_c32_l0_r2 Performance:       82.040        0.293        2.106          121.541 
+256k_omm_n100mix_r2 20000 steps in 83.77 s = 41.3 ns/day
+256k_omm_c100_r2 20000 steps in 103.31 s = 33.5 ns/day
+256k_namd_tune_h_c8_r2 PERFORMANCE: 20000  averaging 55.6767 ns/day, 0.00310363 sec/step with standard deviation 3.13432e-05 [Partition 0][Node 0] End of program
+256k_namd_npt_gpu_c8_r2 PERFORMANCE: 20000  averaging 54.8519 ns/day, 0.0031503 sec/step with standard deviation 1.56526e-05 [Partition 0][Node 0] End of program
